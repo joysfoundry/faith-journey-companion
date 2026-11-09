@@ -335,6 +335,40 @@ export function contentNoun(kind: CollectionKind | undefined, count = 1): string
   return count === 1 ? pair[0] : pair[1];
 }
 
+/**
+ * The display noun for one piece of Content (ACTS-204). A `post` is the
+ * catch-all for a media piece, so name it by what it is: its collection's noun
+ * when it's filed under one (a podcast's piece is an "Episode"), else from the
+ * link (a reel → "Reel", a YouTube/Vimeo link → "Video", a podcast app →
+ * "Episode") or its format (video/audio). Other categories keep their label.
+ * Display only — the stored `category` is unchanged.
+ */
+export function pieceLabel(
+  category: KnowledgeCategory,
+  ctx: {
+    url?: string | undefined;
+    media?: MediaFormat | undefined;
+    collectionKind?: CollectionKind | undefined;
+  } = {},
+): string {
+  if (category !== "post") return CATEGORY_LABELS[category];
+  const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+  const kind = ctx.collectionKind;
+  if (kind === "podcast" || kind === "video" || kind === "program" || kind === "articles") {
+    return cap(contentNoun(kind));
+  }
+  const { host, path } = hostAndPath(ctx.url);
+  if (/\/(reels?)\//.test(`${path}/`)) return "Reel";
+  if (/\/shorts\//.test(`${path}/`)) return "Short";
+  if (host.includes("youtube.com") || host.includes("youtu.be") || host.includes("vimeo.com")) {
+    return "Video";
+  }
+  if (host.includes("podcasts.apple.com") || host.includes("open.spotify.com")) return "Episode";
+  if (ctx.media === "video") return "Video";
+  if (ctx.media === "audio") return "Episode";
+  return CATEGORY_LABELS.post;
+}
+
 /** Display label for a media format (ACTS-204). */
 export const MEDIA_LABELS: Record<MediaFormat, string> = {
   text: "Text",
@@ -606,7 +640,8 @@ function urlParts(url?: string): { host: string; segs: string[]; params: URLSear
 const ITEM_PARAM = /^(episodeid|episode|lessonid|lesson|postid|post|articleid|itemid|id|v|p|i)$/i;
 
 /** Section words whose root AND a named child are containers (/podcasts, /podcasts/homily). */
-const SERIES_SECTION = /^(podcasts?|shows?|series|programs?|courses?|channels?|playlists?)$/i;
+const SERIES_SECTION =
+  /^(podcasts?|shows?|series|programs?|courses?|channels?|playlists?|study-plans?|reading-plans?)$/i;
 /** Section words whose root is a container but whose children are items (/articles/foo). */
 const LIST_SECTION =
   /^(videos?|articles?|blog|news|shop|store|products?|books?|posts?|prayers?|episodes?|watch)$/i;
@@ -664,7 +699,8 @@ export function collectionKindFromUrl(url?: string): CollectionKind {
   if (platform !== "website") return kindFromPlatform(platform);
   const path = `/${segs.join("/").toLowerCase()}/`;
   if (/\/podcasts?\//.test(path)) return "podcast";
-  if (/\/(programs?|courses?|study|studies|reading-plans?)\//.test(path)) return "program";
+  if (/\/(programs?|courses?|study|studies|study-plans?|reading-plans?)\//.test(path))
+    return "program";
   if (/\/(videos?|shows?|series|watch|channels?)\//.test(path)) return "video";
   if (/\/(articles?|blog|news|posts?)\//.test(path)) return "articles";
   if (/\/(shop|store|products?|books?)\//.test(path)) return "store";
@@ -785,12 +821,40 @@ const ORG_BRANDS: Record<string, string> = {
   "youversion.com": "YouVersion",
 };
 
-/** The brand name for a known org host, or null if the host isn't a known org. */
+/**
+ * Known org ACCOUNTS on handle platforms (YouTube, Instagram…) whose handle
+ * doesn't spell the brand — `@AscensionPresents` is Ascension Press. Keys are
+ * lowercase handles without the @. Extend as new orgs come up.
+ */
+const ORG_HANDLES: Record<string, string> = {
+  ascensionpresents: "Ascension Press",
+};
+
+/** Letters/digits only, lowercase — "Ascension Press" → "ascensionpress". */
+function squash(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * The brand name for a known org link, or null (ACTS-204). A known org HOST
+ * (`app.ascensionpress.com/…`) or a known org ACCOUNT on a handle platform —
+ * listed in `ORG_HANDLES`, or a handle that spells a known brand exactly
+ * (`@hallow`, `@usccb`) — so a YouTube/Instagram paste lands on the same
+ * organization Vessel as the org's website.
+ */
 export function orgBrandName(url?: string): string | null {
   const { host } = hostAndPath(url);
   if (!host) return null;
   for (const [domain, brand] of Object.entries(ORG_BRANDS)) {
     if (host.includes(domain)) return brand;
+  }
+  if (detectPlatform(url) === "website") return null;
+  const handle = identityFromUrl(url)?.handle;
+  if (!handle) return null;
+  const key = squash(handle);
+  if (ORG_HANDLES[key]) return ORG_HANDLES[key];
+  for (const brand of Object.values(ORG_BRANDS)) {
+    if (squash(brand) === key) return brand;
   }
   return null;
 }
@@ -916,7 +980,7 @@ export function detectCategory(url?: string, _title?: string): KnowledgeCategory
   // (Ascension: podcasts, video series, programs/studies, a book shop). Key off
   // the PATH, not the host — one Ascension link is not always a "program".
   if (/\/(videos?|watch|series|episodes?|podcasts?)(\/|$)/.test(path)) return "post";
-  if (/reading-plans?|\/(programs?|plans?|study|studies|courses?)(\/|$)/.test(path)) {
+  if (/reading-plans?|study-plans?|\/(programs?|plans?|study|studies|courses?)(\/|$)/.test(path)) {
     return "program";
   }
   if (/\/(shop|store|products?|books?)(\/|$)/.test(path)) return "book";
@@ -947,13 +1011,16 @@ export function knowledgeSubtitle(
   voices?: Voice[],
   opts?: { hideVoice?: boolean | undefined },
 ): string {
-  const voiceName =
-    !opts?.hideVoice && item.voice_id
-      ? voices?.find((v) => v.id === item.voice_id)?.name
-      : undefined;
+  const voice = item.voice_id ? voices?.find((v) => v.id === item.voice_id) : undefined;
+  const voiceName = !opts?.hideVoice ? voice?.name : undefined;
   const platform = item.voice_id ? undefined : primaryLinkPlatformLabel(item);
   const who = voiceName ?? item.creator ?? platform;
-  return [CATEGORY_LABELS[item.category], who, item.source].filter(Boolean).join(" · ");
+  const label = pieceLabel(item.category, {
+    url: primaryUrl(item),
+    media: item.media,
+    collectionKind: collectionOf(item, voice)?.kind,
+  });
+  return [label, who, item.source].filter(Boolean).join(" · ");
 }
 
 /** The best single URL to open for a content item (pinned link first). */

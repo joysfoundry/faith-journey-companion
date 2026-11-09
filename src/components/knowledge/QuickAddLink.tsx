@@ -25,6 +25,7 @@ import {
   detectMedia,
   mediaFromCollectionKind,
   orgBrandName,
+  pieceLabel,
   resolveCollection,
   VOICE_KIND_LABELS,
   voiceFromLink,
@@ -440,6 +441,17 @@ export function QuickAddLink() {
   }
 
   const isCollection = staged?.sourceType === "collection";
+  /** The kind of the collection this piece files under — names the piece ("Episode"). */
+  const partOfKind: CollectionKind | undefined = !staged
+    ? undefined
+    : staged.partOf.mode === "new"
+      ? staged.partOf.kind
+      : staged.partOf.mode === "existing"
+        ? allCollections.find(
+            (c) =>
+              staged.partOf.mode === "existing" && c.collection.id === staged.partOf.collectionId,
+          )?.collection.kind
+        : undefined;
   const canSave = staged
     ? isCollection
       ? staged.attribution.mode !== "none" &&
@@ -559,7 +571,13 @@ export function QuickAddLink() {
                 >
                   {CATEGORY_OPTIONS.map((c) => (
                     <option key={c} value={c}>
-                      {CATEGORY_LABELS[c]}
+                      {c === "post"
+                        ? pieceLabel(c, {
+                            url: staged.url,
+                            media: detectMedia(staged.url),
+                            collectionKind: partOfKind,
+                          })
+                        : CATEGORY_LABELS[c]}
                     </option>
                   ))}
                 </select>

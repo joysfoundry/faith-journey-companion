@@ -100,3 +100,9 @@ disabled); `…/podcasts` (the session-01 bug) → Collection matched to Ascensi
 YouTube `watch?v=` → content with a new-collection prefill at the uploader's `@handle`; "Part of"
 autocomplete re-points From to the collection's owner. Verify: an episode URL files under its show; a section root becomes a
 channel; category by path; a shop link → book; existing data still loads.
+**Paste-gap fixes verified 2026-11-08** (`npx tsx scripts/verify-paste-resolver.ts`, 12 checks pass,
+plus dev preview): `…/study-plans/<id>` → Collection · Program; `youtube.com/@AscensionPresents` →
+From **Ascension Press · Organization** (`ORG_HANDLES`; a handle spelling a known brand, e.g.
+`@hallow`, maps too; `@anamunley` stays individual); a reel's Type reads **Reel**, a YouTube watch →
+**Video**, a piece under a podcast → **Episode** (`pieceLabel`, display only; stored category stays
+`post`). Hallow `/prayers/<id>` deliberately unchanged (awaiting JC's call on format + Prayer tag).
