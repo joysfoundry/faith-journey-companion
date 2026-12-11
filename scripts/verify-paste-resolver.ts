@@ -9,6 +9,7 @@ import {
   detectVoiceKind,
   orgBrandName,
   pieceLabel,
+  tagsFromUrl,
 } from "../src/lib/prayer/knowledge";
 
 const URLS = [
@@ -88,6 +89,19 @@ expect(
   "IG photo stays Post",
 );
 expect(pieceLabel("book", {}) === "Book", "book unchanged");
+
+// Hallow prayers: an audio Episode tagged Prayer; the bare site stays a collection.
+const hallowPrayer = "https://hallow.com/prayers/1019175";
+expect(detectSourceType(hallowPrayer) === "content", "hallow prayer → content");
+expect(detectMedia(hallowPrayer) === "audio", "hallow prayer → audio");
+expect(
+  pieceLabel(detectCategory(hallowPrayer), { url: hallowPrayer, media: "audio" }) === "Episode",
+  "hallow prayer → Episode",
+);
+expect(tagsFromUrl(hallowPrayer).join() === "Prayer", "hallow prayer → Prayer tag");
+expect(detectMedia("https://hallow.com") === "text", "hallow.com root unchanged");
+expect(tagsFromUrl("https://hallow.com").length === 0, "hallow.com root untagged");
+expect(tagsFromUrl("https://www.youtube.com/watch?v=x").length === 0, "video untagged");
 
 console.log(fail ? `\n${fail} FAILED` : "\nall checks pass");
 process.exit(fail ? 1 : 0);

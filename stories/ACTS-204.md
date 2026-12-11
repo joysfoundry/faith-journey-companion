@@ -105,4 +105,8 @@ plus dev preview): `…/study-plans/<id>` → Collection · Program; `youtube.co
 From **Ascension Press · Organization** (`ORG_HANDLES`; a handle spelling a known brand, e.g.
 `@hallow`, maps too; `@anamunley` stays individual); a reel's Type reads **Reel**, a YouTube watch →
 **Video**, a piece under a podcast → **Episode** (`pieceLabel`, display only; stored category stays
-`post`). Hallow `/prayers/<id>` deliberately unchanged (awaiting JC's call on format + Prayer tag).
+`post`).
+**Hallow prayers verified 2026-12-11** (JC chose audio + Prayer tag): `hallow.com/prayers/<id>` →
+One item · **Episode** · audio, with a removable **Prayer** tag chip on the paste card (`tagsFromUrl`:
+any `/prayers/<x>` page); saved in the dev preview as `category: post, media: audio, tags: [Prayer]`.
+`hallow.com` root unchanged (collection, untagged). Script now runs 19 checks, all pass.

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Link2, Loader2, Plus } from "lucide-react";
+import { Link2, Loader2, Plus, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,7 @@ import {
   detectMedia,
   mediaFromCollectionKind,
   orgBrandName,
+  tagsFromUrl,
   pieceLabel,
   resolveCollection,
   VOICE_KIND_LABELS,
@@ -83,6 +84,8 @@ type Staged = {
   partOf: PartOf;
   attribution: Attribution;
   pin: boolean;
+  /** Content mode: starter tags read from the link (a `/prayers/` page → Prayer). */
+  tags: string[];
 };
 
 /** "Podcasts | The Ascension Web App" → "Podcasts": a page title minus its site suffix. */
@@ -293,6 +296,7 @@ export function QuickAddLink() {
       partOf,
       attribution,
       pin: false,
+      tags: tagsFromUrl(canonical),
     });
   }
 
@@ -382,6 +386,7 @@ export function QuickAddLink() {
       id: newId("know"),
       title: staged.title.trim() || fallbackTitle(staged.url, staged.siteName, NO_AUTHOR),
       category: staged.category,
+      ...(staged.tags.length ? { tags: staged.tags } : {}),
       // ACTS-204: media format from the link; a plain web link inherits its
       // collection's kind instead (a podcast episode is audio). Editable later.
       media: (() => {
@@ -584,6 +589,22 @@ export function QuickAddLink() {
                 <span className="text-xs text-muted-foreground">
                   {LINK_PLATFORM_LABELS[staged.platform]}
                 </span>
+                {staged.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs"
+                  >
+                    {t}
+                    <button
+                      type="button"
+                      aria-label={`Remove tag ${t}`}
+                      onClick={() => patch({ tags: staged.tags.filter((x) => x !== t) })}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
               </div>
             </>
           )}

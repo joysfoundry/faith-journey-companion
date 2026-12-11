@@ -439,8 +439,28 @@ export function detectMedia(url?: string): MediaFormat {
     return "video";
   }
   if (host.includes("podcasts.apple.com") || host.includes("open.spotify.com")) return "audio";
+  if (isAudioAppItem(host, path)) return "audio";
   if (host.includes("instagram.com")) return "image";
   return "text";
+}
+
+/**
+ * Audio-first prayer apps (ACTS-204): an item page on Hallow is a guided audio
+ * session (`hallow.com/prayers/1019175`), not an article. The bare site stays a
+ * collection.
+ */
+function isAudioAppItem(host: string, path: string): boolean {
+  return host.includes("hallow.com") && path.replace(/\/+$/, "").length > 0;
+}
+
+/**
+ * Starter tags read from a pasted link (ACTS-204) — a page under a `/prayers/`
+ * section is tagged **Prayer** (Hallow's guided prayers, Ascension's novenas).
+ * Suggested on the paste card; the user can drop it.
+ */
+export function tagsFromUrl(url?: string): string[] {
+  const { path } = hostAndPath(url);
+  return /\/prayers?\/[^/]+/.test(path) ? ["Prayer"] : [];
 }
 
 /**
@@ -975,6 +995,8 @@ export function detectCategory(url?: string, _title?: string): KnowledgeCategory
     return "post";
   }
   if (host.includes("amazon.") || host.includes("a.co") || host.includes("audible.")) return "book";
+  // An audio-app item (a Hallow prayer) is a media piece — shown as an "Episode".
+  if (isAudioAppItem(host, path)) return "post";
 
   // Path-aware for org/app sites that host many content types under one domain
   // (Ascension: podcasts, video series, programs/studies, a book shop). Key off
