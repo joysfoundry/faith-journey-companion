@@ -23,6 +23,8 @@ import {
   identityFromUrl,
   isHandlePlatform,
   detectMedia,
+  MEDIA_LABELS,
+  MEDIA_OPTIONS,
   mediaFromCollectionKind,
   orgBrandName,
   tagsFromUrl,
@@ -40,6 +42,7 @@ import type {
   CollectionKind,
   KnowledgeCategory,
   LinkPlatform,
+  MediaFormat,
   Voice,
   VoiceKind,
 } from "@/lib/prayer/types";
@@ -86,6 +89,8 @@ type Staged = {
   pin: boolean;
   /** Content mode: starter tags read from the link (a `/prayers/` page → Prayer). */
   tags: string[];
+  /** Content mode: the format the user picked; null = the best guess (`autoMedia`). */
+  media: MediaFormat | null;
 };
 
 /** "Podcasts | The Ascension Web App" → "Podcasts": a page title minus its site suffix. */
@@ -297,6 +302,7 @@ export function QuickAddLink() {
       attribution,
       pin: false,
       tags: tagsFromUrl(canonical),
+      media: null,
     });
   }
 
@@ -389,17 +395,9 @@ export function QuickAddLink() {
       ...(staged.tags.length ? { tags: staged.tags } : {}),
       // ACTS-204: media format from the link; a plain web link inherits its
       // collection's kind instead (a podcast episode is audio). Editable later.
-      media: (() => {
-        const fromUrl = detectMedia(staged.url);
-        if (fromUrl !== "text") return fromUrl;
-        const kind =
-          staged.partOf.mode === "new"
-            ? staged.partOf.kind
-            : staged.partOf.mode === "existing"
-              ? allCollections.find((c) => c.collection.id === collectionId)?.collection.kind
-              : undefined;
-        return kind ? mediaFromCollectionKind(kind) : fromUrl;
-      })(),
+      // ACTS-204: the format picked on the card, else the best guess from the
+      // link / its collection's kind (a podcast episode is audio).
+      media: staged.media ?? autoMedia,
       voice_id: voiceId,
       collection_id: voiceId ? collectionId : undefined,
       links: [{ platform: staged.platform, url: staged.url, original_url: staged.originalUrl }],
@@ -457,6 +455,14 @@ export function QuickAddLink() {
               staged.partOf.mode === "existing" && c.collection.id === staged.partOf.collectionId,
           )?.collection.kind
         : undefined;
+  /** The best-guess format: from the link, else the collection's kind (an episode is audio). */
+  const autoMedia: MediaFormat = (() => {
+    if (!staged) return "text";
+    const fromUrl = detectMedia(staged.url);
+    if (fromUrl !== "text") return fromUrl;
+    return partOfKind ? mediaFromCollectionKind(partOfKind) : fromUrl;
+  })();
+  const media: MediaFormat = staged?.media ?? autoMedia;
   const canSave = staged
     ? isCollection
       ? staged.attribution.mode !== "none" &&
@@ -579,10 +585,22 @@ export function QuickAddLink() {
                       {c === "post"
                         ? pieceLabel(c, {
                             url: staged.url,
-                            media: detectMedia(staged.url),
+                            media,
                             collectionKind: partOfKind,
                           })
                         : CATEGORY_LABELS[c]}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={media}
+                  onChange={(e) => patch({ media: e.target.value as MediaFormat })}
+                  aria-label="Format"
+                  className="h-9 shrink-0 rounded-md border border-input bg-background px-2 text-sm"
+                >
+                  {MEDIA_OPTIONS.map((m) => (
+                    <option key={m} value={m}>
+                      {MEDIA_LABELS[m]}
                     </option>
                   ))}
                 </select>

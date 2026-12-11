@@ -110,3 +110,7 @@ From **Ascension Press · Organization** (`ORG_HANDLES`; a handle spelling a kno
 One item · **Episode** · audio, with a removable **Prayer** tag chip on the paste card (`tagsFromUrl`:
 any `/prayers/<x>` page); saved in the dev preview as `category: post, media: audio, tags: [Prayer]`.
 `hallow.com` root unchanged (collection, untagged). Script now runs 19 checks, all pass.
+**Format picker on the paste card, verified 2026-12-11** (dev preview): content mode shows a Format
+select next to Type, pre-set to the best guess (Hallow prayer → Audio). Switching it to Text and saving
+stored `media: text` (tag kept); the untouched default stored `media: audio`. Hallow pages don't say
+whether a prayer has audio, so the guess stays Audio and the user corrects read-only ones here.
