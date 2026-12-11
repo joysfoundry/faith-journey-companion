@@ -163,7 +163,7 @@ function VoiceHubPage() {
         {/* Channels (view) */}
         {!isGeneral && voice!.collections?.length ? (
           <section className="space-y-2">
-            <h2 className="eyebrow">Collections</h2>
+            <h2 className="eyebrow">Series</h2>
             <div className="overflow-hidden rounded-lg border border-border/60">
               <ul className="divide-y divide-border/60">
                 {voice!.collections.map((c) => (

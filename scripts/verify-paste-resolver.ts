@@ -103,5 +103,31 @@ expect(detectMedia("https://hallow.com") === "text", "hallow.com root unchanged"
 expect(tagsFromUrl("https://hallow.com").length === 0, "hallow.com root untagged");
 expect(tagsFromUrl("https://www.youtube.com/watch?v=x").length === 0, "video untagged");
 
+// Series model (JC 2026-12-11): Hallow collections are a Series; /es/ prefix ignored.
+expect(
+  detectSourceType("https://hallow.com/collections/2230/") === "collection",
+  "hallow collection → series tier",
+);
+expect(
+  collectionKindFromUrl("https://hallow.com/collections/2230") === "series",
+  "hallow collection → Series kind",
+);
+expect(
+  detectSourceType("https://hallow.com/es/prayers/11128715/") === "content",
+  "/es/ episode → one item",
+);
+expect(
+  tagsFromUrl("https://hallow.com/es/prayers/11128715/").join() === "Prayer",
+  "/es/ episode → Prayer tag",
+);
+expect(detectSourceType("https://www.instagram.com/tv/abc/") === "content", "/tv/ is not a locale");
+expect(
+  collectionKindFromUrl("https://www.youtube.com/@anamunley") === "youtube",
+  "YouTube → YouTube Channel",
+);
+expect(pieceLabel("post", { collectionKind: "series" }) === "Episode", "series child → Episode");
+expect(pieceLabel("post", { collectionKind: "youtube" }) === "Video", "channel child → Video");
+expect(pieceLabel("post", { collectionKind: "program" }) === "Lesson", "program child → Lesson");
+
 console.log(fail ? `\n${fail} FAILED` : "\nall checks pass");
 process.exit(fail ? 1 : 0);

@@ -77,9 +77,7 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
   if (!voice) return null;
 
   const collections = voice.collections ?? [];
-  const content = db.knowledge_items
-    .filter((i) => i.voice_id === voice.id)
-    .sort(byStatusThenTitle);
+  const content = db.knowledge_items.filter((i) => i.voice_id === voice.id).sort(byStatusThenTitle);
 
   const save = (patch: Partial<Voice>) => upsertVoice({ ...voice, ...patch });
 
@@ -106,7 +104,7 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
   }
   /** YouTube stores a channel name; Instagram/TikTok/X/podcast an @username. */
   const collNamePlaceholder = (p: LinkPlatform) =>
-    isHandlePlatform(p) ? "@username" : "Collection name";
+    isHandlePlatform(p) ? "@username" : "Series name";
   const updateCollection = (id: string, patch: Partial<Collection>) =>
     save({ collections: collections.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
 
@@ -192,11 +190,11 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
 
       {/* Channels */}
       <section className="space-y-2">
-        <h2 className="eyebrow">Collections</h2>
+        <h2 className="eyebrow">Series</h2>
         <div className="overflow-hidden rounded-lg border border-border/60">
           {collections.length === 0 ? (
             <p className="px-4 py-3 text-sm text-muted-foreground">
-              No collections yet — add one below.
+              No series yet — add one below.
             </p>
           ) : (
             <ul className="divide-y divide-border/60">
@@ -235,7 +233,9 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
                       />
                     </button>
                     <button
-                      onClick={() => save({ collections: collections.filter((x) => x.id !== c.id) })}
+                      onClick={() =>
+                        save({ collections: collections.filter((x) => x.id !== c.id) })
+                      }
                       aria-label="Remove collection"
                       className="shrink-0 p-1 text-muted-foreground hover:text-destructive"
                     >

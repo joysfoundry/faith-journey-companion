@@ -706,7 +706,17 @@ export type LinkPlatform =
  * it carries no completion status; only the content items within it do (ACTS-204).
  */
 export type CollectionKind =
-  "podcast" | "video" | "program" | "social" | "articles" | "store" | "other";
+  | "series" // ongoing, by episode or date (Hallow collections, Sunday Homilies)
+  | "podcast"
+  | "youtube" // a YouTube channel
+  | "program" // has an end (a study plan) — its items are lessons
+  | "tv" // a movie or TV series
+  | "social"
+  | "articles"
+  | "store"
+  | "other"; // a website
+// Legacy: `video` ("Show") was retired 2026-12 — normalized on load to `youtube`
+// (on YouTube) or `series` (anywhere else). See `coerceCollectionKind` in store.ts.
 
 /**
  * A content item's *media* — its sensory FORMAT (ACTS-204), the axis your

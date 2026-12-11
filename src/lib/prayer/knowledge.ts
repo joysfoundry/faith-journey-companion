@@ -291,28 +291,33 @@ export function collectionLabel(channel: Collection): string {
 
 /**
  * The user-facing word for a channel's KIND (ACTS-204) — how the middle tier is
- * shown so the loaded word "channel" never surfaces: "Sunday Homilies · Show".
- * `video` reads as "Show" (a video show), which is friendlier than "Video".
+ * shown so the loaded word "channel" never surfaces: "Sunday Homilies · Series".
+ * The umbrella word in the UI is **Series** (JC, 2026-12-11); "Show" was retired —
+ * a show is a movie or TV series (`tv`).
  */
 export const COLLECTION_KIND_LABELS: Record<CollectionKind, string> = {
+  series: "Series",
   podcast: "Podcast",
-  video: "Show",
+  youtube: "YouTube Channel",
   program: "Program",
-  social: "Social",
+  tv: "Movie or TV Series",
+  social: "Social Profile",
   articles: "Articles",
   store: "Store",
-  other: "Collection",
+  other: "Website",
 };
 
 /** Collection kinds offered in the editor, in menu order. */
 export const COLLECTION_KIND_OPTIONS: CollectionKind[] = [
-  "video",
+  "series",
   "podcast",
+  "youtube",
   "program",
+  "tv",
   "social",
+  "other",
   "articles",
   "store",
-  "other",
 ];
 
 /**
@@ -323,9 +328,11 @@ export const COLLECTION_KIND_OPTIONS: CollectionKind[] = [
  */
 export function contentNoun(kind: CollectionKind | undefined, count = 1): string {
   const nouns: Record<CollectionKind, [string, string]> = {
+    series: ["episode", "episodes"],
     podcast: ["episode", "episodes"],
-    video: ["video", "videos"],
+    youtube: ["video", "videos"],
     program: ["lesson", "lessons"],
+    tv: ["episode", "episodes"],
     social: ["post", "posts"],
     articles: ["article", "articles"],
     store: ["product", "products"],
@@ -354,7 +361,7 @@ export function pieceLabel(
   if (category !== "post") return CATEGORY_LABELS[category];
   const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
   const kind = ctx.collectionKind;
-  if (kind === "podcast" || kind === "video" || kind === "program" || kind === "articles") {
+  if (kind && kind !== "social" && kind !== "store" && kind !== "other") {
     return cap(contentNoun(kind));
   }
   const { host, path } = hostAndPath(ctx.url);
@@ -387,9 +394,11 @@ export const MEDIA_OPTIONS: MediaFormat[] = ["text", "audio", "video", "image"];
  */
 export function mediaFromCollectionKind(kind: CollectionKind | undefined): MediaFormat {
   switch (kind) {
+    case "series": // most ongoing series are listened to (Hallow, homilies) — editable
     case "podcast":
       return "audio";
-    case "video":
+    case "youtube":
+    case "tv":
       return "video";
     case "program":
       return "video";
@@ -474,7 +483,7 @@ export function kindFromPlatform(platform: LinkPlatform): CollectionKind {
     case "podcast":
       return "podcast";
     case "youtube":
-      return "video";
+      return "youtube";
     case "store":
       return "store";
     case "instagram":
@@ -642,13 +651,22 @@ export function canonicalUrl(url: string): string {
   }
 }
 
-/** Host (no www) + path segments + params of a URL, case-preserving. */
+/** A site-language path prefix: `es`, `en-us`, `pt_BR`. A known-language list, so
+ *  real two-letter paths (`/tv/`, `/go/`) aren't mistaken for one. */
+const LOCALE_SEG =
+  /^(en|es|fr|de|it|pt|pl|nl|la|ko|ja|zh|tl|vi|uk|ru|hu|cs|sk|hr|sl|lt|lv|ar|he|sw)([-_][a-z]{2})?$/i;
+
+/** Host (no www) + path segments + params of a URL, case-preserving; a leading
+ *  language prefix is dropped so `/es/prayers/1` reads like `/prayers/1`. */
 function urlParts(url?: string): { host: string; segs: string[]; params: URLSearchParams } {
   try {
     const u = new URL((url ?? "").trim());
+    const segs = u.pathname.split("/").filter(Boolean);
+    // A language prefix (`/es/prayers/…`, `/pt-br/…`) isn't part of what the link IS.
+    if (segs.length > 1 && LOCALE_SEG.test(segs[0] ?? "")) segs.shift();
     return {
       host: u.hostname.toLowerCase().replace(/^www\./, ""),
-      segs: u.pathname.split("/").filter(Boolean),
+      segs,
       params: u.searchParams,
     };
   } catch {
@@ -661,7 +679,7 @@ const ITEM_PARAM = /^(episodeid|episode|lessonid|lesson|postid|post|articleid|it
 
 /** Section words whose root AND a named child are containers (/podcasts, /podcasts/homily). */
 const SERIES_SECTION =
-  /^(podcasts?|shows?|series|programs?|courses?|channels?|playlists?|study-plans?|reading-plans?)$/i;
+  /^(podcasts?|shows?|series|collections?|programs?|courses?|channels?|playlists?|study-plans?|reading-plans?)$/i;
 /** Section words whose root is a container but whose children are items (/articles/foo). */
 const LIST_SECTION =
   /^(videos?|articles?|blog|news|shop|store|products?|books?|posts?|prayers?|episodes?|watch)$/i;
@@ -721,7 +739,8 @@ export function collectionKindFromUrl(url?: string): CollectionKind {
   if (/\/podcasts?\//.test(path)) return "podcast";
   if (/\/(programs?|courses?|study|studies|study-plans?|reading-plans?)\//.test(path))
     return "program";
-  if (/\/(videos?|shows?|series|watch|channels?)\//.test(path)) return "video";
+  if (/\/(collections?|series|shows?|videos?|watch|channels?|playlists?)\//.test(path))
+    return "series";
   if (/\/(articles?|blog|news|posts?)\//.test(path)) return "articles";
   if (/\/(shop|store|products?|books?)\//.test(path)) return "store";
   return "other";

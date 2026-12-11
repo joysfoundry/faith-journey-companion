@@ -93,6 +93,16 @@ type Staged = {
   media: MediaFormat | null;
 };
 
+/** "Sept 24: God Love You | Hallow" → "Sept 24: God Love You" — drops a trailing
+ *  " | <site>" only when it names the site, so a real "A | B" title survives. */
+function stripSiteSuffix(title: string, siteName: string, brand: string | null): string {
+  const m = title.match(/^(.*\S)\s+[|–—]\s+([^|–—]+)$/);
+  if (!m) return title;
+  const tail = (m[2] ?? "").trim().toLowerCase();
+  const names = [siteName, brand ?? ""].map((n) => n.trim().toLowerCase()).filter(Boolean);
+  return names.includes(tail) ? (m[1] ?? title) : title;
+}
+
 /** "Podcasts | The Ascension Web App" → "Podcasts": a page title minus its site suffix. */
 function bareTitle(title: string): string {
   return title.split(/\s[|–—]\s|\s-\s/)[0]?.trim() ?? "";
@@ -238,12 +248,17 @@ export function QuickAddLink() {
     let siteName = "";
     let title = "";
     let author: Author = NO_AUTHOR;
+    // An episode page that names its own series (Hallow) + states its format.
+    let parent: { url: string; title: string } | null = null;
+    let mediaHint: MediaFormat | null = null;
     try {
       const preview = await runPreview({ data: { url: canonical } });
       if (preview.ok) {
         title = preview.title;
         siteName = preview.siteName;
         author = preview.author;
+        parent = preview.parent;
+        mediaHint = preview.mediaHint || null;
       }
     } catch {
       /* best-effort — fall through to sensible defaults from the URL */
@@ -251,7 +266,9 @@ export function QuickAddLink() {
     setLoading(false);
 
     const platform = detectPlatform(canonical);
-    const sourceType = detectSourceType(canonical);
+    // Re-running Look up on the same link keeps the One item / Series choice.
+    const sourceType =
+      staged && staged.url === canonical ? staged.sourceType : detectSourceType(canonical);
     // A post URL often omits the handle (an IG reel is just /reel/<id>/), so
     // resolve by the URL first, then by the author's profile page.
     const resolved =
@@ -262,29 +279,49 @@ export function QuickAddLink() {
     // Content's parent: the collection it resolved under, else a new one at the
     // account home / the item's parent path (never the item URL itself, ACTS-178).
     const root = canonicalUrl(author.profileUrl || collectionRootOf(canonical));
+    // The page named its series (a Hallow episode → its collection): file it there.
+    const parentHit = parent ? resolveCollection(parent.url, db.voices) : undefined;
     const partOf: PartOf =
-      resolved?.channel && sourceType === "content"
-        ? {
-            mode: "existing",
-            collectionId: resolved.channel.id,
-            label: collectionLabel(resolved.channel),
-          }
-        : root && attribution.mode !== "none"
+      parent && sourceType === "content"
+        ? parentHit?.channel
           ? {
-              mode: "new",
-              label: collectionLabelFor(platform, author) || nameFromPath(root),
-              url: root,
-              kind: collectionKindFromUrl(root),
+              mode: "existing",
+              collectionId: parentHit.channel.id,
+              label: collectionLabel(parentHit.channel),
             }
-          : { mode: "none", label: "" };
+          : {
+              mode: "new",
+              label: bareTitle(parent.title) || nameFromPath(parent.url),
+              url: parent.url,
+              kind: collectionKindFromUrl(parent.url),
+            }
+        : resolved?.channel && sourceType === "content"
+          ? {
+              mode: "existing",
+              collectionId: resolved.channel.id,
+              label: collectionLabel(resolved.channel),
+            }
+          : root && attribution.mode !== "none"
+            ? {
+                mode: "new",
+                label: collectionLabelFor(platform, author) || nameFromPath(root),
+                url: root,
+                kind: collectionKindFromUrl(root),
+              }
+            : { mode: "none", label: "" };
 
-    const pageTitle = title || fallbackTitle(canonical, siteName, author);
+    const pageTitle =
+      stripSiteSuffix(title, siteName, orgBrandName(canonical)) ||
+      fallbackTitle(canonical, siteName, author);
+    // A program is a Series, not one item: a piece inside one is a lesson (`post`).
+    const detected = detectCategory(canonical);
+    const category: KnowledgeCategory = detected === "program" ? "post" : detected;
     setStaged({
       url: canonical,
       originalUrl: canonical !== raw ? raw : undefined,
       sourceType,
       title: pageTitle,
-      category: detectCategory(canonical),
+      category,
       platform,
       siteName,
       author,
@@ -302,7 +339,7 @@ export function QuickAddLink() {
       attribution,
       pin: false,
       tags: tagsFromUrl(canonical),
-      media: null,
+      media: mediaHint,
     });
   }
 
@@ -524,14 +561,14 @@ export function QuickAddLink() {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {t === "content" ? "One item" : "Collection"}
+                  {t === "content" ? "One item" : "Series"}
                 </button>
               ))}
             </div>
             <p className="text-[11px] text-muted-foreground">
               {isCollection
-                ? "A show, podcast, program, or account — its items file under it."
-                : "One video, episode, article, or post."}
+                ? "A series, podcast, program, channel, or account — its items file under it."
+                : "One video, episode, date, article, post, or movie."}
             </p>
           </div>
 
@@ -542,7 +579,7 @@ export function QuickAddLink() {
                 <Input
                   value={staged.collectionName}
                   onChange={(e) => patch({ collectionName: e.target.value })}
-                  placeholder={isHandlePlatform(staged.platform) ? "@username" : "Collection name"}
+                  placeholder={isHandlePlatform(staged.platform) ? "@username" : "Series name"}
                   aria-label="Collection name"
                   className="h-9"
                 />
@@ -580,7 +617,9 @@ export function QuickAddLink() {
                   aria-label="Type"
                   className="h-9 shrink-0 rounded-md border border-input bg-background px-2 text-sm"
                 >
-                  {CATEGORY_OPTIONS.map((c) => (
+                  {CATEGORY_OPTIONS.filter(
+                    (c) => c !== "program" || staged.category === "program",
+                  ).map((c) => (
                     <option key={c} value={c}>
                       {c === "post"
                         ? pieceLabel(c, {
@@ -715,7 +754,7 @@ export function QuickAddLink() {
             )}
             {isCollection && staged.duplicateOf ? (
               <p className="text-xs text-muted-foreground">
-                Already saved — {staged.duplicateOf.label} is a collection of{" "}
+                Already saved — {staged.duplicateOf.label} is a series of{" "}
                 {staged.duplicateOf.voice.name}.
               </p>
             ) : null}
@@ -768,9 +807,9 @@ export function QuickAddLink() {
                       : s,
                   );
                 }}
-                placeholder="None — or a show, podcast, program…"
+                placeholder="None — or a series, podcast, program…"
                 className="h-9"
-                ariaLabel="Part of a collection"
+                ariaLabel="Part of a series"
               />
               {staged.partOf.mode === "existing" ? (
                 <p className="text-[11px] text-muted-foreground">
@@ -786,7 +825,7 @@ export function QuickAddLink() {
               ) : staged.partOf.mode === "new" ? (
                 staged.attribution.mode === "none" ? (
                   <p className="text-[11px] text-muted-foreground">
-                    Choose who it's from to add a new collection.
+                    Choose who it's from to add a new series.
                   </p>
                 ) : (
                   (() => {
@@ -794,14 +833,14 @@ export function QuickAddLink() {
                     return (
                       <div className="space-y-1.5 rounded-md border border-border/60 bg-background p-2">
                         <p className="text-[11px] text-muted-foreground">
-                          New collection of {vesselName(staged)}
+                          New series of {vesselName(staged)}
                         </p>
                         <div className="flex items-center gap-2">
                           <Input
                             value={p.url}
                             onChange={(e) => patch({ partOf: { ...p, url: e.target.value } })}
-                            placeholder="Collection link (https://…)"
-                            aria-label="New collection URL"
+                            placeholder="Series link (https://…)"
+                            aria-label="New series URL"
                             className="h-8"
                           />
                           <select
@@ -809,7 +848,7 @@ export function QuickAddLink() {
                             onChange={(e) =>
                               patch({ partOf: { ...p, kind: e.target.value as CollectionKind } })
                             }
-                            aria-label="New collection kind"
+                            aria-label="New series type"
                             className="h-8 shrink-0 rounded-md border border-input bg-background px-2 text-sm"
                           >
                             {COLLECTION_KIND_OPTIONS.map((k) => (
@@ -821,7 +860,7 @@ export function QuickAddLink() {
                         </div>
                         {!p.url.trim() ? (
                           <p className="text-[11px] text-muted-foreground">
-                            Add the collection's link to create it.
+                            Add the series' link to create it.
                           </p>
                         ) : null}
                       </div>
@@ -851,7 +890,7 @@ export function QuickAddLink() {
           <div className="flex items-center gap-2 pt-1">
             <Button className="h-9 flex-1" onClick={save} disabled={!canSave}>
               <Plus className="size-4" aria-hidden />{" "}
-              {isCollection ? "Add collection" : "Save to library"}
+              {isCollection ? "Add series" : "Save to library"}
             </Button>
             <Button
               variant="secondary"

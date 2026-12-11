@@ -11,14 +11,18 @@ export const fetchSourceText = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const response = await fetch(data.url, {
       headers: {
-        "user-agent":
-          "Mozilla/5.0 (compatible; FaithJourney/1.0; prayer text import)",
+        "user-agent": "Mozilla/5.0 (compatible; FaithJourney/1.0; prayer text import)",
         accept: "text/html,application/xhtml+xml",
       },
       redirect: "follow",
     });
     if (!response.ok) {
-      return { ok: false as const, error: `The page returned ${response.status}.`, text: "", title: "" };
+      return {
+        ok: false as const,
+        error: `The page returned ${response.status}.`,
+        text: "",
+        title: "",
+      };
     }
     const html = await response.text();
     return { ok: true as const, error: null, text: htmlToText(html), title: pageTitle(html) };
@@ -40,6 +44,8 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
       siteName: "",
       imageUrl: "",
       author: { name: "", handle: "", profileUrl: "" },
+      parent: null as PreviewParent | null,
+      mediaHint: "" as MediaHint,
     };
     const guard = guardPreviewUrl(data.url);
     if (!guard.ok) return { ok: false as const, error: guard.error, ...empty };
@@ -55,20 +61,74 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
         return { ok: false as const, error: `The page returned ${response.status}.`, ...empty };
       }
       const html = await response.text();
+      const episode = hallowEpisodeData(html, data.url);
+      // The parent series' name comes from its own page title (one more fetch).
+      let parent: PreviewParent | null = null;
+      if (episode.parentUrl) {
+        parent = { url: episode.parentUrl, title: "" };
+        try {
+          const pr = await fetch(episode.parentUrl, {
+            headers: {
+              "user-agent": "Mozilla/5.0 (compatible; Oravia/1.0; link preview)",
+              accept: "text/html,application/xhtml+xml",
+            },
+            redirect: "follow",
+          });
+          if (pr.ok) {
+            const ph = await pr.text();
+            parent.title = metaContent(ph, "og:title", "twitter:title") || pageTitle(ph) || "";
+          }
+        } catch {
+          /* best-effort — the card falls back to a name from the URL */
+        }
+      }
       return {
         ok: true as const,
         error: null,
-        title:
-          metaContent(html, "og:title", "twitter:title") || pageTitle(html) || "",
+        title: metaContent(html, "og:title", "twitter:title") || pageTitle(html) || "",
         description: metaContent(html, "og:description", "twitter:description"),
         siteName: metaContent(html, "og:site_name", "application-name"),
         imageUrl: metaContent(html, "og:image", "twitter:image", "twitter:image:src"),
         author: extractAuthor(html, data.url),
+        parent,
+        mediaHint: episode.mediaHint,
       };
     } catch {
       return { ok: false as const, error: "Could not reach that link.", ...empty };
     }
   });
+
+/** The series a pasted episode belongs to, read from the episode's own page. */
+type PreviewParent = { url: string; title: string };
+/** The episode's format as the page itself states it ("" = the page doesn't say). */
+type MediaHint = "" | "audio" | "video";
+
+/**
+ * Hallow episode pages (`hallow.com/prayers/<id>`, any `/es/`-style prefix) embed
+ * their data as JSON: `initialData.collection_id` names the series the episode
+ * belongs to, and `media_type` / `has_video` say whether it's audio or video
+ * (ACTS-204, JC 2026-12-11). Pattern-matched on the escaped JSON in the HTML —
+ * best-effort; anything missing just leaves the card's guess in place.
+ */
+function hallowEpisodeData(html: string, url: string): { parentUrl: string; mediaHint: MediaHint } {
+  const none = { parentUrl: "", mediaHint: "" as MediaHint };
+  let host = "";
+  try {
+    host = new URL(url).hostname.toLowerCase();
+  } catch {
+    return none;
+  }
+  if (!host.endsWith("hallow.com")) return none;
+  const at = html.indexOf("initialData");
+  if (at < 0) return none;
+  const block = html.slice(at, at + 20000);
+  const id = block.match(/^initialData\\?":\{\\?"collection_id\\?":(\d+)/)?.[1];
+  const hasVideo = block.match(/\\?"has_video\\?":(true|false)/)?.[1];
+  const mediaType = block.match(/\\?"media_type\\?":\\?"(audio|video)\\?"/)?.[1];
+  const mediaHint: MediaHint =
+    hasVideo === "true" || mediaType === "video" ? "video" : mediaType === "audio" ? "audio" : "";
+  return { parentUrl: id ? `https://hallow.com/collections/${id}` : "", mediaHint };
+}
 
 /**
  * Best-effort author behind a link — the person/channel/site to name a Vessel
@@ -107,7 +167,11 @@ function extractAuthor(
     const canonical = html.match(/"canonicalBaseUrl":"(\/@[^"]+)"/)?.[1] ?? "";
     const handle = owner.match(/@([\w.-]+)/)?.[1] || canonical.match(/@([\w.-]+)/)?.[1] || "";
     const name = unescapeJson(html.match(/"author":"([^"]+)"/)?.[1] ?? "");
-    return { name, handle, profileUrl: owner || (handle ? `https://www.youtube.com/@${handle}` : "") };
+    return {
+      name,
+      handle,
+      profileUrl: owner || (handle ? `https://www.youtube.com/@${handle}` : ""),
+    };
   }
 
   // Generic web: the site is the "author"; its home page is the profile.

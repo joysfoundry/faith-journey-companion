@@ -427,9 +427,11 @@ const detectPlatformSimple = (url: string): LinkPlatform => {
 };
 
 const COLLECTION_KINDS: CollectionKind[] = [
+  "series",
   "podcast",
-  "video",
+  "youtube",
   "program",
+  "tv",
   "social",
   "articles",
   "store",
@@ -445,7 +447,7 @@ const collectionKindFromPlatform = (p: LinkPlatform): CollectionKind => {
     case "podcast":
       return "podcast";
     case "youtube":
-      return "video";
+      return "youtube";
     case "store":
       return "store";
     case "instagram":
@@ -458,11 +460,15 @@ const collectionKindFromPlatform = (p: LinkPlatform): CollectionKind => {
   }
 };
 
-/** Keep a stored channel kind if valid, else backfill it from the platform. */
-const coerceCollectionKind = (k: unknown, platform: LinkPlatform): CollectionKind =>
-  typeof k === "string" && (COLLECTION_KINDS as string[]).includes(k)
+/** Keep a stored channel kind if valid, else backfill it from the platform. The
+ *  retired `video` ("Show") kind becomes `youtube` on YouTube, else `series` —
+ *  in place on load, no reset (2026-12). */
+const coerceCollectionKind = (k: unknown, platform: LinkPlatform): CollectionKind => {
+  if (k === "video") return platform === "youtube" ? "youtube" : "series";
+  return typeof k === "string" && (COLLECTION_KINDS as string[]).includes(k)
     ? (k as CollectionKind)
     : collectionKindFromPlatform(platform);
+};
 
 const MEDIA_FORMATS: MediaFormat[] = ["text", "audio", "video", "image"];
 

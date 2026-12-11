@@ -114,3 +114,15 @@ any `/prayers/<x>` page); saved in the dev preview as `category: post, media: au
 select next to Type, pre-set to the best guess (Hallow prayer → Audio). Switching it to Text and saving
 stored `media: text` (tag kept); the untouched default stored `media: audio`. Hallow pages don't say
 whether a prayer has audio, so the guess stays Audio and the user corrects read-only ones here.
+**Series model, verified 2026-12-11** (JC: umbrella word = **Series**; "Show" = a movie or TV series):
+kinds are now Series · Podcast · YouTube Channel · Program · Movie or TV Series · Social Profile ·
+Website · Articles · Store. Legacy `video` ("Show") collections normalize on load → `youtube` (on
+YouTube) or `series` (anywhere else), no reset. Paste card: toggle reads **One item | Series** with
+JC's descriptions; re-running Look up keeps the toggle; Program dropped from one-item types (a piece
+in a program shows "Lesson"); vessel pages say "Series". Hallow: `/collections/<id>` → Series;
+`/es/`-style language prefixes ignored; an episode page's embedded `collection_id` + `media_type` /
+`has_video` fill **Part of** (the series, named from its page title) and **Format**; title's
+" | Hallow" suffix stripped. Dev preview: `hallow.com/collections/2230` → Series "Hallowed Be Thy Day"
+from Hallow; toggle survived a second Look up; `hallow.com/es/prayers/11128715` → Episode · Audio ·
+Prayer tag · Part of new Series "Hallowed Be Thy Day". Script: 28 checks pass. Not tested: an episode
+filing under an already-saved series (would need saving into JC's local data).
