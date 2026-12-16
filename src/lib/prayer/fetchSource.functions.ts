@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { parsePrimeVideoPage, type StreamingInfo } from "./streaming";
 
 /**
  * Fetches a web page and returns readable text with line structure preserved.
@@ -46,6 +47,7 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
       author: { name: "", handle: "", profileUrl: "" },
       parent: null as PreviewParent | null,
       mediaHint: "" as MediaHint,
+      streaming: null as StreamingInfo | null,
     };
     const guard = guardPreviewUrl(data.url);
     if (!guard.ok) return { ok: false as const, error: guard.error, ...empty };
@@ -92,6 +94,8 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
         author: extractAuthor(html, data.url),
         parent,
         mediaHint: episode.mediaHint,
+        // A Prime Video page: a season (with its episodes) or a movie.
+        streaming: /amazon\.|primevideo\.com/i.test(data.url) ? parsePrimeVideoPage(html) : null,
       };
     } catch {
       return { ok: false as const, error: "Could not reach that link.", ...empty };

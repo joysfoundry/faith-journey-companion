@@ -126,3 +126,16 @@ in a program shows "Lesson"); vessel pages say "Series". Hallow: `/collections/<
 from Hallow; toggle survived a second Look up; `hallow.com/es/prayers/11128715` → Episode · Audio ·
 Prayer tag · Part of new Series "Hallowed Be Thy Day". Script: 28 checks pass. Not tested: an episode
 filing under an already-saved series (would need saving into JC's local data).
+**Prime Video (movies & TV), verified 2026-12-16** (JC's 5 cases, from a Prime Video search; real
+URL shapes may differ outside search): new platform **Prime Video** (`primevideo`: primevideo.com,
+amazon `/gp/video/…`, amazon search with `search-alias=instant-video`) — no longer "Book" from a
+store. `streaming.ts` reads the page: a **season** (title "Watch X - Season N | Prime Video", embedded
+episode list) or a **movie**; an episode has NO page of its own (its ASIN opens Amazon's home), so
+an episode is saved from its season. Dev preview: (1) search URL → card shows only "This is a search
+results page…" + Clear (nothing to save; `isSearchUrl` also covers YouTube/Google/`/search?q=`);
+(3) season → Series "The Chosen" · Movie or TV Series · From new org "The Chosen"; (4) same link,
+One item → "Episode" picker (S1 E1…E8), picking E2 → title "S1 E2: Shabbat", Type Episode, Video,
+Part of new Series "The Chosen"; (5) movie → One item "Elf" · Movie · Video · From General.
+Tracking params `ref_`/`jic`/`crid`/`sprefix` stripped. (2) series without a season: no URL yet —
+covered by unit checks on a season-less title. A later season files under the saved series **by
+name**. Script: 46 checks pass. Not tested live: Season 2 matching a saved "The Chosen".

@@ -403,7 +403,7 @@ function KnowledgePage() {
             Done
           </Button>
           <p className="mt-2 text-center text-[11px] text-muted-foreground">
-            Add the {VOICE_LABEL_SINGULAR.toLowerCase()}&apos;s collections and content above. An empty{" "}
+            Add the {VOICE_LABEL_SINGULAR.toLowerCase()}&apos;s series and content above. An empty{" "}
             {VOICE_LABEL_SINGULAR.toLowerCase()} is discarded.
           </p>
         </TabsContent>

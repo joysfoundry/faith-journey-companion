@@ -691,7 +691,16 @@ export type QuoteKind = "open" | "scripture" | "book" | "article";
  * the auto-detect that matches a pasted URL back to a Voice's channel.
  */
 export type LinkPlatform =
-  "instagram" | "tiktok" | "youtube" | "x" | "facebook" | "podcast" | "website" | "store" | "other";
+  | "instagram"
+  | "tiktok"
+  | "youtube"
+  | "x"
+  | "facebook"
+  | "podcast"
+  | "primevideo" // Prime Video (amazon.com/gp/video/…, primevideo.com) — movies & TV
+  | "website"
+  | "store"
+  | "other";
 
 /**
  * A Collection's *kind* — WHAT the named body of work is (a show, a podcast, a

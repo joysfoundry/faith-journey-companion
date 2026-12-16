@@ -1,4 +1,15 @@
-import { Facebook, Globe, Instagram, Link, Music, Podcast, Store, Twitter, Youtube } from "lucide-react";
+import {
+  Facebook,
+  Globe,
+  Instagram,
+  Link,
+  Music,
+  Podcast,
+  Store,
+  Tv,
+  Twitter,
+  Youtube,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import type { LinkPlatform } from "@/lib/prayer/types";
@@ -15,6 +26,7 @@ export const PLATFORM_ICON: Record<LinkPlatform, LucideIcon> = {
   x: Twitter,
   facebook: Facebook,
   podcast: Podcast,
+  primevideo: Tv,
   website: Globe,
   store: Store,
   other: Link,

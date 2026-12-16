@@ -264,6 +264,7 @@ export const LINK_PLATFORM_LABELS: Record<LinkPlatform, string> = {
   x: "X",
   facebook: "Facebook",
   podcast: "Podcast",
+  primevideo: "Prime Video",
   website: "Website",
   store: "Store",
   other: "Link",
@@ -371,6 +372,8 @@ export function pieceLabel(
     return "Video";
   }
   if (host.includes("podcasts.apple.com") || host.includes("open.spotify.com")) return "Episode";
+  // Prime Video: under a TV series it's an Episode (above); on its own, a Movie.
+  if (isPrimeVideo(ctx.url)) return "Movie";
   if (ctx.media === "video") return "Video";
   if (ctx.media === "audio") return "Episode";
   return CATEGORY_LABELS.post;
@@ -449,6 +452,7 @@ export function detectMedia(url?: string): MediaFormat {
   }
   if (host.includes("podcasts.apple.com") || host.includes("open.spotify.com")) return "audio";
   if (isAudioAppItem(host, path)) return "audio";
+  if (isPrimeVideo(url)) return "video";
   if (host.includes("instagram.com")) return "image";
   return "text";
 }
@@ -484,6 +488,8 @@ export function kindFromPlatform(platform: LinkPlatform): CollectionKind {
       return "podcast";
     case "youtube":
       return "youtube";
+    case "primevideo":
+      return "tv";
     case "store":
       return "store";
     case "instagram":
@@ -513,6 +519,7 @@ export const LINK_PLATFORM_OPTIONS: LinkPlatform[] = [
   "x",
   "facebook",
   "podcast",
+  "primevideo",
   "website",
   "store",
   "other",
@@ -539,9 +546,43 @@ export function detectPlatform(url?: string): LinkPlatform {
   if (host.includes("x.com") || host.includes("twitter.com")) return "x";
   if (host.includes("facebook.com") || host.includes("fb.com")) return "facebook";
   if (host.includes("podcasts.apple.com") || host.includes("open.spotify.com")) return "podcast";
+  if (isPrimeVideo(url)) return "primevideo";
   if (host.includes("amazon.") || host.includes("a.co") || host.includes("audible."))
     return "store";
   return "website";
+}
+
+/**
+ * A Prime Video link (ACTS-204): primevideo.com, Amazon's video pages
+ * (`amazon.com/gp/video/detail/<ASIN>`), or an Amazon search scoped to video
+ * (`search-alias=instant-video`). Movies and TV — never a book.
+ */
+function isPrimeVideo(url?: string): boolean {
+  const raw = (url ?? "").toLowerCase();
+  const { host, path } = hostAndPath(raw);
+  if (host.includes("primevideo.com")) return true;
+  if (!host.includes("amazon.")) return false;
+  return /^\/gp\/video\//.test(path) || /search-alias(=|%3d)instant-video/.test(raw);
+}
+
+/**
+ * A search-results page (ACTS-204) — not a title, a series or a channel, so
+ * there's nothing to save: Amazon `/s?…field-keywords=`, YouTube
+ * `/results?search_query=`, Google, a site's `/search?q=`. The paste card says
+ * to open the result and paste its link instead.
+ */
+export function isSearchUrl(url?: string): boolean {
+  const { host, segs, params } = urlParts(url);
+  if (!host) return false;
+  const first = (segs[0] ?? "").toLowerCase();
+  if (
+    host.includes("amazon.") &&
+    (first === "s" || params.has("field-keywords") || params.has("k"))
+  )
+    return true;
+  if (host.includes("youtube.com") && first === "results") return true;
+  if (/(^|\.)google\./.test(host) && first === "search") return true;
+  return first === "search" && (params.has("q") || params.has("query"));
 }
 
 /**
@@ -627,7 +668,7 @@ export function matchVoice(
  * *is*. Stripped for the canonical URL; the pasted original is kept alongside.
  */
 const TRACKING_PARAM =
-  /^(utm_[a-z_]+|stkn|entrypoint|si|igsh|igshid|fbclid|gclid|dclid|mc_cid|mc_eid|ref_src|feature)$/i;
+  /^(utm_[a-z_]+|stkn|entrypoint|si|igsh|igshid|fbclid|gclid|dclid|mc_cid|mc_eid|ref_src|feature|ref_|jic|crid|sprefix)$/i;
 
 /**
  * The canonical form of a pasted link (ACTS-204): tracking params stripped
@@ -715,6 +756,9 @@ export function detectSourceType(url?: string): "collection" | "content" {
   if (host.includes("open.spotify.com")) return first === "show" ? "collection" : "content";
   if (host.includes("podcasts.apple.com")) return params.has("i") ? "content" : "collection";
   if (platform === "store") return "content";
+  // Prime Video: a title page is a season or a movie — only the page can tell
+  // (see streaming.ts); the paste card sets the tier from it. URL-only: one item.
+  if (platform === "primevideo") return "content";
 
   // Generic site / org app.
   if ([...params.keys()].some((k) => ITEM_PARAM.test(k))) return "content";
@@ -757,7 +801,12 @@ export function collectionRootOf(url?: string): string {
   const { host, segs, params } = urlParts(url);
   if (!host) return "";
   const platform = detectPlatform(url);
-  if (platform === "youtube" || platform === "store" || host.includes("open.spotify.com"))
+  if (
+    platform === "youtube" ||
+    platform === "store" ||
+    platform === "primevideo" ||
+    host.includes("open.spotify.com")
+  )
     return "";
   if (
     platform === "instagram" ||
@@ -1013,6 +1062,8 @@ export function detectCategory(url?: string, _title?: string): KnowledgeCategory
   ) {
     return "post";
   }
+  // Prime Video before the Amazon → book rule: a movie or an episode is a media piece.
+  if (isPrimeVideo(raw)) return "post";
   if (host.includes("amazon.") || host.includes("a.co") || host.includes("audible.")) return "book";
   // An audio-app item (a Hallow prayer) is a media piece — shown as an "Episode".
   if (isAudioAppItem(host, path)) return "post";

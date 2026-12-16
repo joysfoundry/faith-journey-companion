@@ -402,6 +402,7 @@ const LINK_PLATFORMS: LinkPlatform[] = [
   "x",
   "facebook",
   "podcast",
+  "primevideo",
   "website",
   "store",
   "other",
@@ -422,6 +423,11 @@ const detectPlatformSimple = (url: string): LinkPlatform => {
   if (u.includes("x.com") || u.includes("twitter.com")) return "x";
   if (u.includes("facebook.com")) return "facebook";
   if (u.includes("podcasts.apple.com") || u.includes("open.spotify.com")) return "podcast";
+  if (
+    u.includes("primevideo.com") ||
+    (u.includes("amazon.") && (u.includes("/gp/video/") || u.includes("instant-video")))
+  )
+    return "primevideo";
   if (u.includes("amazon.") || u.includes("a.co") || u.includes("audible.")) return "store";
   return "website";
 };

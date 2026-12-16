@@ -310,7 +310,7 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
                 value={collLabel}
                 onChange={(e) => setCollLabel(e.target.value)}
                 placeholder={collNamePlaceholder(collUrlPlatform)}
-                aria-label="New collection name"
+                aria-label="New series name"
                 className="h-9 min-w-[8rem] flex-1"
               />
             </div>
@@ -325,7 +325,7 @@ export function VoiceEditor({ voiceId }: { voiceId: string }) {
                 size="icon"
                 variant="secondary"
                 className="size-9 shrink-0"
-                aria-label="Add collection"
+                aria-label="Add series"
                 onClick={addCollection}
                 disabled={!collUrl.trim()}
               >

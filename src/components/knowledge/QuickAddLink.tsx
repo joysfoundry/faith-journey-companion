@@ -27,6 +27,7 @@ import {
   MEDIA_OPTIONS,
   mediaFromCollectionKind,
   orgBrandName,
+  isSearchUrl,
   tagsFromUrl,
   pieceLabel,
   resolveCollection,
@@ -37,6 +38,7 @@ import { EntitySuggestInput } from "@/components/knowledge/EntitySuggestInput";
 import { fetchLinkPreview } from "@/lib/prayer/fetchSource.functions";
 import { newId } from "@/lib/prayer/compiler";
 import { useApp } from "@/lib/prayer/store";
+import { episodeTitle, type StreamingEpisode, type StreamingInfo } from "@/lib/prayer/streaming";
 import type {
   Collection,
   CollectionKind,
@@ -91,6 +93,11 @@ type Staged = {
   tags: string[];
   /** Content mode: the format the user picked; null = the best guess (`autoMedia`). */
   media: MediaFormat | null;
+  /** A TV season page (Prime Video): its episodes, to save one as One item. */
+  episodes: StreamingEpisode[];
+  season: number | undefined;
+  /** A search-results page — nothing to save; the card says to paste a result. */
+  searchPage: boolean;
 };
 
 /** "Sept 24: God Love You | Hallow" → "Sept 24: God Love You" — drops a trailing
@@ -251,6 +258,8 @@ export function QuickAddLink() {
     // An episode page that names its own series (Hallow) + states its format.
     let parent: { url: string; title: string } | null = null;
     let mediaHint: MediaFormat | null = null;
+    // A Prime Video page: one season of a TV series (with its episodes) or a movie.
+    let streaming: StreamingInfo | null = null;
     try {
       const preview = await runPreview({ data: { url: canonical } });
       if (preview.ok) {
@@ -259,6 +268,7 @@ export function QuickAddLink() {
         author = preview.author;
         parent = preview.parent;
         mediaHint = preview.mediaHint || null;
+        streaming = preview.streaming;
       }
     } catch {
       /* best-effort — fall through to sensible defaults from the URL */
@@ -267,22 +277,59 @@ export function QuickAddLink() {
 
     const platform = detectPlatform(canonical);
     // Re-running Look up on the same link keeps the One item / Series choice.
+    // A TV season is a Series by default; a movie is One item.
     const sourceType =
-      staged && staged.url === canonical ? staged.sourceType : detectSourceType(canonical);
+      staged && staged.url === canonical
+        ? staged.sourceType
+        : streaming?.type === "season"
+          ? "collection"
+          : detectSourceType(canonical);
     // A post URL often omits the handle (an IG reel is just /reel/<id>/), so
     // resolve by the URL first, then by the author's profile page.
     const resolved =
       resolveCollection(canonical, db.voices) ??
       (author.profileUrl ? resolveCollection(author.profileUrl, db.voices) : undefined);
-    const attribution = defaultAttribution(canonical, author, siteName, resolved?.voice);
+    // Streaming: the series is found by NAME — each season has its own link, so
+    // Season 2 files under the same "The Chosen" you saved from Season 1.
+    const seriesName = streaming?.type === "season" ? streaming.name : "";
+    const seriesHit = seriesName
+      ? allCollections.find(
+          (c) => (c.collection.label ?? "").trim().toLowerCase() === seriesName.toLowerCase(),
+        )
+      : undefined;
+    const attribution: Attribution = streaming
+      ? seriesHit
+        ? { mode: "match", voice: seriesHit.voice }
+        : streaming.type === "season"
+          ? // A series is its own maker until you say otherwise ("The Chosen").
+            (() => {
+              const byName = db.voices.find(
+                (v) => v.name.trim().toLowerCase() === seriesName.toLowerCase(),
+              );
+              return byName
+                ? { mode: "match" as const, voice: byName }
+                : { mode: "new" as const, name: seriesName, kind: "organization" as const };
+            })()
+          : { mode: "none" } // a movie: General until you name who made it
+      : defaultAttribution(canonical, author, siteName, resolved?.voice);
 
     // Content's parent: the collection it resolved under, else a new one at the
     // account home / the item's parent path (never the item URL itself, ACTS-178).
     const root = canonicalUrl(author.profileUrl || collectionRootOf(canonical));
     // The page named its series (a Hallow episode → its collection): file it there.
     const parentHit = parent ? resolveCollection(parent.url, db.voices) : undefined;
-    const partOf: PartOf =
-      parent && sourceType === "content"
+    const partOf: PartOf = streaming
+      ? // Set even when it opens as a Series, so flipping to One item files the episode.
+        streaming.type === "season"
+        ? seriesHit
+          ? {
+              mode: "existing",
+              collectionId: seriesHit.collection.id,
+              label: collectionLabel(seriesHit.collection),
+            }
+          : { mode: "new", label: seriesName, url: canonical, kind: "tv" }
+        : { mode: "none", label: "" }
+      : parent && sourceType === "content"
         ? parentHit?.channel
           ? {
               mode: "existing",
@@ -310,9 +357,12 @@ export function QuickAddLink() {
               }
             : { mode: "none", label: "" };
 
-    const pageTitle =
-      stripSiteSuffix(title, siteName, orgBrandName(canonical)) ||
-      fallbackTitle(canonical, siteName, author);
+    const pageTitle = streaming
+      ? streaming.type === "season" && streaming.season
+        ? `${streaming.name} – Season ${streaming.season}`
+        : streaming.name
+      : stripSiteSuffix(title, siteName, orgBrandName(canonical)) ||
+        fallbackTitle(canonical, siteName, author);
     // A program is a Series, not one item: a piece inside one is a lesson (`post`).
     const detected = detectCategory(canonical);
     const category: KnowledgeCategory = detected === "program" ? "post" : detected;
@@ -326,6 +376,7 @@ export function QuickAddLink() {
       siteName,
       author,
       collectionName:
+        seriesName ||
         (isHandlePlatform(platform) && author.handle ? `@${author.handle}` : "") ||
         bareTitle(title) ||
         nameFromPath(canonical) ||
@@ -340,6 +391,9 @@ export function QuickAddLink() {
       pin: false,
       tags: tagsFromUrl(canonical),
       media: mediaHint,
+      episodes: streaming?.episodes ?? [],
+      season: streaming?.season,
+      searchPage: isSearchUrl(canonical),
     });
   }
 
@@ -501,11 +555,13 @@ export function QuickAddLink() {
   })();
   const media: MediaFormat = staged?.media ?? autoMedia;
   const canSave = staged
-    ? isCollection
-      ? staged.attribution.mode !== "none" &&
-        !staged.duplicateOf &&
-        Boolean(staged.collectionName.trim())
-      : true
+    ? staged.searchPage
+      ? false
+      : isCollection
+        ? staged.attribution.mode !== "none" &&
+          !staged.duplicateOf &&
+          Boolean(staged.collectionName.trim())
+        : true
     : false;
 
   return (
@@ -535,7 +591,25 @@ export function QuickAddLink() {
         </Button>
       </div>
 
-      {staged ? (
+      {staged?.searchPage ? (
+        // A search page has nothing to save — say what to paste instead.
+        <div className="space-y-3 rounded-lg border border-border/60 bg-muted/20 p-3">
+          <p className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            This is a search results page, not a title. Open the series, movie or item you want,
+            then paste that page's link.
+          </p>
+          <Button
+            variant="secondary"
+            className="h-9"
+            onClick={() => {
+              setStaged(null);
+              setUrl("");
+            }}
+          >
+            Clear
+          </Button>
+        </div>
+      ) : staged ? (
         <div className="space-y-3 rounded-lg border border-border/60 bg-muted/20 p-3">
           {/* Saving as — the tier, inferred from the URL's shape, one tap to flip. */}
           <div className="space-y-1">
@@ -610,6 +684,35 @@ export function QuickAddLink() {
                   className="h-9"
                 />
               </div>
+              {staged.episodes.length ? (
+                // Prime Video episodes have no link of their own: pick one from the season.
+                <div className="space-y-1">
+                  <label className="text-xs uppercase tracking-wide text-muted-foreground">
+                    Episode
+                  </label>
+                  <select
+                    defaultValue=""
+                    onChange={(e) => {
+                      const ep = staged.episodes.find((x) => String(x.number) === e.target.value);
+                      if (ep) patch({ title: episodeTitle(staged.season, ep) });
+                    }}
+                    aria-label="Episode"
+                    className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                  >
+                    <option value="" disabled>
+                      Choose an episode…
+                    </option>
+                    {staged.episodes.map((ep) => (
+                      <option key={ep.number} value={ep.number}>
+                        {episodeTitle(staged.season, ep)}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[11px] text-muted-foreground">
+                    Prime Video episodes share their season's link — the link opens the season.
+                  </p>
+                </div>
+              ) : null}
               <div className="flex items-center gap-2">
                 <select
                   value={staged.category}
