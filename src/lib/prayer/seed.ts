@@ -20,6 +20,14 @@ export const SEED_EPOCH = "2024-01-01T00:00:00.000Z";
 
 const now = SEED_EPOCH;
 
+/**
+ * The Hail, Holy Queen as seeded before ACTS-208 — kept so `applySeedUpdates` can
+ * tell an untouched copy (which gets the longer wording) from a reworded one.
+ */
+export const HAIL_HOLY_QUEEN_BEFORE_208 = `Hail, Holy Queen, Mother of Mercy; hail our life, our sweetness and our hope! To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears.
+
+Turn then, most gracious advocate, your eyes of mercy towards us; and after this our exile, show to us the blessed fruit of your womb, Jesus. O clement, O loving, O sweet Virgin Mary!`;
+
 function prayer(
   id: string,
   title: string,
@@ -265,9 +273,13 @@ As it was in the beginning, is now, and ever shall be, world without end. Amen.`
     "hail-holy-queen",
     "Hail, Holy Queen",
     "devotional",
-    `Hail, Holy Queen, Mother of Mercy; hail our life, our sweetness and our hope! To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears.
+    `${HAIL_HOLY_QUEEN_BEFORE_208}
 
-Turn then, most gracious advocate, your eyes of mercy towards us; and after this our exile, show to us the blessed fruit of your womb, Jesus. O clement, O loving, O sweet Virgin Mary!`,
+V. Pray for us, O Holy Mother of God.
+R. That we may be made worthy of the promises of Christ.
+
+V. Let us pray.
+R. O God, whose only begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life; grant, we beseech You, that meditating upon these mysteries, in the Most Holy Rosary of the Blessed Virgin Mary, we may both imitate what they contain and obtain what they promise. We ask this through the same Christ Our Lord. Amen.`,
     ["rosary", "closing"],
   ),
   prayer(
@@ -1570,18 +1582,18 @@ function rosaryItems(templateId: string, extras: { fatima: boolean; peace: boole
 const rosaryItemsList = rosaryItems("tpl-rosary", { fatima: true, peace: false });
 
 /**
- * The Caro Family Rosary, as the family prays it (JC's in-app edit, ACTS-207): it
+ * The Caro Family Rosary, as the family prays it (JC's in-app edits, ACTS-207/208): it
  * opens with the two family consecrations (Sacred Heart, then Immaculate Heart),
  * keeps the Fatima Prayer + Prayer for Peace after every decade, and sings the
- * Fatima Hymn's chorus then a verse after decades 1–4 — the hymn's four verses
- * across the first four decades, the fifth decade left un-sung. It closes with
- * the Hail Holy Queen, the Memorare, the Family Prayer, and the family's
- * intentions.
+ * Fatima Hymn's chorus, a verse, then the chorus again after decades 1–4 — the
+ * hymn's four verses across the first four decades, the fifth decade left un-sung.
+ * It closes with the Hail Holy Queen, the Memorare, the Family Prayer, the
+ * St. Michael Prayer, and the family's intentions.
  *
  * Existing installs get this version once via `applySeedUpdates` in store.ts,
  * keyed by `CARO_ROSARY_SEED_UPDATE` — a further change needs a new key.
  */
-export const CARO_ROSARY_SEED_UPDATE = "acts-207-caro-rosary";
+export const CARO_ROSARY_SEED_UPDATE = "acts-208-caro-rosary";
 
 function caroRosaryItems(): TemplateItem[] {
   const templateId = "tpl-caro-rosary";
@@ -1604,12 +1616,13 @@ function caroRosaryItems(): TemplateItem[] {
     add({ kind: "prayer", prayer_id: "glory-be" });
     add({ kind: "prayer", prayer_id: "fatima-prayer" });
     add({ kind: "prayer", prayer_id: "prayer-for-peace" });
-    // Chorus (ordinal 5) then verse d after decades 1–4; the fifth decade is un-sung.
-    if (d <= 4) add({ kind: "song", prayer_id: "fatima-hymn", song_segments: [5, d] });
+    // Chorus (ordinal 5), verse d, chorus after decades 1–4; the fifth decade is un-sung.
+    if (d <= 4) add({ kind: "song", prayer_id: "fatima-hymn", song_segments: [5, d, 5] });
   }
   add({ kind: "prayer", prayer_id: "hail-holy-queen" });
   add({ kind: "prayer", prayer_id: "memorare" });
   add({ kind: "prayer", prayer_id: "family-prayer" });
+  add({ kind: "prayer", prayer_id: "st-michael-prayer" });
   add({
     kind: "intention",
     label: "Intentions",

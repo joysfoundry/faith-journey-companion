@@ -44,7 +44,12 @@ import {
   shownBibleVersionIds,
   type BibleTranslation,
 } from "@/lib/bible/apps";
-import { CARO_ROSARY_SEED_UPDATE, createSeedDatabase, LECTIO_TEMPLATE_ID } from "./seed";
+import {
+  CARO_ROSARY_SEED_UPDATE,
+  createSeedDatabase,
+  HAIL_HOLY_QUEEN_BEFORE_208,
+  LECTIO_TEMPLATE_ID,
+} from "./seed";
 import { detectRepetitionCount, stripRepetition } from "./importer";
 import {
   completeSessionItem,
@@ -705,7 +710,7 @@ function normalizeContent(raw: Record<string, unknown>): KnowledgeItem {
 }
 
 /**
- * One-time seed updates for existing installs (ACTS-207). A seed change alone
+ * One-time seed updates for existing installs (ACTS-207, ACTS-208). A seed change alone
  * never reaches stored data — `{...seed, ...parsed}` keeps each stored
  * collection whole — and a STORAGE_KEY bump would reset everyone. Instead each
  * update runs once, then its key is recorded in `settings.seed_updates_applied`
@@ -736,6 +741,20 @@ function applySeedUpdates(db: Database, seed: Database): Database {
         ),
       ],
       template_items: [...db.template_items.filter((i) => i.template_id !== caroId), ...items],
+    };
+  }
+  // The longer Hail, Holy Queen, for every rosary (ACTS-208). Only an untouched
+  // copy, or one differing from the new wording just in spacing, is replaced —
+  // anyone's own wording stays.
+  const squash = (t: string) => t.replace(/\s+/g, " ").trim();
+  const queen = seed.prayer_versions.find((v) => v.id === "hail-holy-queen-v1");
+  if (queen) {
+    const replaceable = [HAIL_HOLY_QUEEN_BEFORE_208, queen.body].map(squash);
+    next = {
+      ...next,
+      prayer_versions: next.prayer_versions.map((v) =>
+        v.id === queen.id && replaceable.includes(squash(v.body)) ? { ...v, body: queen.body } : v,
+      ),
     };
   }
   return {
