@@ -667,8 +667,10 @@ function songSelectionSummary(
 
 /**
  * Pick which verses / chorus this placement sings, and in what order. Tapping a
- * part adds it to the sung order (the badge shows its position); tapping again
- * removes it. Nothing selected = the whole song. The placement is one sung step.
+ * part adds it to the end of the sung order, so a chorus can be repeated
+ * (Chorus → Verse II → Chorus); the badge shows every position it holds. The
+ * order is listed above, each entry removable. Nothing selected = the whole
+ * song. The placement is one sung step.
  */
 function SongSegmentsEditor({
   item,
@@ -691,11 +693,12 @@ function SongSegmentsEditor({
     );
   }
 
-  const toggle = (ordinal: number) => {
-    const next = chosen.includes(ordinal)
-      ? chosen.filter((o) => o !== ordinal)
-      : [...chosen, ordinal];
-    onChange({ song_segments: next });
+  const append = (ordinal: number) => onChange({ song_segments: [...chosen, ordinal] });
+  const removeAt = (index: number) =>
+    onChange({ song_segments: chosen.filter((_, i) => i !== index) });
+  const labelFor = (ordinal: number) => {
+    const s = segments.find((x) => x.ordinal === ordinal);
+    return s ? segLabel(s) : `#${ordinal}`;
   };
 
   return (
@@ -703,30 +706,52 @@ function SongSegmentsEditor({
       <p className="text-xs text-muted-foreground">
         {chosen.length === 0
           ? "Singing the whole song. Tap parts to sing only those — in the order you tap."
-          : `Sung in order: ${songSelectionSummary(item, prayer, db)}`}
+          : "Sung in this order. Tap a part again to repeat it."}
       </p>
+      {chosen.length > 0 ? (
+        <ol className="flex flex-wrap gap-1.5">
+          {chosen.map((o, i) => (
+            <li
+              key={i}
+              className="flex items-center gap-1 rounded-full bg-secondary py-0.5 pl-2.5 pr-1 text-xs"
+            >
+              <span className="tabular-nums">
+                {i + 1}. {labelFor(o)}
+              </span>
+              <button
+                type="button"
+                onClick={() => removeAt(i)}
+                aria-label={`Remove ${labelFor(o)} from position ${i + 1}`}
+                className="rounded-full p-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="size-3" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       <div className="space-y-1">
         {segments.map((s) => {
-          const order = chosen.indexOf(s.ordinal);
-          const active = order >= 0;
+          const positions = chosen.flatMap((o, i) => (o === s.ordinal ? [i + 1] : []));
+          const active = positions.length > 0;
           const firstLine = s.body.split("\n")[0] ?? "";
           return (
             <button
               key={s.ordinal}
               type="button"
-              onClick={() => toggle(s.ordinal)}
+              onClick={() => append(s.ordinal)}
               className={`flex w-full items-start gap-2 rounded-md border px-2 py-1.5 text-left transition ${
                 active ? "border-primary bg-primary/5" : "border-input hover:border-primary/50"
               }`}
             >
               <span
-                className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold tabular-nums ${
+                className={`mt-0.5 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1 text-[10px] font-semibold tabular-nums ${
                   active
                     ? "bg-primary text-primary-foreground"
                     : "border border-border text-muted-foreground"
                 }`}
               >
-                {active ? order + 1 : ""}
+                {positions.join(", ")}
               </span>
               <span className="min-w-0">
                 <span className="block text-xs font-medium">{segLabel(s)}</span>
