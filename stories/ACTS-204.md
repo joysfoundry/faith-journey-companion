@@ -94,11 +94,17 @@ if it's a new section root, offer it as a **channel**. The user shouldn't have t
 ## Tests
 **📋 Results page (JC reviews here):** https://claude.ai/artifact/KvZrRQhGqQTQdTPhvfK8aT (private;
 slug `993f2958-6d33-4823-b8e1-373ef3aae3e0`). Every test, its link, latest output, pass/fail.
-**To refresh, whenever the paste flow changes:** (1) paste each link in `docs/test-results/paste-live.json`
-into Vessels › Add in the dev preview and record what the card shows (update `ran` + `code`);
-(2) `npx tsx scripts/verify-paste-resolver.ts --report` (rule checks + rebuilds
-`docs/test-results/paste-link-tests.html`); (3) republish that file to the SAME slug.
-**Run 2026-12-30:** rule checks 66/66; live 18 pass, 4 fail, 1 for JC to decide, 4 not tested. Fails:
+**To run, revise, add or automate a test:** `docs/test-results/README.md`. Tests have permanent IDs:
+PL-… (live, `paste-cases.json`) and PR-… (rules, `scripts/verify-paste-resolver.ts`); every run is kept
+in `paste-runs.json`. Refresh the page (SAME slug) whenever the paste flow changes.
+**Run 2, 2026-12-30 (`67d8bef`):** rules 71/71; live 24 pass, 0 fail, 1 for JC to decide, 3 not tested.
+Fixed: PL-03 homilies are a Series (the page's own data shows video episodes), PL-06 Ascension video is
+From Ascension Press, PL-23 an episode's own link saves that episode, PL-25 Season 2 says already saved;
+plus two found this run: PL-26 Amazon's blank page is retried, then says so instead of saving a junk
+movie, and PL-28 a homily episode files under Sunday Homilies (its own title isn't picked up yet).
+An episode picked from its season now saves its own link. Waiting on JC: PL-12 (Daily Fr. Mike or
+Minute Homilies?), and links for PL-04, PL-10, PL-19.
+**Run 1, 2026-12-30:** rule checks 66/66; live 18 pass, 4 fail, 1 for JC to decide, 4 not tested. Fails:
 `/podcasts/homily` guessed Podcast (planned: video series); an Ascension YouTube video is From "YouTube"
 instead of Ascension Press; a Prime Video episode's own link opens as the whole series; pasting Season 2
 as a Series adds a second "The Chosen". Corrects the 2026-12-16 note below: an episode DOES have its own

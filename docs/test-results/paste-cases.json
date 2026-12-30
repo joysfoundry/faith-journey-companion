@@ -1,0 +1,493 @@
+[
+  {
+    "id": "PL-01",
+    "test": "Ascension website",
+    "steps": [
+      {
+        "paste": "https://ascensionpress.com"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Ascension",
+      "kind": "Website",
+      "from": "Ascension Press"
+    }
+  },
+  {
+    "id": "PL-02",
+    "test": "Ascension podcast",
+    "steps": [
+      {
+        "paste": "https://app.ascensionpress.com/podcasts/bible"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "The Bible in a Year",
+      "kind": "Podcast",
+      "from": "Ascension Press"
+    }
+  },
+  {
+    "id": "PL-03",
+    "test": "Ascension homilies (video series)",
+    "steps": [
+      {
+        "paste": "https://app.ascensionpress.com/podcasts/homily"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Sunday Homilies",
+      "kind": "Series",
+      "from": "Ascension Press"
+    }
+  },
+  {
+    "id": "PL-04",
+    "test": "Ascension study plan",
+    "steps": [
+      {
+        "paste": "https://app.ascensionpress.com/study-plans/0dc5…"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "kind": "Program",
+      "from": "Ascension Press"
+    },
+    "needs": "the full link (only a shortened one is on file)"
+  },
+  {
+    "id": "PL-05",
+    "test": "YouTube channel, organization",
+    "steps": [
+      {
+        "paste": "https://www.youtube.com/@AscensionPresents"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Ascension Presents",
+      "kind": "YouTube Channel",
+      "from": "Ascension Press"
+    }
+  },
+  {
+    "id": "PL-06",
+    "test": "YouTube video, organization",
+    "steps": [
+      {
+        "paste": "https://www.youtube.com/watch?v=6108EZAt-FA"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "How to Pray When You Feel Far from God (w/ Fr. Fernando Camou)",
+      "type": "Video",
+      "format": "Video",
+      "from": "Ascension Press",
+      "partOf": "Ascension Presents"
+    }
+  },
+  {
+    "id": "PL-07",
+    "test": "YouTube channel, individual",
+    "steps": [
+      {
+        "paste": "https://www.youtube.com/@anamunley"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "AfterMass with Ana Munley",
+      "kind": "YouTube Channel",
+      "from": "@anamunley"
+    }
+  },
+  {
+    "id": "PL-08",
+    "test": "YouTube video, individual",
+    "steps": [
+      {
+        "paste": "https://www.youtube.com/watch?v=Q-D3YLXg710"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Scientists Measured What The Rosary Does To Your Heart and Brain",
+      "type": "Video",
+      "format": "Video",
+      "from": "@anamunley",
+      "partOf": "AfterMass with Ana Munley"
+    }
+  },
+  {
+    "id": "PL-09",
+    "test": "Instagram profile",
+    "steps": [
+      {
+        "paste": "https://www.instagram.com/anamunley"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Ana Munley",
+      "kind": "Social Profile",
+      "from": "@anamunley"
+    }
+  },
+  {
+    "id": "PL-10",
+    "test": "Instagram reel",
+    "steps": [
+      {
+        "paste": "https://www.instagram.com/reel/DdCu…"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "type": "Reel",
+      "format": "Video"
+    },
+    "needs": "the full link (only a shortened one is on file)"
+  },
+  {
+    "id": "PL-11",
+    "test": "Hallow website (comes already saved)",
+    "steps": [
+      {
+        "paste": "https://hallow.com"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "kind": "Website",
+      "from": "Hallow",
+      "canSave": false
+    }
+  },
+  {
+    "id": "PL-12",
+    "test": "Hallow prayer",
+    "steps": [
+      {
+        "paste": "https://hallow.com/prayers/1019175"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Ask, Offer, Accept",
+      "type": "Episode",
+      "format": "Audio",
+      "from": "Hallow",
+      "partOf": "Minute Homilies",
+      "tags": ["Prayer"]
+    },
+    "decide": "Hallow’s own page puts this prayer in Daily Fr. Mike, not Minute Homilies as planned. Is that right?"
+  },
+  {
+    "id": "PL-13",
+    "test": "Hallow series",
+    "steps": [
+      {
+        "paste": "https://hallow.com/collections/2230/"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Hallowed Be Thy Day",
+      "kind": "Series",
+      "from": "Hallow",
+      "canSave": true
+    }
+  },
+  {
+    "id": "PL-14",
+    "test": "Hallow episode",
+    "steps": [
+      {
+        "paste": "https://hallow.com/prayers/11117077/"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Sept 24: God Love You",
+      "type": "Episode",
+      "format": "Audio",
+      "from": "Hallow",
+      "partOf": "Hallowed Be Thy Day",
+      "partOfIs": "new",
+      "tags": ["Prayer"]
+    }
+  },
+  {
+    "id": "PL-15",
+    "test": "Hallow episode, Spanish link",
+    "steps": [
+      {
+        "paste": "https://hallow.com/es/prayers/11128715/"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Dec 11: In a Single Moment",
+      "type": "Episode",
+      "format": "Audio",
+      "from": "Hallow",
+      "partOf": "Hallowed Be Thy Day",
+      "tags": ["Prayer"]
+    }
+  },
+  {
+    "id": "PL-16",
+    "test": "Hallow episode, series already saved",
+    "steps": [
+      {
+        "paste": "https://hallow.com/collections/2230/"
+      },
+      {
+        "save": true
+      },
+      {
+        "paste": "https://hallow.com/prayers/11117077/"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Sept 24: God Love You",
+      "type": "Episode",
+      "format": "Audio",
+      "from": "Hallow",
+      "partOf": "Hallowed Be Thy Day",
+      "partOfIs": "already saved"
+    }
+  },
+  {
+    "id": "PL-17",
+    "test": "Hallow series pasted twice",
+    "steps": [
+      {
+        "paste": "https://hallow.com/collections/2230/"
+      },
+      {
+        "save": true
+      },
+      {
+        "paste": "https://hallow.com/collections/2230/"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Hallowed Be Thy Day",
+      "kind": "Series",
+      "from": "Hallow",
+      "canSave": false
+    }
+  },
+  {
+    "id": "PL-18",
+    "test": "Prime Video search page",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&field-keywords=chosen&crid=13Y4I3UHEMF2M&sprefix=chosen%2Cinstant-video%2C261"
+      }
+    ],
+    "expect": {
+      "card": "Search page message",
+      "canSave": false
+    }
+  },
+  {
+    "id": "PL-19",
+    "test": "Prime Video series, no season in the link",
+    "steps": [
+      {
+        "paste": "No link yet"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "The Chosen",
+      "kind": "Movie or TV Series",
+      "from": "The Chosen"
+    },
+    "needs": "a real link"
+  },
+  {
+    "id": "PL-20",
+    "test": "Prime Video series, one season",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "The Chosen",
+      "kind": "Movie or TV Series",
+      "from": "The Chosen",
+      "canSave": true
+    }
+  },
+  {
+    "id": "PL-21",
+    "test": "Prime Video episode, picked from its season",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1"
+      },
+      {
+        "switch": "One item"
+      },
+      {
+        "episode": 2
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "S1 E2: Shabbat",
+      "type": "Episode",
+      "format": "Video",
+      "from": "The Chosen",
+      "partOf": "The Chosen",
+      "link": "https://www.amazon.com/gp/video/detail/B0F89FP2NM"
+    }
+  },
+  {
+    "id": "PL-22",
+    "test": "Prime Video movie",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "Elf",
+      "type": "Movie",
+      "format": "Video",
+      "from": "General",
+      "partOf": ""
+    }
+  },
+  {
+    "id": "PL-23",
+    "test": "Prime Video episode, its own link",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0F89FP2NM"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "S1 E2: Shabbat",
+      "type": "Episode",
+      "format": "Video",
+      "from": "The Chosen",
+      "partOf": "The Chosen"
+    }
+  },
+  {
+    "id": "PL-24",
+    "test": "Prime Video season 2 episode, series already saved",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1"
+      },
+      {
+        "save": true
+      },
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2"
+      },
+      {
+        "switch": "One item"
+      },
+      {
+        "episode": 1
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "name": "S2 E1: Thunder",
+      "type": "Episode",
+      "format": "Video",
+      "from": "The Chosen",
+      "partOf": "The Chosen",
+      "partOfIs": "already saved"
+    }
+  },
+  {
+    "id": "PL-25",
+    "test": "Prime Video season 2 as a series, already saved",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1"
+      },
+      {
+        "save": true
+      },
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "The Chosen",
+      "kind": "Movie or TV Series",
+      "from": "The Chosen",
+      "canSave": false
+    }
+  },
+  {
+    "id": "PL-26",
+    "test": "Prime Video page that can’t be read",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B000000000"
+      }
+    ],
+    "expect": {
+      "card": "Could not read message",
+      "canSave": false
+    },
+    "note": "A made-up title id, to see what the card does when Amazon gives no title page."
+  },
+  {
+    "id": "PL-27",
+    "test": "Look up again keeps One item",
+    "steps": [
+      {
+        "paste": "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1"
+      },
+      {
+        "switch": "One item"
+      },
+      {
+        "lookup": true
+      }
+    ],
+    "expect": {
+      "card": "One item"
+    }
+  },
+  {
+    "id": "PL-28",
+    "test": "Ascension homily, one episode",
+    "steps": [
+      {
+        "paste": "https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875"
+      }
+    ],
+    "expect": {
+      "card": "One item",
+      "type": "Episode",
+      "format": "Video",
+      "from": "Ascension Press",
+      "partOf": "Sunday Homilies"
+    },
+    "note": "The title comes from the show’s page. The episode’s own name isn’t picked up yet."
+  }
+]

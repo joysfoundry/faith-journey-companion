@@ -1,0 +1,377 @@
+[
+  {
+    "run": 1,
+    "date": "December 30, 2026",
+    "code": "db7af46",
+    "live": {
+      "PL-01": {
+        "status": "pass",
+        "actual": "Series “Ascension” · Website · From Ascension Press"
+      },
+      "PL-02": {
+        "status": "pass",
+        "actual": "Series “The Bible in a Year” · Podcast · From Ascension Press"
+      },
+      "PL-03": {
+        "status": "fail",
+        "actual": "Series “Sunday Homilies” · Podcast · From Ascension Press"
+      },
+      "PL-04": {
+        "status": "untested",
+        "actual": "Not run on a real page"
+      },
+      "PL-05": {
+        "status": "pass",
+        "actual": "Series “Ascension Presents” · YouTube Channel · From Ascension Press"
+      },
+      "PL-06": {
+        "status": "fail",
+        "actual": "One item · Video · From “YouTube” · Part of Ascension Presents"
+      },
+      "PL-07": {
+        "status": "pass",
+        "actual": "Series “AfterMass with Ana Munley” · YouTube Channel · From @anamunley"
+      },
+      "PL-08": {
+        "status": "pass",
+        "actual": "One item · Video · From @anamunley · Part of AfterMass with Ana Munley"
+      },
+      "PL-09": {
+        "status": "pass",
+        "actual": "Series “Ana Munley” · Social Profile · From @anamunley"
+      },
+      "PL-10": {
+        "status": "untested",
+        "actual": "Not run on a real page"
+      },
+      "PL-11": {
+        "status": "pass",
+        "actual": "“Already saved — Website is a series of Hallow.” Add is turned off"
+      },
+      "PL-12": {
+        "status": "decide",
+        "actual": "One item “Ask, Offer, Accept” · Episode · Audio · Prayer tag · Part of Daily Fr. Mike"
+      },
+      "PL-13": {
+        "status": "pass",
+        "actual": "Series “Hallowed Be Thy Day” · Series · From Hallow"
+      },
+      "PL-14": {
+        "status": "pass",
+        "actual": "One item “Sept 24: God Love You” · Episode · Audio · Prayer tag · Part of Hallowed Be Thy Day"
+      },
+      "PL-15": {
+        "status": "pass",
+        "actual": "One item “Dec 11: In a Single Moment” · Episode · Audio · Prayer tag · Part of Hallowed Be Thy Day"
+      },
+      "PL-16": {
+        "status": "pass",
+        "actual": "Part of the saved Hallowed Be Thy Day · no new series offered"
+      },
+      "PL-17": {
+        "status": "pass",
+        "actual": "“Already saved — Hallowed Be Thy Day is a series of Hallow.” Add is turned off"
+      },
+      "PL-18": {
+        "status": "pass",
+        "actual": "“This is a search results page, not a title…” with no save button"
+      },
+      "PL-19": {
+        "status": "untested",
+        "actual": "Not run"
+      },
+      "PL-20": {
+        "status": "pass",
+        "actual": "Series “The Chosen” · Movie or TV Series · From The Chosen"
+      },
+      "PL-21": {
+        "status": "pass",
+        "actual": "One item “S1 E2: Shabbat” · Episode · Video · Part of The Chosen (8 episodes listed)"
+      },
+      "PL-22": {
+        "status": "pass",
+        "actual": "One item “Elf” · Movie · Video · From General"
+      },
+      "PL-23": {
+        "status": "fail",
+        "actual": "Series “The Chosen”"
+      },
+      "PL-24": {
+        "status": "pass",
+        "actual": "One item “S2 E1: Thunder” · Episode · Part of the saved The Chosen"
+      },
+      "PL-25": {
+        "status": "fail",
+        "actual": "Adds a second series named “The Chosen”"
+      },
+      "PL-26": {
+        "status": "untested",
+        "actual": "Not seen on the card"
+      },
+      "PL-27": {
+        "status": "pass",
+        "actual": "Stayed on One item"
+      }
+    },
+    "rules": {
+      "PR-01": "pass",
+      "PR-02": "pass",
+      "PR-03": "pass",
+      "PR-04": "pass",
+      "PR-05": "pass",
+      "PR-06": "pass",
+      "PR-07": "pass",
+      "PR-08": "pass",
+      "PR-09": "pass",
+      "PR-10": "pass",
+      "PR-11": "pass",
+      "PR-12": "pass",
+      "PR-13": "pass",
+      "PR-14": "pass",
+      "PR-15": "pass",
+      "PR-16": "pass",
+      "PR-17": "pass",
+      "PR-18": "pass",
+      "PR-19": "pass",
+      "PR-20": "pass",
+      "PR-21": "pass",
+      "PR-22": "pass",
+      "PR-23": "pass",
+      "PR-24": "pass",
+      "PR-25": "pass",
+      "PR-26": "pass",
+      "PR-27": "pass",
+      "PR-28": "pass",
+      "PR-29": "pass",
+      "PR-30": "pass",
+      "PR-31": "pass",
+      "PR-32": "pass",
+      "PR-33": "pass",
+      "PR-34": "pass",
+      "PR-35": "pass",
+      "PR-36": "pass",
+      "PR-37": "pass",
+      "PR-38": "pass",
+      "PR-39": "pass",
+      "PR-40": "pass",
+      "PR-41": "pass",
+      "PR-42": "pass",
+      "PR-43": "pass",
+      "PR-44": "pass",
+      "PR-45": "pass",
+      "PR-46": "pass",
+      "PR-47": "pass",
+      "PR-48": "pass",
+      "PR-49": "pass",
+      "PR-50": "pass",
+      "PR-51": "pass",
+      "PR-52": "pass",
+      "PR-53": "pass",
+      "PR-54": "pass",
+      "PR-55": "pass",
+      "PR-56": "pass",
+      "PR-57": "pass",
+      "PR-58": "pass",
+      "PR-59": "pass",
+      "PR-60": "pass",
+      "PR-61": "pass",
+      "PR-62": "pass",
+      "PR-63": "pass",
+      "PR-64": "pass",
+      "PR-65": "pass",
+      "PR-66": "pass"
+    }
+  },
+  {
+    "run": 2,
+    "date": "December 30, 2026",
+    "code": "67d8bef",
+    "live": {
+      "PL-01": {
+        "status": "pass",
+        "actual": "Series “Ascension” · Website · From Ascension Press"
+      },
+      "PL-02": {
+        "status": "pass",
+        "actual": "Series “The Bible in a Year” · Podcast · From Ascension Press"
+      },
+      "PL-03": {
+        "status": "pass",
+        "actual": "Series “Sunday Homilies” · Series · From Ascension Press"
+      },
+      "PL-04": {
+        "status": "untested",
+        "actual": "Not run"
+      },
+      "PL-05": {
+        "status": "pass",
+        "actual": "Series “Ascension Presents” · YouTube Channel · From Ascension Press"
+      },
+      "PL-06": {
+        "status": "pass",
+        "actual": "One item “How to Pray When You Feel Far from God (w/ Fr. Fernando Camou)” · Video · Video · From Ascension Press · Part of Ascension Presents (new)"
+      },
+      "PL-07": {
+        "status": "pass",
+        "actual": "Series “AfterMass with Ana Munley” · YouTube Channel · From @anamunley"
+      },
+      "PL-08": {
+        "status": "pass",
+        "actual": "One item “Scientists Measured What The Rosary Does To Your Heart and Brain” · Video · Video · From @anamunley · Part of AfterMass with Ana Munley (new)"
+      },
+      "PL-09": {
+        "status": "pass",
+        "actual": "Series “Ana Munley” · Social Profile · From @anamunley"
+      },
+      "PL-10": {
+        "status": "untested",
+        "actual": "Not run"
+      },
+      "PL-11": {
+        "status": "pass",
+        "actual": "Series “#1 App for Christian & Catholic Prayer, Meditation, Bible + Sleep” · Website · From Hallow · Nothing to add (button off or absent)"
+      },
+      "PL-12": {
+        "status": "decide",
+        "actual": "One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer"
+      },
+      "PL-13": {
+        "status": "pass",
+        "actual": "Series “Hallowed Be Thy Day” · Series · From Hallow"
+      },
+      "PL-14": {
+        "status": "pass",
+        "actual": "One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/prayers/11117077"
+      },
+      "PL-15": {
+        "status": "pass",
+        "actual": "One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/es/prayers/11128715"
+      },
+      "PL-16": {
+        "status": "pass",
+        "actual": "One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved) · Tag Prayer · Saves https://hallow.com/prayers/11117077"
+      },
+      "PL-17": {
+        "status": "pass",
+        "actual": "Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)"
+      },
+      "PL-18": {
+        "status": "pass",
+        "actual": "Search page message · Nothing to add (button off or absent)"
+      },
+      "PL-19": {
+        "status": "untested",
+        "actual": "Not run"
+      },
+      "PL-20": {
+        "status": "pass",
+        "actual": "Series “The Chosen” · Movie or TV Series · From The Chosen"
+      },
+      "PL-21": {
+        "status": "pass",
+        "actual": "One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen (new) · Saves https://www.amazon.com/gp/video/detail/B0F89FP2NM"
+      },
+      "PL-22": {
+        "status": "pass",
+        "actual": "One item “Elf” · Movie · Video · From General · Saves https://www.amazon.com/gp/video/detail/B09PQDYN2R"
+      },
+      "PL-23": {
+        "status": "pass",
+        "actual": "One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen (new)"
+      },
+      "PL-24": {
+        "status": "pass",
+        "actual": "One item “S2 E1: Thunder” · Episode · Video · From The Chosen · Part of The Chosen (already saved) · Saves https://www.amazon.com/gp/video/detail/B0CV56LDCG"
+      },
+      "PL-25": {
+        "status": "pass",
+        "actual": "Series “The Chosen” · Movie or TV Series · From The Chosen · Nothing to add (button off or absent)"
+      },
+      "PL-26": {
+        "status": "pass",
+        "actual": "Could not read message · Nothing to add (button off or absent)"
+      },
+      "PL-27": {
+        "status": "pass",
+        "actual": "One item “The Chosen – Season 1” · Episode · Video · From The Chosen · Part of The Chosen (new) · Saves https://www.amazon.com/gp/video/detail/B0H2JLWW81"
+      },
+      "PL-28": {
+        "status": "pass",
+        "actual": "One item “Sunday Homilies | The Ascension Web App” · Episode · Video · From Ascension Press · Part of Sunday Homilies (new)"
+      }
+    },
+    "rules": {
+      "PR-01": "pass",
+      "PR-02": "pass",
+      "PR-03": "pass",
+      "PR-04": "pass",
+      "PR-05": "pass",
+      "PR-06": "pass",
+      "PR-07": "pass",
+      "PR-08": "pass",
+      "PR-09": "pass",
+      "PR-10": "pass",
+      "PR-11": "pass",
+      "PR-12": "pass",
+      "PR-13": "pass",
+      "PR-14": "pass",
+      "PR-15": "pass",
+      "PR-16": "pass",
+      "PR-17": "pass",
+      "PR-18": "pass",
+      "PR-19": "pass",
+      "PR-20": "pass",
+      "PR-21": "pass",
+      "PR-22": "pass",
+      "PR-23": "pass",
+      "PR-24": "pass",
+      "PR-25": "pass",
+      "PR-26": "pass",
+      "PR-27": "pass",
+      "PR-28": "pass",
+      "PR-29": "pass",
+      "PR-30": "pass",
+      "PR-31": "pass",
+      "PR-32": "pass",
+      "PR-33": "pass",
+      "PR-34": "pass",
+      "PR-35": "pass",
+      "PR-36": "pass",
+      "PR-37": "pass",
+      "PR-38": "pass",
+      "PR-39": "pass",
+      "PR-40": "pass",
+      "PR-41": "pass",
+      "PR-42": "pass",
+      "PR-43": "pass",
+      "PR-44": "pass",
+      "PR-45": "pass",
+      "PR-46": "pass",
+      "PR-47": "pass",
+      "PR-48": "pass",
+      "PR-49": "pass",
+      "PR-50": "pass",
+      "PR-51": "pass",
+      "PR-52": "pass",
+      "PR-53": "pass",
+      "PR-54": "pass",
+      "PR-55": "pass",
+      "PR-56": "pass",
+      "PR-57": "pass",
+      "PR-58": "pass",
+      "PR-59": "pass",
+      "PR-60": "pass",
+      "PR-61": "pass",
+      "PR-62": "pass",
+      "PR-63": "pass",
+      "PR-64": "pass",
+      "PR-65": "pass",
+      "PR-66": "pass",
+      "PR-67": "pass",
+      "PR-68": "pass",
+      "PR-69": "pass",
+      "PR-70": "pass",
+      "PR-71": "pass"
+    }
+  }
+]

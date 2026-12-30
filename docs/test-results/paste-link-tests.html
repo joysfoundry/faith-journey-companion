@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Paste-link test results</title>
-<meta name="claude:search" content="Test results for the Oravia paste-a-link card (ACTS-204). A table of every link tested, the expected result, the latest output and pass or fail, with a filter by result. Also known as the paste resolver test suite or link import test report.">
+<meta name="claude:search" content="Test results for the Oravia paste-a-link card (ACTS-204). A table of every test with its ID, link, steps, expected result, latest output and pass or fail, plus what failed in the run before, with a filter by result and steps to run, revise or add a test. Also known as the paste resolver test suite or link import test report.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Karla:wght@400;600&display=swap">
 <style>
@@ -23,8 +23,9 @@ button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
 th{text-align:start;color:var(--soft);font-weight:600}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.live th:nth-child(1){width:92px}.live th:nth-child(2){width:19%}.live th:nth-child(3){width:25%}
-.rules th:nth-child(1){width:80px}.rules th:nth-child(2){width:36%}
+th:nth-child(1){width:70px}th:nth-child(2){width:104px}.live th:nth-child(3){width:20%}.live th:nth-child(4){width:20%}.rules th:nth-child(3){width:32%}
+.id{white-space:nowrap;font-variant-numeric:tabular-nums}tr:target{background:light-dark(oklch(.94 .03 250),oklch(.3 .05 258))}
+summary{cursor:pointer;color:var(--blue);padding:4px 0}ol{margin:4px 0;padding-inline-start:20px}.how{max-width:72ch}.how li{margin:6px 0}
 .u,a{overflow-wrap:anywhere}a{color:var(--blue)}
 small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
 .s{font-weight:600;white-space:nowrap}.pass{color:var(--good)}.fail{color:var(--bad)}.decide{color:var(--ask)}.untested{color:var(--soft)}
@@ -33,186 +34,255 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft)}}
 </style></head><body>
 <header><div><h1>Paste-link test results</h1>
-<p>What happens when a link is pasted into Vessels › Add. Rule checks rerun December 30, 2026. Live links last pasted into the app December 30, 2026, on code version db7af46.</p>
-<dl><div><dt>live tests pass</dt><dd>18</dd></div><div><dt>live tests fail</dt><dd>4</dd></div><div><dt>needs your call</dt><dd>1</dd></div><div><dt>not tested yet</dt><dd>4</dd></div><div><dt>rule checks pass</dt><dd>66 of 66</dd></div></dl></div></header>
+<p>What happens when a link is pasted into Vessels › Add. Run 2, December 30, 2026, on code version 67d8bef. 4 live tests failed in run 1; 4 of them pass now.</p>
+<dl><div><dt>live tests pass</dt><dd>24</dd></div><div><dt>live tests fail</dt><dd>0</dd></div><div><dt>needs your call</dt><dd>1</dd></div><div><dt>not tested yet</dt><dd>3</dd></div><div><dt>rule checks pass</dt><dd>71 of 71</dd></div></dl></div></header>
 <main>
-<nav aria-label="Filter by result"><button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-fail" data-f="fail" aria-pressed="false">Fail</button><button id="f-decide" data-f="decide" aria-pressed="false">Your call</button><button id="f-untested" data-f="untested" aria-pressed="false">Not tested</button><button id="f-pass" data-f="pass" aria-pressed="false">Pass</button></nav>
+<nav aria-label="Filter by result"><button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-fail" data-f="fail" aria-pressed="false">Fail</button><button id="f-decide" data-f="decide" aria-pressed="false">Your call</button><button id="f-untested" data-f="untested" aria-pressed="false">Not tested</button><button id="f-pass" data-f="pass" aria-pressed="false">Pass</button><button id="f-was" data-f="was" aria-pressed="false">Failed last run</button></nav>
 <section><h2>Live tests</h2><p>Real links pasted into the running app, reading what the card showed. Failures come first.</p>
-<table class="stack live"><thead><tr><th>Result</th><th>Test</th><th>Link</th><th>Expected</th><th>Latest output</th></tr></thead><tbody>
-<tr data-s="fail"><td><span class="s fail">Fail</span></td><td><b>Ascension homilies</b></td>
-<td class="u"><a href="https://app.ascensionpress.com/podcasts/homily">https://app.ascensionpress.com/podcasts/homily</a></td><td>Series · type Series (a video series) · From Ascension Press</td>
-<td>Series “Sunday Homilies” · Podcast · From Ascension Press<small>The address says /podcasts/, so the type is guessed as Podcast. It can be changed on the card.</small></td></tr>
-<tr data-s="fail"><td><span class="s fail">Fail</span></td><td><b>YouTube video, organization</b></td>
-<td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td>One item · Video · From Ascension Press · Part of Ascension Presents</td>
-<td>One item · Video · From “YouTube” · Part of Ascension Presents<small>“How to Pray When You Feel Far from God”. The maker should be Ascension Press, not YouTube.</small></td></tr>
-<tr data-s="fail"><td><span class="s fail">Fail</span></td><td><b>4b. Episode’s own link</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0F89FP2NM">https://www.amazon.com/gp/video/detail/B0F89FP2NM</a></td><td>One item “S1 E2: Shabbat” · Episode · Part of The Chosen</td>
-<td>Series “The Chosen”<small>Episodes do have their own links; they open the season page. The app doesn’t notice which episode was pasted.</small></td></tr>
-<tr data-s="fail"><td><span class="s fail">Fail</span></td><td><b>Season 2 as a series, series already saved</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a></td><td>Recognizes the saved The Chosen, no duplicate</td>
-<td>Adds a second series named “The Chosen”</td></tr>
-<tr data-s="decide"><td><span class="s decide">Your call</span></td><td><b>Hallow prayer</b></td>
-<td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>One item · Episode · Audio · Prayer tag · Part of Minute Homilies</td>
-<td>One item “Ask, Offer, Accept” · Episode · Audio · Prayer tag · Part of Daily Fr. Mike<small>Hallow’s own page puts this prayer in Daily Fr. Mike, not Minute Homilies as planned. Is that right?</small></td></tr>
-<tr data-s="untested"><td><span class="s untested">Not tested</span></td><td><b>Ascension study plan</b></td>
-<td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5…">https://app.ascensionpress.com/study-plans/0dc5…</a></td><td>Series · Program · From Ascension Press</td>
-<td>Not run on a real page<small>Only a shortened link is on file. The rule check passes; the full link is needed.</small></td></tr>
-<tr data-s="untested"><td><span class="s untested">Not tested</span></td><td><b>Instagram reel</b></td>
-<td class="u"><a href="https://www.instagram.com/reel/DdCu…">https://www.instagram.com/reel/DdCu…</a></td><td>One item · Reel · Video</td>
-<td>Not run on a real page<small>Only a shortened link is on file. The rule check passes; the full link is needed.</small></td></tr>
-<tr data-s="untested"><td><span class="s untested">Not tested</span></td><td><b>2. Series without a season</b></td>
-<td class="u">No link yet</td><td>Series “The Chosen” · Movie or TV Series</td>
-<td>Not run<small>Needs a real link. Checked only against a sample page.</small></td></tr>
-<tr data-s="untested"><td><span class="s untested">Not tested</span></td><td><b>Amazon refuses the lookup</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81">https://www.amazon.com/gp/video/detail/B0H2JLWW81</a></td><td>A clear “couldn’t read this page, try again”</td>
-<td>Not seen on the card<small>Amazon returned a blank page on 4 of 10 direct requests, so users may hit this too.</small></td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Ascension website</b></td>
-<td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>Series · Website · From Ascension Press</td>
-<td>Series “Ascension” · Website · From Ascension Press</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Ascension podcast</b></td>
-<td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td>Series · Podcast · From Ascension Press</td>
-<td>Series “The Bible in a Year” · Podcast · From Ascension Press</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>YouTube channel, organization</b></td>
-<td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>Series · YouTube Channel · From Ascension Press</td>
-<td>Series “Ascension Presents” · YouTube Channel · From Ascension Press</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>YouTube channel, individual</b></td>
-<td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>Series · YouTube Channel · From @anamunley</td>
-<td>Series “AfterMass with Ana Munley” · YouTube Channel · From @anamunley</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>YouTube video, individual</b></td>
-<td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td>One item · Video · From @anamunley · Part of that channel</td>
-<td>One item · Video · From @anamunley · Part of AfterMass with Ana Munley</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Instagram profile</b></td>
-<td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td>Series · Social Profile · From @anamunley</td>
-<td>Series “Ana Munley” · Social Profile · From @anamunley</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow website</b></td>
-<td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Recognized as Hallow’s website, already saved</td>
-<td>“Already saved — Website is a series of Hallow.” Add is turned off</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow series</b></td>
-<td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Series · type Series · From Hallow</td>
-<td>Series “Hallowed Be Thy Day” · Series · From Hallow</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow episode</b></td>
-<td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td>One item · Episode · Audio · Part of Hallowed Be Thy Day</td>
-<td>One item “Sept 24: God Love You” · Episode · Audio · Prayer tag · Part of Hallowed Be Thy Day</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow episode, Spanish link</b></td>
-<td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>One item · Episode · Audio · Part of Hallowed Be Thy Day</td>
-<td>One item “Dec 11: In a Single Moment” · Episode · Audio · Prayer tag · Part of Hallowed Be Thy Day</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow episode, series already saved</b></td>
-<td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td>Files under the saved series, no new one offered</td>
-<td>Part of the saved Hallowed Be Thy Day · no new series offered</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Hallow series pasted twice</b></td>
-<td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Says it’s already saved</td>
-<td>“Already saved — Hallowed Be Thy Day is a series of Hallow.” Add is turned off</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>1. Where a series resides (search page)</b></td>
-<td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td>A message to open the title instead; nothing to save</td>
-<td>“This is a search results page, not a title…” with no save button</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>3. Series, specified season</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Series “The Chosen” · Movie or TV Series</td>
-<td>Series “The Chosen” · Movie or TV Series · From The Chosen</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>4. Episode, picked from the season</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>One item · Episode · Video · Part of The Chosen</td>
-<td>One item “S1 E2: Shabbat” · Episode · Video · Part of The Chosen (8 episodes listed)</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>5. Movie</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>One item · Movie · Video</td>
-<td>One item “Elf” · Movie · Video · From General</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Season 2 episode, series already saved</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a></td><td>Files under the saved The Chosen</td>
-<td>One item “S2 E1: Thunder” · Episode · Part of the saved The Chosen</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td><b>Look up again keeps One item / Series</b></td>
-<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Stays on One item</td>
-<td>Stayed on One item</td></tr>
+<table class="stack live"><thead><tr><th>ID</th><th>Result</th><th>Test</th><th>Link</th><th>Expected</th><th>Latest output</th></tr></thead><tbody>
+<tr id="PL-12" data-s="decide" data-was="decide"><td class="id"><a href="#PL-12">PL-12</a></td>
+<td><span class="s decide">Your call</span></td>
+<td><b>Hallow prayer</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Minute Homilies · Tag Prayer</td>
+<td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer<small>Hallow’s own page puts this prayer in Daily Fr. Mike, not Minute Homilies as planned. Is that right?</small></td></tr>
+<tr id="PL-04" data-s="untested" data-was="untested"><td class="id"><a href="#PL-04">PL-04</a></td>
+<td><span class="s untested">Not tested</span></td>
+<td><b>Ascension study plan</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/study-plans/0dc5…">https://app.ascensionpress.com/study-plans/0dc5…</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5…">https://app.ascensionpress.com/study-plans/0dc5…</a></td><td class="u">Series · Program · From Ascension Press</td>
+<td class="u">Not run<small>Needs the full link (only a shortened one is on file).</small></td></tr>
+<tr id="PL-10" data-s="untested" data-was="untested"><td class="id"><a href="#PL-10">PL-10</a></td>
+<td><span class="s untested">Not tested</span></td>
+<td><b>Instagram reel</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.instagram.com/reel/DdCu…">https://www.instagram.com/reel/DdCu…</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.instagram.com/reel/DdCu…">https://www.instagram.com/reel/DdCu…</a></td><td class="u">One item · Reel · Video</td>
+<td class="u">Not run<small>Needs the full link (only a shortened one is on file).</small></td></tr>
+<tr id="PL-19" data-s="untested" data-was="untested"><td class="id"><a href="#PL-19">PL-19</a></td>
+<td><span class="s untested">Not tested</span></td>
+<td><b>Prime Video series, no season in the link</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste No link yet and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u">No link yet</td><td class="u">Series “The Chosen” · Movie or TV Series · From The Chosen</td>
+<td class="u">Not run<small>Needs a real link.</small></td></tr>
+<tr id="PL-01" data-s="pass" data-was="pass"><td class="id"><a href="#PL-01">PL-01</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Ascension website</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://ascensionpress.com">https://ascensionpress.com</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td class="u">Series “Ascension” · Website · From Ascension Press</td>
+<td class="u">Series “Ascension” · Website · From Ascension Press</td></tr>
+<tr id="PL-02" data-s="pass" data-was="pass"><td class="id"><a href="#PL-02">PL-02</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Ascension podcast</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td class="u">Series “The Bible in a Year” · Podcast · From Ascension Press</td>
+<td class="u">Series “The Bible in a Year” · Podcast · From Ascension Press</td></tr>
+<tr id="PL-03" data-s="pass" data-was="fail"><td class="id"><a href="#PL-03">PL-03</a></td>
+<td><span class="s pass">Pass</span><small>failed in run 1</small></td>
+<td><b>Ascension homilies (video series)</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/podcasts/homily">https://app.ascensionpress.com/podcasts/homily</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://app.ascensionpress.com/podcasts/homily">https://app.ascensionpress.com/podcasts/homily</a></td><td class="u">Series “Sunday Homilies” · Series · From Ascension Press</td>
+<td class="u">Series “Sunday Homilies” · Series · From Ascension Press</td></tr>
+<tr id="PL-05" data-s="pass" data-was="pass"><td class="id"><a href="#PL-05">PL-05</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>YouTube channel, organization</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td class="u">Series “Ascension Presents” · YouTube Channel · From Ascension Press</td>
+<td class="u">Series “Ascension Presents” · YouTube Channel · From Ascension Press</td></tr>
+<tr id="PL-06" data-s="pass" data-was="fail"><td class="id"><a href="#PL-06">PL-06</a></td>
+<td><span class="s pass">Pass</span><small>failed in run 1</small></td>
+<td><b>YouTube video, organization</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td class="u">One item “How to Pray When You Feel Far from God (w/ Fr. Fernando Camou)” · Video · Video · From Ascension Press · Part of Ascension Presents</td>
+<td class="u">One item “How to Pray When You Feel Far from God (w/ Fr. Fernando Camou)” · Video · Video · From Ascension Press · Part of Ascension Presents (new)</td></tr>
+<tr id="PL-07" data-s="pass" data-was="pass"><td class="id"><a href="#PL-07">PL-07</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>YouTube channel, individual</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td class="u">Series “AfterMass with Ana Munley” · YouTube Channel · From @anamunley</td>
+<td class="u">Series “AfterMass with Ana Munley” · YouTube Channel · From @anamunley</td></tr>
+<tr id="PL-08" data-s="pass" data-was="pass"><td class="id"><a href="#PL-08">PL-08</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>YouTube video, individual</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td class="u">One item “Scientists Measured What The Rosary Does To Your Heart and Brain” · Video · Video · From @anamunley · Part of AfterMass with Ana Munley</td>
+<td class="u">One item “Scientists Measured What The Rosary Does To Your Heart and Brain” · Video · Video · From @anamunley · Part of AfterMass with Ana Munley (new)</td></tr>
+<tr id="PL-09" data-s="pass" data-was="pass"><td class="id"><a href="#PL-09">PL-09</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Instagram profile</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td class="u">Series “Ana Munley” · Social Profile · From @anamunley</td>
+<td class="u">Series “Ana Munley” · Social Profile · From @anamunley</td></tr>
+<tr id="PL-11" data-s="pass" data-was="pass"><td class="id"><a href="#PL-11">PL-11</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow website (comes already saved)</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com">https://hallow.com</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td class="u">Series · Website · From Hallow · Nothing to add (button off or absent)</td>
+<td class="u">Series “#1 App for Christian &#38; Catholic Prayer, Meditation, Bible + Sleep” · Website · From Hallow · Nothing to add (button off or absent)</td></tr>
+<tr id="PL-13" data-s="pass" data-was="pass"><td class="id"><a href="#PL-13">PL-13</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow series</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow</td>
+<td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow</td></tr>
+<tr id="PL-14" data-s="pass" data-was="pass"><td class="id"><a href="#PL-14">PL-14</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow episode</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer</td>
+<td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/prayers/11117077</td></tr>
+<tr id="PL-15" data-s="pass" data-was="pass"><td class="id"><a href="#PL-15">PL-15</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow episode, Spanish link</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td class="u">One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day · Tag Prayer</td>
+<td class="u">One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/es/prayers/11128715</td></tr>
+<tr id="PL-16" data-s="pass" data-was="pass"><td class="id"><a href="#PL-16">PL-16</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow episode, series already saved</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved)</td>
+<td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved) · Tag Prayer · Saves https://hallow.com/prayers/11117077</td></tr>
+<tr id="PL-17" data-s="pass" data-was="pass"><td class="id"><a href="#PL-17">PL-17</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Hallow series pasted twice</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)</td>
+<td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)</td></tr>
+<tr id="PL-18" data-s="pass" data-was="pass"><td class="id"><a href="#PL-18">PL-18</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video search page</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td class="u">Search page message · Nothing to add (button off or absent)</td>
+<td class="u">Search page message · Nothing to add (button off or absent)</td></tr>
+<tr id="PL-20" data-s="pass" data-was="pass"><td class="id"><a href="#PL-20">PL-20</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video series, one season</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td class="u">Series “The Chosen” · Movie or TV Series · From The Chosen</td>
+<td class="u">Series “The Chosen” · Movie or TV Series · From The Chosen</td></tr>
+<tr id="PL-21" data-s="pass" data-was="pass"><td class="id"><a href="#PL-21">PL-21</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video episode, picked from its season</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a> and press Look up.</li><li>Switch to One item.</li><li>Choose episode 2 in the Episode list.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td class="u">One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen · Saves https://www.amazon.com/gp/video/detail/B0F89FP2NM</td>
+<td class="u">One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen (new) · Saves https://www.amazon.com/gp/video/detail/B0F89FP2NM</td></tr>
+<tr id="PL-22" data-s="pass" data-was="pass"><td class="id"><a href="#PL-22">PL-22</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video movie</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td class="u">One item “Elf” · Movie · Video · From General</td>
+<td class="u">One item “Elf” · Movie · Video · From General · Saves https://www.amazon.com/gp/video/detail/B09PQDYN2R</td></tr>
+<tr id="PL-23" data-s="pass" data-was="fail"><td class="id"><a href="#PL-23">PL-23</a></td>
+<td><span class="s pass">Pass</span><small>failed in run 1</small></td>
+<td><b>Prime Video episode, its own link</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0F89FP2NM">https://www.amazon.com/gp/video/detail/B0F89FP2NM</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0F89FP2NM">https://www.amazon.com/gp/video/detail/B0F89FP2NM</a></td><td class="u">One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen</td>
+<td class="u">One item “S1 E2: Shabbat” · Episode · Video · From The Chosen · Part of The Chosen (new)</td></tr>
+<tr id="PL-24" data-s="pass" data-was="pass"><td class="id"><a href="#PL-24">PL-24</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video season 2 episode, series already saved</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a> and press Look up.</li><li>Switch to One item.</li><li>Choose episode 1 in the Episode list.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a></td><td class="u">One item “S2 E1: Thunder” · Episode · Video · From The Chosen · Part of The Chosen (already saved)</td>
+<td class="u">One item “S2 E1: Thunder” · Episode · Video · From The Chosen · Part of The Chosen (already saved) · Saves https://www.amazon.com/gp/video/detail/B0CV56LDCG</td></tr>
+<tr id="PL-25" data-s="pass" data-was="fail"><td class="id"><a href="#PL-25">PL-25</a></td>
+<td><span class="s pass">Pass</span><small>failed in run 1</small></td>
+<td><b>Prime Video season 2 as a series, already saved</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2">https://www.amazon.com/gp/video/detail/B0CG7D8KKP?ref_=atv_dp_season_select_s2</a></td><td class="u">Series “The Chosen” · Movie or TV Series · From The Chosen · Nothing to add (button off or absent)</td>
+<td class="u">Series “The Chosen” · Movie or TV Series · From The Chosen · Nothing to add (button off or absent)</td></tr>
+<tr id="PL-26" data-s="pass" data-was="untested"><td class="id"><a href="#PL-26">PL-26</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Prime Video page that can’t be read</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B000000000">https://www.amazon.com/gp/video/detail/B000000000</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B000000000">https://www.amazon.com/gp/video/detail/B000000000</a></td><td class="u">Could not read message · Nothing to add (button off or absent)</td>
+<td class="u">Could not read message · Nothing to add (button off or absent)<small>A made-up title id, to see what the card does when Amazon gives no title page.</small></td></tr>
+<tr id="PL-27" data-s="pass" data-was="pass"><td class="id"><a href="#PL-27">PL-27</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Look up again keeps One item</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a> and press Look up.</li><li>Switch to One item.</li><li>Press Look up again.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td class="u">One item</td>
+<td class="u">One item “The Chosen – Season 1” · Episode · Video · From The Chosen · Part of The Chosen (new) · Saves https://www.amazon.com/gp/video/detail/B0H2JLWW81</td></tr>
+<tr id="PL-28" data-s="pass" data-was=""><td class="id"><a href="#PL-28">PL-28</a></td>
+<td><span class="s pass">Pass</span></td>
+<td><b>Ascension homily, one episode</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875">https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875">https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875</a></td><td class="u">One item · Episode · Video · From Ascension Press · Part of Sunday Homilies</td>
+<td class="u">One item “Sunday Homilies | The Ascension Web App” · Episode · Video · From Ascension Press · Part of Sunday Homilies (new)<small>The title comes from the show’s page. The episode’s own name isn’t picked up yet.</small></td></tr>
 </tbody></table></section>
 <section><h2 style="margin-top:48px">Rule checks</h2><p>Automatic checks of the link rules alone. They never open the page, so they can pass while a live test fails. Some use stand-in links or sample pages. Outputs are the app's internal values: “other” is Website, “tv” is Movie or TV Series.</p>
-<h3>Ascension <span>10 of 10 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>Series type</td><td class="u">other</td><td class="u">other</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>From</td><td class="u">Ascension Press</td><td class="u">Ascension Press</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td>Series type</td><td class="u">podcast</td><td class="u">podcast</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily">https://app.ascensionpress.com/podcasts/homily</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=abc">https://app.ascensionpress.com/podcasts/homily?episodeId=abc</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=abc">https://app.ascensionpress.com/podcasts/homily?episodeId=abc</a></td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5">https://app.ascensionpress.com/study-plans/0dc5</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5">https://app.ascensionpress.com/study-plans/0dc5</a></td><td>Series type</td><td class="u">program</td><td class="u">program</td></tr>
+<h3>Ascension <span>12 of 12 pass</span></h3>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-01" data-s="pass" data-was="pass"><td class="id"><a href="#PR-01">PR-01</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-02" data-s="pass" data-was="pass"><td class="id"><a href="#PR-02">PR-02</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>Series type</td><td class="u">other</td><td class="u">other</td></tr>
+<tr id="PR-03" data-s="pass" data-was="pass"><td class="id"><a href="#PR-03">PR-03</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://ascensionpress.com">https://ascensionpress.com</a></td><td>From</td><td class="u">Ascension Press</td><td class="u">Ascension Press</td></tr>
+<tr id="PR-04" data-s="pass" data-was="pass"><td class="id"><a href="#PR-04">PR-04</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-05" data-s="pass" data-was="pass"><td class="id"><a href="#PR-05">PR-05</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/bible">https://app.ascensionpress.com/podcasts/bible</a></td><td>Series type</td><td class="u">podcast</td><td class="u">podcast</td></tr>
+<tr id="PR-06" data-s="pass" data-was="pass"><td class="id"><a href="#PR-06">PR-06</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily">https://app.ascensionpress.com/podcasts/homily</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-07" data-s="pass" data-was="pass"><td class="id"><a href="#PR-07">PR-07</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=abc">https://app.ascensionpress.com/podcasts/homily?episodeId=abc</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-08" data-s="pass" data-was="pass"><td class="id"><a href="#PR-08">PR-08</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=abc">https://app.ascensionpress.com/podcasts/homily?episodeId=abc</a></td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
+<tr id="PR-09" data-s="pass" data-was="pass"><td class="id"><a href="#PR-09">PR-09</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5">https://app.ascensionpress.com/study-plans/0dc5</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-10" data-s="pass" data-was="pass"><td class="id"><a href="#PR-10">PR-10</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://app.ascensionpress.com/study-plans/0dc5">https://app.ascensionpress.com/study-plans/0dc5</a></td><td>Series type</td><td class="u">program</td><td class="u">program</td></tr>
+<tr id="PR-70" data-s="pass" data-was=""><td class="id"><a href="#PR-70">PR-70</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: homilies, episodes have video</td><td>Is a video series</td><td class="u">true</td><td class="u">true</td></tr>
+<tr id="PR-71" data-s="pass" data-was=""><td class="id"><a href="#PR-71">PR-71</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: Bible in a Year, audio only</td><td>Is a video series</td><td class="u">false</td><td class="u">false</td></tr>
 </tbody></table>
 <h3>YouTube <span>13 of 13 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>From</td><td class="u">Ascension Press</td><td class="u">Ascension Press</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>From is a</td><td class="u">organization</td><td class="u">organization</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@hallow">https://www.youtube.com/@hallow</a></td><td>From</td><td class="u">Hallow</td><td class="u">Hallow</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>Series type</td><td class="u">youtube</td><td class="u">youtube</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>Known organization</td><td class="u">null</td><td class="u">null</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>From is a</td><td class="u">individual</td><td class="u">individual</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=x">https://www.youtube.com/watch?v=x</a></td><td>Tags</td><td class="u">[]</td><td class="u">[]</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/results?search_query=rosary">https://www.youtube.com/results?search_query=rosary</a></td><td>Is a search page</td><td class="u">true</td><td class="u">true</td></tr>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-11" data-s="pass" data-was="pass"><td class="id"><a href="#PR-11">PR-11</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-12" data-s="pass" data-was="pass"><td class="id"><a href="#PR-12">PR-12</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>From</td><td class="u">Ascension Press</td><td class="u">Ascension Press</td></tr>
+<tr id="PR-13" data-s="pass" data-was="pass"><td class="id"><a href="#PR-13">PR-13</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@AscensionPresents">https://www.youtube.com/@AscensionPresents</a></td><td>From is a</td><td class="u">organization</td><td class="u">organization</td></tr>
+<tr id="PR-14" data-s="pass" data-was="pass"><td class="id"><a href="#PR-14">PR-14</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@hallow">https://www.youtube.com/@hallow</a></td><td>From</td><td class="u">Hallow</td><td class="u">Hallow</td></tr>
+<tr id="PR-15" data-s="pass" data-was="pass"><td class="id"><a href="#PR-15">PR-15</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>Series type</td><td class="u">youtube</td><td class="u">youtube</td></tr>
+<tr id="PR-16" data-s="pass" data-was="pass"><td class="id"><a href="#PR-16">PR-16</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>Known organization</td><td class="u">null</td><td class="u">null</td></tr>
+<tr id="PR-17" data-s="pass" data-was="pass"><td class="id"><a href="#PR-17">PR-17</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/@anamunley">https://www.youtube.com/@anamunley</a></td><td>From is a</td><td class="u">individual</td><td class="u">individual</td></tr>
+<tr id="PR-18" data-s="pass" data-was="pass"><td class="id"><a href="#PR-18">PR-18</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-19" data-s="pass" data-was="pass"><td class="id"><a href="#PR-19">PR-19</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=6108EZAt-FA">https://www.youtube.com/watch?v=6108EZAt-FA</a></td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
+<tr id="PR-20" data-s="pass" data-was="pass"><td class="id"><a href="#PR-20">PR-20</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-21" data-s="pass" data-was="pass"><td class="id"><a href="#PR-21">PR-21</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=Q-D3YLXg710">https://www.youtube.com/watch?v=Q-D3YLXg710</a></td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
+<tr id="PR-22" data-s="pass" data-was="pass"><td class="id"><a href="#PR-22">PR-22</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/watch?v=x">https://www.youtube.com/watch?v=x</a></td><td>Tags</td><td class="u">[]</td><td class="u">[]</td></tr>
+<tr id="PR-23" data-s="pass" data-was="pass"><td class="id"><a href="#PR-23">PR-23</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.youtube.com/results?search_query=rosary">https://www.youtube.com/results?search_query=rosary</a></td><td>Is a search page</td><td class="u">true</td><td class="u">true</td></tr>
 </tbody></table>
 <h3>Instagram <span>6 of 6 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td>Series type</td><td class="u">social</td><td class="u">social</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/reel/DdCuExample/">https://www.instagram.com/reel/DdCuExample/</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/reel/DdCuExample/">https://www.instagram.com/reel/DdCuExample/</a></td><td>Type</td><td class="u">Reel</td><td class="u">Reel</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/p/x/">https://www.instagram.com/p/x/</a></td><td>Type</td><td class="u">Post</td><td class="u">Post</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/tv/abc/">https://www.instagram.com/tv/abc/</a></td><td>Saves as (/tv/ isn&#39;t a language)</td><td class="u">One item</td><td class="u">One item</td></tr>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-24" data-s="pass" data-was="pass"><td class="id"><a href="#PR-24">PR-24</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-25" data-s="pass" data-was="pass"><td class="id"><a href="#PR-25">PR-25</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/anamunley">https://www.instagram.com/anamunley</a></td><td>Series type</td><td class="u">social</td><td class="u">social</td></tr>
+<tr id="PR-26" data-s="pass" data-was="pass"><td class="id"><a href="#PR-26">PR-26</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/reel/DdCuExample/">https://www.instagram.com/reel/DdCuExample/</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-27" data-s="pass" data-was="pass"><td class="id"><a href="#PR-27">PR-27</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/reel/DdCuExample/">https://www.instagram.com/reel/DdCuExample/</a></td><td>Type</td><td class="u">Reel</td><td class="u">Reel</td></tr>
+<tr id="PR-28" data-s="pass" data-was="pass"><td class="id"><a href="#PR-28">PR-28</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/p/x/">https://www.instagram.com/p/x/</a></td><td>Type</td><td class="u">Post</td><td class="u">Post</td></tr>
+<tr id="PR-29" data-s="pass" data-was="pass"><td class="id"><a href="#PR-29">PR-29</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/tv/abc/">https://www.instagram.com/tv/abc/</a></td><td>Saves as (/tv/ isn&#39;t a language)</td><td class="u">One item</td><td class="u">One item</td></tr>
 </tbody></table>
 <h3>Hallow <span>12 of 12 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>From</td><td class="u">Hallow</td><td class="u">Hallow</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Format</td><td class="u">text</td><td class="u">text</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Tags</td><td class="u">[]</td><td class="u">[]</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Format</td><td class="u">audio</td><td class="u">audio</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Tags</td><td class="u">[&#34;Prayer&#34;]</td><td class="u">[&#34;Prayer&#34;]</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Series type</td><td class="u">series</td><td class="u">series</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Tags</td><td class="u">[&#34;Prayer&#34;]</td><td class="u">[&#34;Prayer&#34;]</td></tr>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-30" data-s="pass" data-was="pass"><td class="id"><a href="#PR-30">PR-30</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-31" data-s="pass" data-was="pass"><td class="id"><a href="#PR-31">PR-31</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>From</td><td class="u">Hallow</td><td class="u">Hallow</td></tr>
+<tr id="PR-32" data-s="pass" data-was="pass"><td class="id"><a href="#PR-32">PR-32</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Format</td><td class="u">text</td><td class="u">text</td></tr>
+<tr id="PR-33" data-s="pass" data-was="pass"><td class="id"><a href="#PR-33">PR-33</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Tags</td><td class="u">[]</td><td class="u">[]</td></tr>
+<tr id="PR-34" data-s="pass" data-was="pass"><td class="id"><a href="#PR-34">PR-34</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-35" data-s="pass" data-was="pass"><td class="id"><a href="#PR-35">PR-35</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
+<tr id="PR-36" data-s="pass" data-was="pass"><td class="id"><a href="#PR-36">PR-36</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Format</td><td class="u">audio</td><td class="u">audio</td></tr>
+<tr id="PR-37" data-s="pass" data-was="pass"><td class="id"><a href="#PR-37">PR-37</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td>Tags</td><td class="u">[&#34;Prayer&#34;]</td><td class="u">[&#34;Prayer&#34;]</td></tr>
+<tr id="PR-38" data-s="pass" data-was="pass"><td class="id"><a href="#PR-38">PR-38</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-39" data-s="pass" data-was="pass"><td class="id"><a href="#PR-39">PR-39</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Series type</td><td class="u">series</td><td class="u">series</td></tr>
+<tr id="PR-40" data-s="pass" data-was="pass"><td class="id"><a href="#PR-40">PR-40</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-41" data-s="pass" data-was="pass"><td class="id"><a href="#PR-41">PR-41</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Tags</td><td class="u">[&#34;Prayer&#34;]</td><td class="u">[&#34;Prayer&#34;]</td></tr>
 </tbody></table>
-<h3>Prime Video <span>19 of 19 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td>Is a search page</td><td class="u">true</td><td class="u">true</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td>Platform</td><td class="u">primevideo</td><td class="u">primevideo</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Is a search page</td><td class="u">false</td><td class="u">false</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Platform</td><td class="u">primevideo</td><td class="u">primevideo</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Series type</td><td class="u">tv</td><td class="u">tv</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Format</td><td class="u">video</td><td class="u">video</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Type of an episode in it</td><td class="u">Episode</td><td class="u">Episode</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Link saved without tracking</td><td class="u">https://www.amazon.com/gp/video/detail/B0H2JLWW81</td><td class="u">https://www.amazon.com/gp/video/detail/B0H2JLWW81</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Is a search page</td><td class="u">false</td><td class="u">false</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Type</td><td class="u">Movie</td><td class="u">Movie</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Link saved without tracking</td><td class="u">https://www.amazon.com/gp/video/detail/B09PQDYN2R</td><td class="u">https://www.amazon.com/gp/video/detail/B09PQDYN2R</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Title &#34;Watch The Chosen | Prime Video&#34;</td><td>Series name</td><td class="u">The Chosen</td><td class="u">The Chosen</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Sample page: series, no season named</td><td>Reads page as</td><td class="u">season: The Chosen</td><td class="u">season: The Chosen</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Sample page: season 1</td><td>Reads page as</td><td class="u">season: The Chosen, season 1</td><td class="u">season: The Chosen, season 1</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Sample page: season 1</td><td>Episodes, in order, no repeats</td><td class="u">[1,2]</td><td class="u">[1,2]</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Sample page: movie</td><td>Reads page as</td><td class="u">movie: Elf</td><td class="u">movie: Elf</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Sample page: Amazon&#39;s blank page</td><td>Reads page as</td><td class="u">not a title page</td><td class="u">not a title page</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">Season 1, episode 2</td><td>Saved title</td><td class="u">S1 E2: Shabbat</td><td class="u">S1 E2: Shabbat</td></tr>
+<h3>Prime Video <span>22 of 22 pass</span></h3>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-42" data-s="pass" data-was="pass"><td class="id"><a href="#PR-42">PR-42</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td>Is a search page</td><td class="u">true</td><td class="u">true</td></tr>
+<tr id="PR-43" data-s="pass" data-was="pass"><td class="id"><a href="#PR-43">PR-43</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261">https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&#38;field-keywords=chosen&#38;crid=13Y4I3UHEMF2M&#38;sprefix=chosen%2Cinstant-video%2C261</a></td><td>Platform</td><td class="u">primevideo</td><td class="u">primevideo</td></tr>
+<tr id="PR-44" data-s="pass" data-was="pass"><td class="id"><a href="#PR-44">PR-44</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Is a search page</td><td class="u">false</td><td class="u">false</td></tr>
+<tr id="PR-45" data-s="pass" data-was="pass"><td class="id"><a href="#PR-45">PR-45</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Platform</td><td class="u">primevideo</td><td class="u">primevideo</td></tr>
+<tr id="PR-46" data-s="pass" data-was="pass"><td class="id"><a href="#PR-46">PR-46</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Series type</td><td class="u">tv</td><td class="u">tv</td></tr>
+<tr id="PR-47" data-s="pass" data-was="pass"><td class="id"><a href="#PR-47">PR-47</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Format</td><td class="u">video</td><td class="u">video</td></tr>
+<tr id="PR-48" data-s="pass" data-was="pass"><td class="id"><a href="#PR-48">PR-48</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Type of an episode in it</td><td class="u">Episode</td><td class="u">Episode</td></tr>
+<tr id="PR-49" data-s="pass" data-was="pass"><td class="id"><a href="#PR-49">PR-49</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1">https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1</a></td><td>Link saved without tracking</td><td class="u">https://www.amazon.com/gp/video/detail/B0H2JLWW81</td><td class="u">https://www.amazon.com/gp/video/detail/B0H2JLWW81</td></tr>
+<tr id="PR-50" data-s="pass" data-was="pass"><td class="id"><a href="#PR-50">PR-50</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Is a search page</td><td class="u">false</td><td class="u">false</td></tr>
+<tr id="PR-51" data-s="pass" data-was="pass"><td class="id"><a href="#PR-51">PR-51</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
+<tr id="PR-52" data-s="pass" data-was="pass"><td class="id"><a href="#PR-52">PR-52</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Type</td><td class="u">Movie</td><td class="u">Movie</td></tr>
+<tr id="PR-53" data-s="pass" data-was="pass"><td class="id"><a href="#PR-53">PR-53</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1">https://www.amazon.com/gp/video/detail/B09PQDYN2R?jic=16%7CCgNhbGwSA2FsbA%3D%3D&#38;ref_=atv_mv_hom_c_3N84Xx_HSdc0f56_1_1</a></td><td>Link saved without tracking</td><td class="u">https://www.amazon.com/gp/video/detail/B09PQDYN2R</td><td class="u">https://www.amazon.com/gp/video/detail/B09PQDYN2R</td></tr>
+<tr id="PR-54" data-s="pass" data-was="pass"><td class="id"><a href="#PR-54">PR-54</a></td><td><span class="s pass">Pass</span></td><td class="u">Title &#34;Watch The Chosen | Prime Video&#34;</td><td>Series name</td><td class="u">The Chosen</td><td class="u">The Chosen</td></tr>
+<tr id="PR-55" data-s="pass" data-was="pass"><td class="id"><a href="#PR-55">PR-55</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: series, no season named</td><td>Reads page as</td><td class="u">season: The Chosen</td><td class="u">season: The Chosen</td></tr>
+<tr id="PR-56" data-s="pass" data-was="pass"><td class="id"><a href="#PR-56">PR-56</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: season 1</td><td>Reads page as</td><td class="u">season: The Chosen, season 1</td><td class="u">season: The Chosen, season 1</td></tr>
+<tr id="PR-57" data-s="pass" data-was="pass"><td class="id"><a href="#PR-57">PR-57</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: season 1</td><td>Episodes, in order, no repeats</td><td class="u">[1,2]</td><td class="u">[1,2]</td></tr>
+<tr id="PR-58" data-s="pass" data-was="pass"><td class="id"><a href="#PR-58">PR-58</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: movie</td><td>Reads page as</td><td class="u">movie: Elf</td><td class="u">movie: Elf</td></tr>
+<tr id="PR-59" data-s="pass" data-was="pass"><td class="id"><a href="#PR-59">PR-59</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: Amazon&#39;s blank page</td><td>Reads page as</td><td class="u">not a title page</td><td class="u">not a title page</td></tr>
+<tr id="PR-60" data-s="pass" data-was="pass"><td class="id"><a href="#PR-60">PR-60</a></td><td><span class="s pass">Pass</span></td><td class="u">Season 1, episode 2</td><td>Saved title</td><td class="u">S1 E2: Shabbat</td><td class="u">S1 E2: Shabbat</td></tr>
+<tr id="PR-67" data-s="pass" data-was=""><td class="id"><a href="#PR-67">PR-67</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: opened from episode 2&#39;s own link</td><td>Episode it finds</td><td class="u">Shabbat</td><td class="u">Shabbat</td></tr>
+<tr id="PR-68" data-s="pass" data-was=""><td class="id"><a href="#PR-68">PR-68</a></td><td><span class="s pass">Pass</span></td><td class="u">Sample page: opened from the season&#39;s link</td><td>Episode it finds</td><td class="u">none</td><td class="u">none</td></tr>
+<tr id="PR-69" data-s="pass" data-was=""><td class="id"><a href="#PR-69">PR-69</a></td><td><span class="s pass">Pass</span></td><td class="u">Season 1, episode 2</td><td>Episode&#39;s own link</td><td class="u">https://www.amazon.com/gp/video/detail/B0F89FP2NM</td><td class="u">https://www.amazon.com/gp/video/detail/B0F89FP2NM</td></tr>
 </tbody></table>
 <h3>Other <span>6 of 6 pass</span></h3>
-<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/dp/0062316095">https://www.amazon.com/dp/0062316095</a></td><td>Type</td><td class="u">Book</td><td class="u">Book</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u"><a href="https://example.com/hallow">https://example.com/hallow</a></td><td>Known organization</td><td class="u">null</td><td class="u">null</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">An item in a Podcast</td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">An item in a Series</td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">An item in a YouTube Channel</td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
-<tr data-s="pass"><td><span class="s pass">Pass</span></td><td class="u">An item in a Program</td><td>Type</td><td class="u">Lesson</td><td class="u">Lesson</td></tr>
+<table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+<tr id="PR-61" data-s="pass" data-was="pass"><td class="id"><a href="#PR-61">PR-61</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.amazon.com/dp/0062316095">https://www.amazon.com/dp/0062316095</a></td><td>Type</td><td class="u">Book</td><td class="u">Book</td></tr>
+<tr id="PR-62" data-s="pass" data-was="pass"><td class="id"><a href="#PR-62">PR-62</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://example.com/hallow">https://example.com/hallow</a></td><td>Known organization</td><td class="u">null</td><td class="u">null</td></tr>
+<tr id="PR-63" data-s="pass" data-was="pass"><td class="id"><a href="#PR-63">PR-63</a></td><td><span class="s pass">Pass</span></td><td class="u">An item in a Podcast</td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
+<tr id="PR-64" data-s="pass" data-was="pass"><td class="id"><a href="#PR-64">PR-64</a></td><td><span class="s pass">Pass</span></td><td class="u">An item in a Series</td><td>Type</td><td class="u">Episode</td><td class="u">Episode</td></tr>
+<tr id="PR-65" data-s="pass" data-was="pass"><td class="id"><a href="#PR-65">PR-65</a></td><td><span class="s pass">Pass</span></td><td class="u">An item in a YouTube Channel</td><td>Type</td><td class="u">Video</td><td class="u">Video</td></tr>
+<tr id="PR-66" data-s="pass" data-was="pass"><td class="id"><a href="#PR-66">PR-66</a></td><td><span class="s pass">Pass</span></td><td class="u">An item in a Program</td><td>Type</td><td class="u">Lesson</td><td class="u">Lesson</td></tr>
 </tbody></table></section>
+<section class="how"><h2 style="margin-top:48px">Run, revise or add a test</h2>
+<ul><li><b>Repeat one by hand.</b> Use a private browser window so nothing is saved yet, open the test’s Steps, and compare the card with Expected.</li>
+<li><b>Suggest a change.</b> Name the ID, such as PL-12, and what you expected instead. IDs never change or get reused.</li>
+<li><b>Edit or add one.</b> Live tests (PL) are in docs/test-results/paste-cases.json: steps plus the expected card. Rule checks (PR) are in scripts/verify-paste-resolver.ts. New tests take the next number.</li>
+<li><b>Rerun them all.</b> Follow docs/test-results/README.md. Each run is kept, so this page can show what failed last time.</li></ul></section>
 </main>
 <script>{
 for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
 const bs=[...document.querySelectorAll('nav button')];
 for(const b of bs)b.onclick=()=>{const f=b.dataset.f;for(const x of bs)x.setAttribute('aria-pressed',x===b);
-for(const r of document.querySelectorAll('tbody tr'))r.hidden=f!=='all'&&r.dataset.s!==f;
+for(const r of document.querySelectorAll('tbody tr'))r.hidden=f!=='all'&&(f==='was'?r.dataset.was!=='fail':r.dataset.s!==f);
 for(const t of document.querySelectorAll('table')){const e=![...t.tBodies[0].rows].some(r=>!r.hidden);t.hidden=e;if(t.previousElementSibling.tagName==='H3')t.previousElementSibling.hidden=e}
-for(const s of document.querySelectorAll('section'))s.hidden=![...s.querySelectorAll('table')].some(t=>!t.hidden)}
+for(const s of document.querySelectorAll('section:not(.how)'))s.hidden=![...s.querySelectorAll('table')].some(t=>!t.hidden)}
 }</script>
 </body></html>

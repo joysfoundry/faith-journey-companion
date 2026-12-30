@@ -1,9 +1,8 @@
-// ACTS-204: the paste-a-link test suite.
-//   npx tsx scripts/verify-paste-resolver.ts            run the rule checks
-//   npx tsx scripts/verify-paste-resolver.ts --report   …and rebuild the results page
-// Rule checks run here, offline. Live results (real links pasted into the running
-// app) are recorded by hand in docs/test-results/paste-live.json; the report shows
-// both. Only rule checks set the exit code.
+// ACTS-204: the paste-a-link test suite. How to run, revise or add a test:
+// docs/test-results/README.md
+//   npx tsx scripts/verify-paste-resolver.ts                      rule checks (PR-…)
+//   … --report                       and rebuild the results page
+//   … --live results.json --report   and first record a new live run (PL-…)
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   canonicalUrl,
@@ -20,18 +19,36 @@ import {
 } from "../src/lib/prayer/knowledge";
 import {
   episodeTitle,
+  episodeUrl,
+  isAscensionVideoShow,
   parsePrimeVideoPage,
   streamingTitleParts,
 } from "../src/lib/prayer/streaming";
-import { renderReport, type LiveFile, type RuleCheck } from "./paste-report";
+import {
+  judge,
+  renderReport,
+  type Card,
+  type LiveCase,
+  type RuleCheck,
+  type Run,
+} from "./paste-report";
 
 const checks: RuleCheck[] = [];
-/** `input` is the link (or page/setting) under test; `actual` is the code's real output. */
-function check(group: string, input: string, what: string, actual: unknown, expected: unknown) {
+/** `id` is permanent: never renumber or reuse one; new checks take the next number.
+ *  `input` is the link (or page/setting) under test; `actual` is the code's real output. */
+function check(
+  id: string,
+  group: string,
+  input: string,
+  what: string,
+  actual: unknown,
+  expected: unknown,
+) {
   const show = (v: unknown) => (typeof v === "string" ? v : (JSON.stringify(v) ?? "none"));
   const a = show(actual);
   const e = show(expected);
-  checks.push({ group, input, what, actual: a, expected: e, pass: a === e });
+  if (checks.some((c) => c.id === id)) throw new Error(`duplicate id ${id}`);
+  checks.push({ id, group, input, what, actual: a, expected: e, pass: a === e });
 }
 
 const tier = (u: string) => (detectSourceType(u) === "collection" ? "Series" : "One item");
@@ -40,8 +57,16 @@ const label = (u: string) => pieceLabel(detectCategory(u), { url: u, media: dete
 /* ---- Ascension ---- */
 let g = "Ascension";
 const ASC = "https://app.ascensionpress.com";
-check(g, "https://ascensionpress.com", "Saves as", tier("https://ascensionpress.com"), "Series");
 check(
+  "PR-01",
+  g,
+  "https://ascensionpress.com",
+  "Saves as",
+  tier("https://ascensionpress.com"),
+  "Series",
+);
+check(
+  "PR-02",
   g,
   "https://ascensionpress.com",
   "Series type",
@@ -49,24 +74,27 @@ check(
   "other",
 );
 check(
+  "PR-03",
   g,
   "https://ascensionpress.com",
   "From",
   orgBrandName("https://ascensionpress.com"),
   "Ascension Press",
 );
-check(g, `${ASC}/podcasts/bible`, "Saves as", tier(`${ASC}/podcasts/bible`), "Series");
+check("PR-04", g, `${ASC}/podcasts/bible`, "Saves as", tier(`${ASC}/podcasts/bible`), "Series");
 check(
+  "PR-05",
   g,
   `${ASC}/podcasts/bible`,
   "Series type",
   collectionKindFromUrl(`${ASC}/podcasts/bible`),
   "podcast",
 );
-check(g, `${ASC}/podcasts/homily`, "Saves as", tier(`${ASC}/podcasts/homily`), "Series");
+check("PR-06", g, `${ASC}/podcasts/homily`, "Saves as", tier(`${ASC}/podcasts/homily`), "Series");
 const episode = `${ASC}/podcasts/homily?episodeId=abc`;
-check(g, episode, "Saves as", tier(episode), "One item");
+check("PR-07", g, episode, "Saves as", tier(episode), "One item");
 check(
+  "PR-08",
   g,
   episode,
   "Type",
@@ -74,14 +102,22 @@ check(
   "Episode",
 );
 const plan = `${ASC}/study-plans/0dc5`;
-check(g, plan, "Saves as", tier(plan), "Series");
-check(g, plan, "Series type", collectionKindFromUrl(plan), "program");
+check("PR-09", g, plan, "Saves as", tier(plan), "Series");
+check("PR-10", g, plan, "Series type", collectionKindFromUrl(plan), "program");
 
 /* ---- YouTube ---- */
 g = "YouTube";
 const YT = "https://www.youtube.com";
-check(g, `${YT}/@AscensionPresents`, "Saves as", tier(`${YT}/@AscensionPresents`), "Series");
 check(
+  "PR-11",
+  g,
+  `${YT}/@AscensionPresents`,
+  "Saves as",
+  tier(`${YT}/@AscensionPresents`),
+  "Series",
+);
+check(
+  "PR-12",
   g,
   `${YT}/@AscensionPresents`,
   "From",
@@ -89,49 +125,99 @@ check(
   "Ascension Press",
 );
 check(
+  "PR-13",
   g,
   `${YT}/@AscensionPresents`,
   "From is a",
   detectVoiceKind(`${YT}/@AscensionPresents`),
   "organization",
 );
-check(g, `${YT}/@hallow`, "From", orgBrandName(`${YT}/@hallow`), "Hallow");
-check(g, `${YT}/@anamunley`, "Series type", collectionKindFromUrl(`${YT}/@anamunley`), "youtube");
-check(g, `${YT}/@anamunley`, "Known organization", orgBrandName(`${YT}/@anamunley`), null);
-check(g, `${YT}/@anamunley`, "From is a", detectVoiceKind(`${YT}/@anamunley`), "individual");
-for (const id of ["6108EZAt-FA", "Q-D3YLXg710"]) {
-  const u = `${YT}/watch?v=${id}`;
-  check(g, u, "Saves as", tier(u), "One item");
-  check(g, u, "Type", label(u), "Video");
-}
-check(g, `${YT}/watch?v=x`, "Tags", tagsFromUrl(`${YT}/watch?v=x`), []);
+check("PR-14", g, `${YT}/@hallow`, "From", orgBrandName(`${YT}/@hallow`), "Hallow");
+check(
+  "PR-15",
+  g,
+  `${YT}/@anamunley`,
+  "Series type",
+  collectionKindFromUrl(`${YT}/@anamunley`),
+  "youtube",
+);
+check("PR-16", g, `${YT}/@anamunley`, "Known organization", orgBrandName(`${YT}/@anamunley`), null);
+check(
+  "PR-17",
+  g,
+  `${YT}/@anamunley`,
+  "From is a",
+  detectVoiceKind(`${YT}/@anamunley`),
+  "individual",
+);
+check(
+  "PR-18",
+  g,
+  `${YT}/watch?v=6108EZAt-FA`,
+  "Saves as",
+  tier(`${YT}/watch?v=6108EZAt-FA`),
+  "One item",
+);
+check("PR-19", g, `${YT}/watch?v=6108EZAt-FA`, "Type", label(`${YT}/watch?v=6108EZAt-FA`), "Video");
+check(
+  "PR-20",
+  g,
+  `${YT}/watch?v=Q-D3YLXg710`,
+  "Saves as",
+  tier(`${YT}/watch?v=Q-D3YLXg710`),
+  "One item",
+);
+check("PR-21", g, `${YT}/watch?v=Q-D3YLXg710`, "Type", label(`${YT}/watch?v=Q-D3YLXg710`), "Video");
+check("PR-22", g, `${YT}/watch?v=x`, "Tags", tagsFromUrl(`${YT}/watch?v=x`), []);
 const ytSearch = `${YT}/results?search_query=rosary`;
-check(g, ytSearch, "Is a search page", isSearchUrl(ytSearch), true);
+check("PR-23", g, ytSearch, "Is a search page", isSearchUrl(ytSearch), true);
 
 /* ---- Instagram ---- */
 g = "Instagram";
 const IG = "https://www.instagram.com";
-check(g, `${IG}/anamunley`, "Saves as", tier(`${IG}/anamunley`), "Series");
-check(g, `${IG}/anamunley`, "Series type", collectionKindFromUrl(`${IG}/anamunley`), "social");
-check(g, `${IG}/reel/DdCuExample/`, "Saves as", tier(`${IG}/reel/DdCuExample/`), "One item");
-check(g, `${IG}/reel/DdCuExample/`, "Type", label(`${IG}/reel/DdCuExample/`), "Reel");
-check(g, `${IG}/p/x/`, "Type", label(`${IG}/p/x/`), "Post");
-check(g, `${IG}/tv/abc/`, "Saves as (/tv/ isn't a language)", tier(`${IG}/tv/abc/`), "One item");
+check("PR-24", g, `${IG}/anamunley`, "Saves as", tier(`${IG}/anamunley`), "Series");
+check(
+  "PR-25",
+  g,
+  `${IG}/anamunley`,
+  "Series type",
+  collectionKindFromUrl(`${IG}/anamunley`),
+  "social",
+);
+check(
+  "PR-26",
+  g,
+  `${IG}/reel/DdCuExample/`,
+  "Saves as",
+  tier(`${IG}/reel/DdCuExample/`),
+  "One item",
+);
+check("PR-27", g, `${IG}/reel/DdCuExample/`, "Type", label(`${IG}/reel/DdCuExample/`), "Reel");
+check("PR-28", g, `${IG}/p/x/`, "Type", label(`${IG}/p/x/`), "Post");
+check(
+  "PR-29",
+  g,
+  `${IG}/tv/abc/`,
+  "Saves as (/tv/ isn't a language)",
+  tier(`${IG}/tv/abc/`),
+  "One item",
+);
 
 /* ---- Hallow ---- */
 g = "Hallow";
 const HA = "https://hallow.com";
-check(g, HA, "Saves as", tier(HA), "Series");
-check(g, HA, "From", orgBrandName(HA), "Hallow");
-check(g, HA, "Format", detectMedia(HA), "text");
-check(g, HA, "Tags", tagsFromUrl(HA), []);
+check("PR-30", g, HA, "Saves as", tier(HA), "Series");
+check("PR-31", g, HA, "From", orgBrandName(HA), "Hallow");
+check("PR-32", g, HA, "Format", detectMedia(HA), "text");
+check("PR-33", g, HA, "Tags", tagsFromUrl(HA), []);
 const prayer = `${HA}/prayers/1019175`;
-check(g, prayer, "Saves as", tier(prayer), "One item");
-check(g, prayer, "Type", label(prayer), "Episode");
-check(g, prayer, "Format", detectMedia(prayer), "audio");
-check(g, prayer, "Tags", tagsFromUrl(prayer), ["Prayer"]);
-check(g, `${HA}/collections/2230/`, "Saves as", tier(`${HA}/collections/2230/`), "Series");
+check("PR-34", g, prayer, "Saves as", tier(prayer), "One item");
+check("PR-35", g, prayer, "Type", label(prayer), "Episode");
+check("PR-36", g, prayer, "Format", detectMedia(prayer), "audio");
+check("PR-37", g, prayer, "Tags", tagsFromUrl(prayer), ["Prayer"]);
+check("PR-38", g, `${HA}/collections/2230/`, "Saves as", tier(`${HA}/collections/2230/`), "Series");
 check(
+  "PR-39",
   g,
   `${HA}/collections/2230/`,
   "Series type",
@@ -139,8 +225,8 @@ check(
   "series",
 );
 const esPrayer = `${HA}/es/prayers/11128715/`;
-check(g, esPrayer, "Saves as", tier(esPrayer), "One item");
-check(g, esPrayer, "Tags", tagsFromUrl(esPrayer), ["Prayer"]);
+check("PR-40", g, esPrayer, "Saves as", tier(esPrayer), "One item");
+check("PR-41", g, esPrayer, "Tags", tagsFromUrl(esPrayer), ["Prayer"]);
 
 /* ---- Prime Video: page samples copy the SHAPE of real pages, trimmed ---- */
 g = "Prime Video";
@@ -162,13 +248,14 @@ const pageOf = (html: string) => {
   const p = parsePrimeVideoPage(html);
   return p ? `${p.type}: ${p.name}${p.season ? `, season ${p.season}` : ""}` : "not a title page";
 };
-check(g, PV_SEARCH, "Is a search page", isSearchUrl(PV_SEARCH), true);
-check(g, PV_SEARCH, "Platform", detectPlatform(PV_SEARCH), "primevideo");
-check(g, PV_SEASON, "Is a search page", isSearchUrl(PV_SEASON), false);
-check(g, PV_SEASON, "Platform", detectPlatform(PV_SEASON), "primevideo");
-check(g, PV_SEASON, "Series type", collectionKindFromUrl(PV_SEASON), "tv");
-check(g, PV_SEASON, "Format", detectMedia(PV_SEASON), "video");
+check("PR-42", g, PV_SEARCH, "Is a search page", isSearchUrl(PV_SEARCH), true);
+check("PR-43", g, PV_SEARCH, "Platform", detectPlatform(PV_SEARCH), "primevideo");
+check("PR-44", g, PV_SEASON, "Is a search page", isSearchUrl(PV_SEASON), false);
+check("PR-45", g, PV_SEASON, "Platform", detectPlatform(PV_SEASON), "primevideo");
+check("PR-46", g, PV_SEASON, "Series type", collectionKindFromUrl(PV_SEASON), "tv");
+check("PR-47", g, PV_SEASON, "Format", detectMedia(PV_SEASON), "video");
 check(
+  "PR-48",
   g,
   PV_SEASON,
   "Type of an episode in it",
@@ -176,16 +263,18 @@ check(
   "Episode",
 );
 check(
+  "PR-49",
   g,
   PV_SEASON,
   "Link saved without tracking",
   canonicalUrl(PV_SEASON),
   "https://www.amazon.com/gp/video/detail/B0H2JLWW81",
 );
-check(g, PV_MOVIE, "Is a search page", isSearchUrl(PV_MOVIE), false);
-check(g, PV_MOVIE, "Saves as", tier(PV_MOVIE), "One item");
-check(g, PV_MOVIE, "Type", label(PV_MOVIE), "Movie");
+check("PR-50", g, PV_MOVIE, "Is a search page", isSearchUrl(PV_MOVIE), false);
+check("PR-51", g, PV_MOVIE, "Saves as", tier(PV_MOVIE), "One item");
+check("PR-52", g, PV_MOVIE, "Type", label(PV_MOVIE), "Movie");
 check(
+  "PR-53",
   g,
   PV_MOVIE,
   "Link saved without tracking",
@@ -193,6 +282,7 @@ check(
   "https://www.amazon.com/gp/video/detail/B09PQDYN2R",
 );
 check(
+  "PR-54",
   g,
   'Title "Watch The Chosen | Prime Video"',
   "Series name",
@@ -200,6 +290,7 @@ check(
   "The Chosen",
 );
 check(
+  "PR-55",
   g,
   "Sample page: series, no season named",
   "Reads page as",
@@ -207,16 +298,25 @@ check(
   "season: The Chosen",
 );
 const s1 = seasonPage("Watch The Chosen - Season 1 | Prime Video");
-check(g, "Sample page: season 1", "Reads page as", pageOf(s1), "season: The Chosen, season 1");
 check(
+  "PR-56",
+  g,
+  "Sample page: season 1",
+  "Reads page as",
+  pageOf(s1),
+  "season: The Chosen, season 1",
+);
+check(
+  "PR-57",
   g,
   "Sample page: season 1",
   "Episodes, in order, no repeats",
   parsePrimeVideoPage(s1)?.episodes.map((e) => e.number),
   [1, 2],
 );
-check(g, "Sample page: movie", "Reads page as", pageOf(moviePage), "movie: Elf");
+check("PR-58", g, "Sample page: movie", "Reads page as", pageOf(moviePage), "movie: Elf");
 check(
+  "PR-59",
   g,
   "Sample page: Amazon's blank page",
   "Reads page as",
@@ -224,6 +324,7 @@ check(
   "not a title page",
 );
 check(
+  "PR-60",
   g,
   "Season 1, episode 2",
   "Saved title",
@@ -234,8 +335,9 @@ check(
 /* ---- Everything else ---- */
 g = "Other";
 const book = "https://www.amazon.com/dp/0062316095";
-check(g, book, "Type", label(book), "Book");
+check("PR-61", g, book, "Type", label(book), "Book");
 check(
+  "PR-62",
   g,
   "https://example.com/hallow",
   "Known organization",
@@ -243,6 +345,7 @@ check(
   null,
 );
 check(
+  "PR-63",
   g,
   "An item in a Podcast",
   "Type",
@@ -250,6 +353,7 @@ check(
   "Episode",
 );
 check(
+  "PR-64",
   g,
   "An item in a Series",
   "Type",
@@ -257,6 +361,7 @@ check(
   "Episode",
 );
 check(
+  "PR-65",
   g,
   "An item in a YouTube Channel",
   "Type",
@@ -264,6 +369,7 @@ check(
   "Video",
 );
 check(
+  "PR-66",
   g,
   "An item in a Program",
   "Type",
@@ -271,19 +377,87 @@ check(
   "Lesson",
 );
 
+/* ---- Added 2026-12-30 with the fixes for PL-03 and PL-23 ---- */
+g = "Prime Video";
+const linkedPage = (asin: string) =>
+  parsePrimeVideoPage(s1, `https://www.amazon.com/gp/video/detail/${asin}`)?.pasted?.title ??
+  "none";
+check(
+  "PR-67",
+  g,
+  "Sample page: opened from episode 2's own link",
+  "Episode it finds",
+  linkedPage("B0F89FP2NM"),
+  "Shabbat",
+);
+check(
+  "PR-68",
+  g,
+  "Sample page: opened from the season's link",
+  "Episode it finds",
+  linkedPage("B0H2JLWW81"),
+  "none",
+);
+check(
+  "PR-69",
+  g,
+  "Season 1, episode 2",
+  "Episode's own link",
+  episodeUrl(PV_SEASON, { number: 2, title: "Shabbat", asin: "B0F89FP2NM" }),
+  "https://www.amazon.com/gp/video/detail/B0F89FP2NM",
+);
+g = "Ascension";
+const showPage = `{"id":"1","type":"bible","audioURL":"https://x/a"},{"id":"2","type":"homily","audioURL":"https://x/b","videoURL":"https://x/c"}`;
+check(
+  "PR-70",
+  g,
+  "Sample page: homilies, episodes have video",
+  "Is a video series",
+  isAscensionVideoShow(showPage, `${ASC}/podcasts/homily`),
+  true,
+);
+check(
+  "PR-71",
+  g,
+  "Sample page: Bible in a Year, audio only",
+  "Is a video series",
+  isAscensionVideoShow(showPage, `${ASC}/podcasts/bible`),
+  false,
+);
+
 const failed = checks.filter((c) => !c.pass);
 for (const c of failed)
-  console.log(`✗ ${c.input}\n    ${c.what}: expected ${c.expected}, got ${c.actual}`);
+  console.log(`✗ ${c.id} ${c.input}\n    ${c.what}: expected ${c.expected}, got ${c.actual}`);
 console.log(`rule checks: ${checks.length - failed.length} of ${checks.length} pass`);
 
-if (process.argv.includes("--report")) {
-  const dir = new URL("../docs/test-results/", import.meta.url);
-  const live = JSON.parse(readFileSync(new URL("paste-live.json", dir), "utf8")) as LiveFile;
-  writeFileSync(new URL("paste-link-tests.html", dir), renderReport(checks, live, new Date()));
-  const n = (s: string) => live.rows.filter((r) => r.status === s).length;
+const dir = new URL("../docs/test-results/", import.meta.url);
+const read = <T>(f: string | URL) => JSON.parse(readFileSync(f, "utf8")) as T;
+const runsFile = new URL("paste-runs.json", dir);
+const cases = read<LiveCase[]>(new URL("paste-cases.json", dir));
+const runs = read<Run[]>(runsFile);
+const liveArg = process.argv.indexOf("--live");
+if (liveArg > 0) {
+  const raw = read<{ code: string; cards: Record<string, Card> }>(process.argv[liveArg + 1] ?? "");
+  runs.push({
+    run: (runs.at(-1)?.run ?? 0) + 1,
+    date: new Date().toLocaleDateString("en-US", { dateStyle: "long" }),
+    code: raw.code,
+    live: Object.fromEntries(cases.map((c) => [c.id, judge(c, raw.cards[c.id])] as const)),
+    rules: {},
+  });
+}
+const now = runs.at(-1);
+if (now && process.argv.includes("--report")) {
+  now.rules = Object.fromEntries(checks.map((c) => [c.id, c.pass ? "pass" : "fail"]));
+  writeFileSync(runsFile, `${JSON.stringify(runs, null, 2)}\n`);
+  writeFileSync(new URL("paste-link-tests.html", dir), renderReport(checks, cases, runs));
+  for (const c of cases) {
+    const r = now.live[c.id];
+    if (r && r.status !== "pass") console.log(`${r.status} ${c.id} ${c.test}: ${r.actual}`);
+  }
+  const n = (s: string) => Object.values(now.live).filter((r) => r.status === s).length;
   console.log(
-    `live (${live.ran}): ${n("pass")} pass, ${n("fail")} fail, ${n("decide")} to decide, ${n("untested")} not tested`,
+    `live run ${now.run}: ${n("pass")} pass, ${n("fail")} fail, ${n("decide")} to decide, ${n("untested")} not tested`,
   );
-  console.log("wrote docs/test-results/paste-link-tests.html");
 }
 process.exit(failed.length ? 1 : 0);
