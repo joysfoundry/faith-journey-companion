@@ -1,6 +1,5 @@
-// Runs the live paste tests (PL-…) inside the open app, in the browser.
-// Steps: docs/test-results/README.md. Playwright can later follow the same cases file.
-// Saves two test series (Hallowed Be Thy Day, The Chosen) — use a private window.
+// Does the live tests' steps inside the open app and reads the card.
+// Started by scripts/paste-live.mjs; see docs/test-results/README.md.
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const card = () =>
   [...document.querySelectorAll("section")].find((s) => s.textContent.includes("Paste a link"));
@@ -83,25 +82,16 @@ export function readCard() {
   };
 }
 
-/** Run every case (or just the ids given); returns { "PL-01": what the card showed }. */
-export async function run(ids) {
-  const cases = await (await fetch("/docs/test-results/paste-cases.json")).json();
-  const cards = {};
-  // Tests that save go last, so the others start with nothing saved.
-  const saves = (c) => c.steps.some((s) => s.save);
-  for (const c of [...cases].sort((a, b) => saves(a) - saves(b))) {
-    if (c.needs || (ids && !ids.includes(c.id))) continue;
-    try {
-      for (const step of c.steps) {
-        const [name, value] = Object.entries(step)[0];
-        await actions[name](value);
-        await wait(250);
-      }
-      cards[c.id] = readCard();
-    } catch (e) {
-      cards[c.id] = { card: `The test stopped: ${e.message}` };
+/** Do one test's steps, then report what the card shows (it stays open for the photo). */
+export async function runCase(c) {
+  try {
+    for (const step of c.steps) {
+      const [name, value] = Object.entries(step)[0];
+      await actions[name](value);
+      await wait(250);
     }
+    return readCard();
+  } catch (e) {
+    return { card: `The test stopped: ${e.message}` };
   }
-  button(/^(Cancel|Clear)$/)?.click();
-  return cards;
 }

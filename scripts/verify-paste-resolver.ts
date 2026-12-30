@@ -1,9 +1,9 @@
-// ACTS-204: the paste-a-link test suite. How to run, revise or add a test:
+// The "Add to Vessels" suite (ACTS-204). How to run, revise or add a test:
 // docs/test-results/README.md
-//   npx tsx scripts/verify-paste-resolver.ts                      rule checks (PR-…)
-//   … --report                       and rebuild the results page
-//   … --live results.json --report   and first record a new live run (PL-…)
-import { readFileSync, writeFileSync } from "node:fs";
+//   npx tsx scripts/verify-paste-resolver.ts   unit checks (PR-…)
+//   … --report          and rebuild the results page
+//   … --live --report   and first record the run paste-live.mjs just did (PL-…)
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import {
   canonicalUrl,
   collectionKindFromUrl,
@@ -31,6 +31,7 @@ import {
   type LiveCase,
   type RuleCheck,
   type Run,
+  type Suite,
 } from "./paste-report";
 
 const checks: RuleCheck[] = [];
@@ -435,9 +436,10 @@ const read = <T>(f: string | URL) => JSON.parse(readFileSync(f, "utf8")) as T;
 const runsFile = new URL("paste-runs.json", dir);
 const cases = read<LiveCase[]>(new URL("paste-cases.json", dir));
 const runs = read<Run[]>(runsFile);
-const liveArg = process.argv.indexOf("--live");
-if (liveArg > 0) {
-  const raw = read<{ code: string; cards: Record<string, Card> }>(process.argv[liveArg + 1] ?? "");
+if (process.argv.includes("--live")) {
+  const raw = read<{ code: string; cards: Record<string, Card> }>(
+    new URL("live-results.json", dir),
+  );
   runs.push({
     run: (runs.at(-1)?.run ?? 0) + 1,
     date: new Date().toLocaleDateString("en-US", { dateStyle: "long" }),
@@ -450,7 +452,16 @@ const now = runs.at(-1);
 if (now && process.argv.includes("--report")) {
   now.rules = Object.fromEntries(checks.map((c) => [c.id, c.pass ? "pass" : "fail"]));
   writeFileSync(runsFile, `${JSON.stringify(runs, null, 2)}\n`);
-  writeFileSync(new URL("paste-link-tests.html", dir), renderReport(checks, cases, runs));
+  writeFileSync(
+    new URL("paste-link-tests.html", dir),
+    renderReport(
+      read<Suite>(new URL("suite.json", dir)),
+      checks,
+      cases,
+      runs,
+      new Set(cases.map((c) => c.id).filter((id) => existsSync(new URL(`shots/${id}.webp`, dir)))),
+    ),
+  );
   for (const c of cases) {
     const r = now.live[c.id];
     if (r && r.status !== "pass") console.log(`${r.status} ${c.id} ${c.test}: ${r.actual}`);

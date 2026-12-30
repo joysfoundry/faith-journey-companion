@@ -1,0 +1,14 @@
+{
+  "name": "Add to Vessels",
+  "project": "Oravia",
+  "story": "ACTS-204",
+  "covers": "What happens when a link is pasted into Vessels › Add.",
+  "live": {
+    "title": "Functional tests",
+    "about": "One feature, used the way a person uses it: a real link pasted into the running app. Failures come first. Click a picture to enlarge the card."
+  },
+  "rules": {
+    "title": "Unit checks",
+    "about": "Fast checks of the link rules alone. They never open the page, so they can pass while a functional test fails. Some use stand-in links or sample pages. Outputs are the app's internal values: “other” is Website, “tv” is Movie or TV Series."
+  }
+}

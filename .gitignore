@@ -42,3 +42,6 @@ package-lock.json
 # would leave a fresh clone / CI build with no Supabase config.
 .env
 .env.local
+
+# Live test output, folded into paste-runs.json by --report
+docs/test-results/live-results.json

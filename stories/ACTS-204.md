@@ -97,6 +97,10 @@ slug `993f2958-6d33-4823-b8e1-373ef3aae3e0`). Every test, its link, latest outpu
 **To run, revise, add or automate a test:** `docs/test-results/README.md`. Tests have permanent IDs:
 PL-… (live, `paste-cases.json`) and PR-… (rules, `scripts/verify-paste-resolver.ts`); every run is kept
 in `paste-runs.json`. Refresh the page (SAME slug) whenever the paste flow changes.
+**Suite name: Add to Vessels** (2026-12-30). PL = functional tests, PR = unit checks; end-to-end journeys
+(Vessel → reflection / daily prayer) come later as their own suite. `scripts/paste-live.mjs` runs the PL
+tests in a clean hidden Chrome and photographs each card; the page enlarges a photo on click.
+**Run 3, 2026-12-30 (`67d8bef`):** same results as run 2, now with photos.
 **Run 2, 2026-12-30 (`67d8bef`):** rules 71/71; live 24 pass, 0 fail, 1 for JC to decide, 3 not tested.
 Fixed: PL-03 homilies are a Series (the page's own data shows video episodes), PL-06 Ascension video is
 From Ascension Press, PL-23 an episode's own link saves that episode, PL-25 Season 2 says already saved;
