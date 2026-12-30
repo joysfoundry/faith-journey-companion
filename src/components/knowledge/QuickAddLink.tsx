@@ -38,7 +38,12 @@ import { EntitySuggestInput } from "@/components/knowledge/EntitySuggestInput";
 import { fetchLinkPreview } from "@/lib/prayer/fetchSource.functions";
 import { newId } from "@/lib/prayer/compiler";
 import { useApp } from "@/lib/prayer/store";
-import { episodeTitle, type StreamingEpisode, type StreamingInfo } from "@/lib/prayer/streaming";
+import {
+  episodeTitle,
+  episodeUrl,
+  type StreamingEpisode,
+  type StreamingInfo,
+} from "@/lib/prayer/streaming";
 import type {
   Collection,
   CollectionKind,
@@ -73,6 +78,10 @@ type Staged = {
   url: string;
   /** The link exactly as pasted, when it differs from `url`. */
   originalUrl: string | undefined;
+  /** The canonical link that was looked up (`url` moves when an episode is picked). */
+  lookedUp: string;
+  /** Collection mode: the series' own link, when the pasted link is an episode's. */
+  seriesUrl: string;
   /** Collection (a show/account) or Content (one item) — inferred, flippable. */
   sourceType: "collection" | "content";
   title: string;
@@ -98,6 +107,8 @@ type Staged = {
   season: number | undefined;
   /** A search-results page — nothing to save; the card says to paste a result. */
   searchPage: boolean;
+  /** Amazon gave no title page (it does at random) — saving would store junk. */
+  unreadable: boolean;
 };
 
 /** "Sept 24: God Love You | Hallow" → "Sept 24: God Love You" — drops a trailing
@@ -171,7 +182,9 @@ function vesselNamePrefill(
   if (kind === "organization") {
     // A known org resolves to its canonical brand name regardless of subdomain
     // or path, so every Ascension link lands on one "Ascension Press".
-    const brand = orgBrandName(url);
+    // A video link doesn't name its channel, so also try the channel's own link —
+    // otherwise an Ascension video is credited to the site, "YouTube".
+    const brand = orgBrandName(url) ?? orgBrandName(collectionUrl);
     if (brand) return brand;
     if (siteName.trim()) return siteName.trim();
     if (author.name.trim()) return author.name.trim();
@@ -260,6 +273,8 @@ export function QuickAddLink() {
     let mediaHint: MediaFormat | null = null;
     // A Prime Video page: one season of a TV series (with its episodes) or a movie.
     let streaming: StreamingInfo | null = null;
+    // An Ascension show whose episodes are videos: a Series, though its path says podcast.
+    let videoShow = false;
     try {
       const preview = await runPreview({ data: { url: canonical } });
       if (preview.ok) {
@@ -269,6 +284,7 @@ export function QuickAddLink() {
         parent = preview.parent;
         mediaHint = preview.mediaHint || null;
         streaming = preview.streaming;
+        videoShow = preview.videoShow;
       }
     } catch {
       /* best-effort — fall through to sensible defaults from the URL */
@@ -277,11 +293,12 @@ export function QuickAddLink() {
 
     const platform = detectPlatform(canonical);
     // Re-running Look up on the same link keeps the One item / Series choice.
-    // A TV season is a Series by default; a movie is One item.
+    // A TV season is a Series by default; a movie or a season's episode is One item.
+    const pasted = streaming?.pasted;
     const sourceType =
-      staged && staged.url === canonical
+      staged && staged.lookedUp === canonical
         ? staged.sourceType
-        : streaming?.type === "season"
+        : streaming?.type === "season" && !pasted
           ? "collection"
           : detectSourceType(canonical);
     // A post URL often omits the handle (an IG reel is just /reel/<id>/), so
@@ -313,9 +330,17 @@ export function QuickAddLink() {
           : { mode: "none" } // a movie: General until you name who made it
       : defaultAttribution(canonical, author, siteName, resolved?.voice);
 
+    const seriesUrl = canonicalUrl(streaming?.seasonUrl ?? canonical);
+    const kindOf = (u: string): CollectionKind => (videoShow ? "series" : collectionKindFromUrl(u));
+
     // Content's parent: the collection it resolved under, else a new one at the
     // account home / the item's parent path (never the item URL itself, ACTS-178).
-    const root = canonicalUrl(author.profileUrl || collectionRootOf(canonical));
+    // A show page whose link also names one episode (`/podcasts/homily?episodeId=…`):
+    // the show is this same page, so it outranks the site's home page.
+    const pathRoot = collectionRootOf(canonical);
+    const onShowPage =
+      Boolean(pathRoot) && canonical !== pathRoot && canonical.split("?")[0] === pathRoot;
+    const root = canonicalUrl(onShowPage ? pathRoot : author.profileUrl || pathRoot);
     // The page named its series (a Hallow episode → its collection): file it there.
     const parentHit = parent ? resolveCollection(parent.url, db.voices) : undefined;
     const partOf: PartOf = streaming
@@ -327,7 +352,7 @@ export function QuickAddLink() {
               collectionId: seriesHit.collection.id,
               label: collectionLabel(seriesHit.collection),
             }
-          : { mode: "new", label: seriesName, url: canonical, kind: "tv" }
+          : { mode: "new", label: seriesName, url: seriesUrl, kind: "tv" }
         : { mode: "none", label: "" }
       : parent && sourceType === "content"
         ? parentHit?.channel
@@ -351,24 +376,31 @@ export function QuickAddLink() {
           : root && attribution.mode !== "none"
             ? {
                 mode: "new",
-                label: collectionLabelFor(platform, author) || nameFromPath(root),
+                label:
+                  (onShowPage && bareTitle(title)) ||
+                  collectionLabelFor(platform, author) ||
+                  nameFromPath(root),
                 url: root,
-                kind: collectionKindFromUrl(root),
+                kind: kindOf(root),
               }
             : { mode: "none", label: "" };
 
-    const pageTitle = streaming
-      ? streaming.type === "season" && streaming.season
-        ? `${streaming.name} – Season ${streaming.season}`
-        : streaming.name
-      : stripSiteSuffix(title, siteName, orgBrandName(canonical)) ||
-        fallbackTitle(canonical, siteName, author);
+    const pageTitle = pasted
+      ? episodeTitle(streaming?.season, pasted)
+      : streaming
+        ? streaming.type === "season" && streaming.season
+          ? `${streaming.name} – Season ${streaming.season}`
+          : streaming.name
+        : stripSiteSuffix(title, siteName, orgBrandName(canonical)) ||
+          fallbackTitle(canonical, siteName, author);
     // A program is a Series, not one item: a piece inside one is a lesson (`post`).
     const detected = detectCategory(canonical);
     const category: KnowledgeCategory = detected === "program" ? "post" : detected;
     setStaged({
       url: canonical,
       originalUrl: canonical !== raw ? raw : undefined,
+      lookedUp: canonical,
+      seriesUrl,
       sourceType,
       title: pageTitle,
       category,
@@ -381,19 +413,23 @@ export function QuickAddLink() {
         bareTitle(title) ||
         nameFromPath(canonical) ||
         pageTitle,
-      collectionKind: collectionKindFromUrl(canonical),
+      collectionKind: kindOf(canonical),
+      // Every season is the same series, so a saved "The Chosen" covers Season 2 too.
       duplicateOf:
         resolved?.exact && resolved.channel
           ? { voice: resolved.voice, label: collectionLabel(resolved.channel) }
-          : undefined,
+          : seriesHit?.collection.kind === "tv"
+            ? { voice: seriesHit.voice, label: collectionLabel(seriesHit.collection) }
+            : undefined,
       partOf,
       attribution,
       pin: false,
       tags: tagsFromUrl(canonical),
-      media: mediaHint,
+      media: mediaHint ?? (videoShow ? "video" : null),
       episodes: streaming?.episodes ?? [],
       season: streaming?.season,
       searchPage: isSearchUrl(canonical),
+      unreadable: !streaming && /amazon\.[^/]+\/gp\/video\/detail\//i.test(canonical),
     });
   }
 
@@ -448,7 +484,7 @@ export function QuickAddLink() {
     if (staged.sourceType === "collection") {
       if (staged.attribution.mode === "none" || staged.duplicateOf) return;
       const coll = newCollection({
-        url: staged.url,
+        url: staged.seriesUrl,
         label: staged.collectionName,
         kind: staged.collectionKind,
         pinned: staged.pin,
@@ -555,7 +591,7 @@ export function QuickAddLink() {
   })();
   const media: MediaFormat = staged?.media ?? autoMedia;
   const canSave = staged
-    ? staged.searchPage
+    ? staged.searchPage || staged.unreadable
       ? false
       : isCollection
         ? staged.attribution.mode !== "none" &&
@@ -591,12 +627,13 @@ export function QuickAddLink() {
         </Button>
       </div>
 
-      {staged?.searchPage ? (
-        // A search page has nothing to save — say what to paste instead.
+      {staged?.searchPage || staged?.unreadable ? (
+        // Nothing here to save — say what to do instead.
         <div className="space-y-3 rounded-lg border border-border/60 bg-muted/20 p-3">
           <p className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            This is a search results page, not a title. Open the series, movie or item you want,
-            then paste that page's link.
+            {staged.searchPage
+              ? "This is a search results page, not a title. Open the series, movie or item you want, then paste that page's link."
+              : "Prime Video didn't open that page. Press Look up to try again, or check the link."}
           </p>
           <Button
             variant="secondary"
@@ -670,7 +707,7 @@ export function QuickAddLink() {
                   ))}
                 </select>
               </div>
-              <p className="truncate text-[11px] text-muted-foreground">{staged.url}</p>
+              <p className="truncate text-[11px] text-muted-foreground">{staged.seriesUrl}</p>
             </div>
           ) : (
             <>
@@ -681,20 +718,33 @@ export function QuickAddLink() {
                 <Input
                   value={staged.title}
                   onChange={(e) => patch({ title: e.target.value })}
+                  aria-label="Title"
                   className="h-9"
                 />
               </div>
               {staged.episodes.length ? (
-                // Prime Video episodes have no link of their own: pick one from the season.
+                // A season link: pick the episode. An episode link arrives already picked.
                 <div className="space-y-1">
                   <label className="text-xs uppercase tracking-wide text-muted-foreground">
                     Episode
                   </label>
                   <select
-                    defaultValue=""
+                    key={staged.lookedUp}
+                    defaultValue={
+                      staged.episodes.find((x) => staged.url.endsWith(`/${x.asin}`))?.number ?? ""
+                    }
                     onChange={(e) => {
                       const ep = staged.episodes.find((x) => String(x.number) === e.target.value);
-                      if (ep) patch({ title: episodeTitle(staged.season, ep) });
+                      if (!ep) return;
+                      // Save the picked episode's own link, keeping the pasted one.
+                      const own = episodeUrl(staged.lookedUp, ep) || staged.url;
+                      patch({
+                        title: episodeTitle(staged.season, ep),
+                        url: own,
+                        originalUrl:
+                          staged.originalUrl ??
+                          (own !== staged.lookedUp ? staged.lookedUp : undefined),
+                      });
                     }}
                     aria-label="Episode"
                     className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
@@ -709,7 +759,7 @@ export function QuickAddLink() {
                     ))}
                   </select>
                   <p className="text-[11px] text-muted-foreground">
-                    Prime Video episodes share their season's link — the link opens the season.
+                    On Prime Video, an episode's link opens its season's page.
                   </p>
                 </div>
               ) : null}
@@ -976,7 +1026,7 @@ export function QuickAddLink() {
 
           {staged.originalUrl && !isCollection ? (
             <p className="truncate text-[11px] text-muted-foreground" title={staged.originalUrl}>
-              Tracking removed — saving {staged.url}
+              {staged.url === staged.lookedUp ? "Tracking removed — saving" : "Saving"} {staged.url}
             </p>
           ) : null}
 

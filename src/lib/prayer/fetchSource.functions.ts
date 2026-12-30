@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { parsePrimeVideoPage, type StreamingInfo } from "./streaming";
+import { isAscensionVideoShow, parsePrimeVideoPage, type StreamingInfo } from "./streaming";
 
 /**
  * Fetches a web page and returns readable text with line structure preserved.
@@ -48,21 +48,35 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
       parent: null as PreviewParent | null,
       mediaHint: "" as MediaHint,
       streaming: null as StreamingInfo | null,
+      videoShow: false,
     };
     const guard = guardPreviewUrl(data.url);
     if (!guard.ok) return { ok: false as const, error: guard.error, ...empty };
     try {
-      const response = await fetch(data.url, {
-        headers: {
-          "user-agent": "Mozilla/5.0 (compatible; Oravia/1.0; link preview)",
-          accept: "text/html,application/xhtml+xml",
-        },
-        redirect: "follow",
-      });
+      const load = () =>
+        fetch(data.url, {
+          headers: {
+            "user-agent": "Mozilla/5.0 (compatible; Oravia/1.0; link preview)",
+            accept: "text/html,application/xhtml+xml",
+          },
+          redirect: "follow",
+        });
+      let response = await load();
       if (!response.ok) {
         return { ok: false as const, error: `The page returned ${response.status}.`, ...empty };
       }
-      const html = await response.text();
+      let html = await response.text();
+      // A Prime Video page: a season (with its episodes), one episode, or a movie.
+      // Amazon answers some requests with a blank page, so ask up to twice more.
+      const isTitle = /(amazon\.[^/]+\/gp\/video|primevideo\.com)\/.*detail\//i.test(data.url);
+      let streaming = isTitle ? parsePrimeVideoPage(html, data.url) : null;
+      for (let retry = 0; isTitle && !streaming && retry < 2; retry++) {
+        await new Promise((r) => setTimeout(r, 700));
+        response = await load();
+        if (!response.ok) break;
+        html = await response.text();
+        streaming = parsePrimeVideoPage(html, data.url);
+      }
       const episode = hallowEpisodeData(html, data.url);
       // The parent series' name comes from its own page title (one more fetch).
       let parent: PreviewParent | null = null;
@@ -94,8 +108,8 @@ export const fetchLinkPreview = createServerFn({ method: "POST" })
         author: extractAuthor(html, data.url),
         parent,
         mediaHint: episode.mediaHint,
-        // A Prime Video page: a season (with its episodes) or a movie.
-        streaming: /amazon\.|primevideo\.com/i.test(data.url) ? parsePrimeVideoPage(html) : null,
+        streaming,
+        videoShow: isAscensionVideoShow(html, data.url),
       };
     } catch {
       return { ok: false as const, error: "Could not reach that link.", ...empty };
