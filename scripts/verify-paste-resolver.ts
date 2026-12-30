@@ -1,143 +1,149 @@
-// ACTS-204: run the paste resolver over JC's example URLs (Table 2 of session-02).
-// Usage: npx tsx scripts/verify-paste-resolver.ts
+// ACTS-204: the paste-a-link test suite.
+//   npx tsx scripts/verify-paste-resolver.ts            run the rule checks
+//   npx tsx scripts/verify-paste-resolver.ts --report   …and rebuild the results page
+// Rule checks run here, offline. Live results (real links pasted into the running
+// app) are recorded by hand in docs/test-results/paste-live.json; the report shows
+// both. Only rule checks set the exit code.
+import { readFileSync, writeFileSync } from "node:fs";
 import {
+  canonicalUrl,
   collectionKindFromUrl,
-  collectionRootOf,
   detectCategory,
   detectMedia,
+  detectPlatform,
   detectSourceType,
   detectVoiceKind,
+  isSearchUrl,
   orgBrandName,
   pieceLabel,
   tagsFromUrl,
-  detectPlatform,
-  isSearchUrl,
 } from "../src/lib/prayer/knowledge";
 import {
   episodeTitle,
   parsePrimeVideoPage,
   streamingTitleParts,
 } from "../src/lib/prayer/streaming";
+import { renderReport, type LiveFile, type RuleCheck } from "./paste-report";
 
-const URLS = [
-  "https://ascensionpress.com",
-  "https://app.ascensionpress.com/podcasts/bible",
-  "https://app.ascensionpress.com/podcasts/homily",
-  "https://app.ascensionpress.com/study-plans/0dc5a1b2",
-  "https://www.youtube.com/@AscensionPresents",
-  "https://www.youtube.com/watch?v=6108EZAt-FA",
-  "https://www.youtube.com/@anamunley",
-  "https://www.youtube.com/watch?v=Q-D3YLXg710",
-  "https://www.instagram.com/anamunley",
-  "https://www.instagram.com/reel/DdCuExample/",
-  "https://hallow.com",
-  "https://hallow.com/prayers/1019175",
-  "https://app.ascensionpress.com/podcasts/homily?episodeId=abc",
-  "https://www.youtube.com/@hallow",
-];
-
-let fail = 0;
-const expect = (cond: boolean, msg: string) => {
-  if (!cond) {
-    fail++;
-    console.log(`  ✗ ${msg}`);
-  }
-};
-
-for (const u of URLS) {
-  const tier = detectSourceType(u);
-  const root = collectionRootOf(u);
-  const label =
-    tier === "collection"
-      ? `kind=${collectionKindFromUrl(u)}`
-      : `type=${pieceLabel(detectCategory(u), {
-          url: u,
-          media: detectMedia(u),
-          collectionKind: root ? collectionKindFromUrl(root) : undefined,
-        })} media=${detectMedia(u)}`;
-  console.log(
-    `${u}\n  ${tier} · ${label} · from=${orgBrandName(u) ?? "(handle)"} (${detectVoiceKind(u)})`,
-  );
+const checks: RuleCheck[] = [];
+/** `input` is the link (or page/setting) under test; `actual` is the code's real output. */
+function check(group: string, input: string, what: string, actual: unknown, expected: unknown) {
+  const show = (v: unknown) => (typeof v === "string" ? v : (JSON.stringify(v) ?? "none"));
+  const a = show(actual);
+  const e = show(expected);
+  checks.push({ group, input, what, actual: a, expected: e, pass: a === e });
 }
 
-// Gap 1: study plans are a program collection.
-expect(
-  detectSourceType("https://app.ascensionpress.com/study-plans/0dc5") === "collection",
-  "study-plan → collection",
-);
-expect(
-  collectionKindFromUrl("https://app.ascensionpress.com/study-plans/0dc5") === "program",
-  "study-plan → program",
-);
-// Gap 2: YouTube org handles.
-expect(
-  orgBrandName("https://www.youtube.com/@AscensionPresents") === "Ascension Press",
-  "@AscensionPresents → Ascension Press",
-);
-expect(
-  detectVoiceKind("https://www.youtube.com/@AscensionPresents") === "organization",
-  "@AscensionPresents → org",
-);
-expect(orgBrandName("https://www.youtube.com/@hallow") === "Hallow", "@hallow → Hallow");
-expect(orgBrandName("https://www.youtube.com/@anamunley") === null, "@anamunley stays individual");
-expect(orgBrandName("https://example.com/hallow") === null, "website path is not a handle");
-// Gap 3: piece nouns.
-expect(
-  pieceLabel("post", { url: "https://www.youtube.com/watch?v=x" }) === "Video",
-  "watch → Video",
-);
-expect(pieceLabel("post", { url: "https://www.instagram.com/reel/x/" }) === "Reel", "reel → Reel");
-expect(
-  pieceLabel("post", { url: "https://x.com/a", collectionKind: "podcast" }) === "Episode",
-  "podcast child → Episode",
-);
-expect(
-  pieceLabel("post", { url: "https://www.instagram.com/p/x/" }) === "Post",
-  "IG photo stays Post",
-);
-expect(pieceLabel("book", {}) === "Book", "book unchanged");
+const tier = (u: string) => (detectSourceType(u) === "collection" ? "Series" : "One item");
+const label = (u: string) => pieceLabel(detectCategory(u), { url: u, media: detectMedia(u) });
 
-// Hallow prayers: an audio Episode tagged Prayer; the bare site stays a collection.
-const hallowPrayer = "https://hallow.com/prayers/1019175";
-expect(detectSourceType(hallowPrayer) === "content", "hallow prayer → content");
-expect(detectMedia(hallowPrayer) === "audio", "hallow prayer → audio");
-expect(
-  pieceLabel(detectCategory(hallowPrayer), { url: hallowPrayer, media: "audio" }) === "Episode",
-  "hallow prayer → Episode",
+/* ---- Ascension ---- */
+let g = "Ascension";
+const ASC = "https://app.ascensionpress.com";
+check(g, "https://ascensionpress.com", "Saves as", tier("https://ascensionpress.com"), "Series");
+check(
+  g,
+  "https://ascensionpress.com",
+  "Series type",
+  collectionKindFromUrl("https://ascensionpress.com"),
+  "other",
 );
-expect(tagsFromUrl(hallowPrayer).join() === "Prayer", "hallow prayer → Prayer tag");
-expect(detectMedia("https://hallow.com") === "text", "hallow.com root unchanged");
-expect(tagsFromUrl("https://hallow.com").length === 0, "hallow.com root untagged");
-expect(tagsFromUrl("https://www.youtube.com/watch?v=x").length === 0, "video untagged");
+check(
+  g,
+  "https://ascensionpress.com",
+  "From",
+  orgBrandName("https://ascensionpress.com"),
+  "Ascension Press",
+);
+check(g, `${ASC}/podcasts/bible`, "Saves as", tier(`${ASC}/podcasts/bible`), "Series");
+check(
+  g,
+  `${ASC}/podcasts/bible`,
+  "Series type",
+  collectionKindFromUrl(`${ASC}/podcasts/bible`),
+  "podcast",
+);
+check(g, `${ASC}/podcasts/homily`, "Saves as", tier(`${ASC}/podcasts/homily`), "Series");
+const episode = `${ASC}/podcasts/homily?episodeId=abc`;
+check(g, episode, "Saves as", tier(episode), "One item");
+check(
+  g,
+  episode,
+  "Type",
+  pieceLabel(detectCategory(episode), { url: episode, collectionKind: "podcast" }),
+  "Episode",
+);
+const plan = `${ASC}/study-plans/0dc5`;
+check(g, plan, "Saves as", tier(plan), "Series");
+check(g, plan, "Series type", collectionKindFromUrl(plan), "program");
 
-// Series model (JC 2026-12-11): Hallow collections are a Series; /es/ prefix ignored.
-expect(
-  detectSourceType("https://hallow.com/collections/2230/") === "collection",
-  "hallow collection → series tier",
+/* ---- YouTube ---- */
+g = "YouTube";
+const YT = "https://www.youtube.com";
+check(g, `${YT}/@AscensionPresents`, "Saves as", tier(`${YT}/@AscensionPresents`), "Series");
+check(
+  g,
+  `${YT}/@AscensionPresents`,
+  "From",
+  orgBrandName(`${YT}/@AscensionPresents`),
+  "Ascension Press",
 );
-expect(
-  collectionKindFromUrl("https://hallow.com/collections/2230") === "series",
-  "hallow collection → Series kind",
+check(
+  g,
+  `${YT}/@AscensionPresents`,
+  "From is a",
+  detectVoiceKind(`${YT}/@AscensionPresents`),
+  "organization",
 );
-expect(
-  detectSourceType("https://hallow.com/es/prayers/11128715/") === "content",
-  "/es/ episode → one item",
-);
-expect(
-  tagsFromUrl("https://hallow.com/es/prayers/11128715/").join() === "Prayer",
-  "/es/ episode → Prayer tag",
-);
-expect(detectSourceType("https://www.instagram.com/tv/abc/") === "content", "/tv/ is not a locale");
-expect(
-  collectionKindFromUrl("https://www.youtube.com/@anamunley") === "youtube",
-  "YouTube → YouTube Channel",
-);
-expect(pieceLabel("post", { collectionKind: "series" }) === "Episode", "series child → Episode");
-expect(pieceLabel("post", { collectionKind: "youtube" }) === "Video", "channel child → Video");
-expect(pieceLabel("post", { collectionKind: "program" }) === "Lesson", "program child → Lesson");
+check(g, `${YT}/@hallow`, "From", orgBrandName(`${YT}/@hallow`), "Hallow");
+check(g, `${YT}/@anamunley`, "Series type", collectionKindFromUrl(`${YT}/@anamunley`), "youtube");
+check(g, `${YT}/@anamunley`, "Known organization", orgBrandName(`${YT}/@anamunley`), null);
+check(g, `${YT}/@anamunley`, "From is a", detectVoiceKind(`${YT}/@anamunley`), "individual");
+for (const id of ["6108EZAt-FA", "Q-D3YLXg710"]) {
+  const u = `${YT}/watch?v=${id}`;
+  check(g, u, "Saves as", tier(u), "One item");
+  check(g, u, "Type", label(u), "Video");
+}
+check(g, `${YT}/watch?v=x`, "Tags", tagsFromUrl(`${YT}/watch?v=x`), []);
+const ytSearch = `${YT}/results?search_query=rosary`;
+check(g, ytSearch, "Is a search page", isSearchUrl(ytSearch), true);
 
-// Prime Video (JC 2026-12-16). Real links from a Prime Video search; the page
-// fixtures below copy the SHAPE of the real pages (title + embedded JSON), trimmed.
+/* ---- Instagram ---- */
+g = "Instagram";
+const IG = "https://www.instagram.com";
+check(g, `${IG}/anamunley`, "Saves as", tier(`${IG}/anamunley`), "Series");
+check(g, `${IG}/anamunley`, "Series type", collectionKindFromUrl(`${IG}/anamunley`), "social");
+check(g, `${IG}/reel/DdCuExample/`, "Saves as", tier(`${IG}/reel/DdCuExample/`), "One item");
+check(g, `${IG}/reel/DdCuExample/`, "Type", label(`${IG}/reel/DdCuExample/`), "Reel");
+check(g, `${IG}/p/x/`, "Type", label(`${IG}/p/x/`), "Post");
+check(g, `${IG}/tv/abc/`, "Saves as (/tv/ isn't a language)", tier(`${IG}/tv/abc/`), "One item");
+
+/* ---- Hallow ---- */
+g = "Hallow";
+const HA = "https://hallow.com";
+check(g, HA, "Saves as", tier(HA), "Series");
+check(g, HA, "From", orgBrandName(HA), "Hallow");
+check(g, HA, "Format", detectMedia(HA), "text");
+check(g, HA, "Tags", tagsFromUrl(HA), []);
+const prayer = `${HA}/prayers/1019175`;
+check(g, prayer, "Saves as", tier(prayer), "One item");
+check(g, prayer, "Type", label(prayer), "Episode");
+check(g, prayer, "Format", detectMedia(prayer), "audio");
+check(g, prayer, "Tags", tagsFromUrl(prayer), ["Prayer"]);
+check(g, `${HA}/collections/2230/`, "Saves as", tier(`${HA}/collections/2230/`), "Series");
+check(
+  g,
+  `${HA}/collections/2230/`,
+  "Series type",
+  collectionKindFromUrl(`${HA}/collections/2230/`),
+  "series",
+);
+const esPrayer = `${HA}/es/prayers/11128715/`;
+check(g, esPrayer, "Saves as", tier(esPrayer), "One item");
+check(g, esPrayer, "Tags", tagsFromUrl(esPrayer), ["Prayer"]);
+
+/* ---- Prime Video: page samples copy the SHAPE of real pages, trimmed ---- */
+g = "Prime Video";
 const PV_SEARCH =
   "https://www.amazon.com/s/ref=nb_sb_noss_1?url=search-alias%3Dinstant-video&field-keywords=chosen&crid=13Y4I3UHEMF2M&sprefix=chosen%2Cinstant-video%2C261";
 const PV_SEASON = "https://www.amazon.com/gp/video/detail/B0H2JLWW81?ref_=atv_dp_season_select_s1";
@@ -152,45 +158,132 @@ const seasonPage = (title: string) =>
   ep("B0F89FP2NM", "Shabbat", 2) + // repeated in the page — listed once
   `}</script>`;
 const moviePage = `<title>Watch Elf | Prime Video</title><script>{"B09PQDYN2R":{"title":"Elf","titleType":"movie"}}</script>`;
+const pageOf = (html: string) => {
+  const p = parsePrimeVideoPage(html);
+  return p ? `${p.type}: ${p.name}${p.season ? `, season ${p.season}` : ""}` : "not a title page";
+};
+check(g, PV_SEARCH, "Is a search page", isSearchUrl(PV_SEARCH), true);
+check(g, PV_SEARCH, "Platform", detectPlatform(PV_SEARCH), "primevideo");
+check(g, PV_SEASON, "Is a search page", isSearchUrl(PV_SEASON), false);
+check(g, PV_SEASON, "Platform", detectPlatform(PV_SEASON), "primevideo");
+check(g, PV_SEASON, "Series type", collectionKindFromUrl(PV_SEASON), "tv");
+check(g, PV_SEASON, "Format", detectMedia(PV_SEASON), "video");
+check(
+  g,
+  PV_SEASON,
+  "Type of an episode in it",
+  pieceLabel(detectCategory(PV_SEASON), { url: PV_SEASON, collectionKind: "tv" }),
+  "Episode",
+);
+check(
+  g,
+  PV_SEASON,
+  "Link saved without tracking",
+  canonicalUrl(PV_SEASON),
+  "https://www.amazon.com/gp/video/detail/B0H2JLWW81",
+);
+check(g, PV_MOVIE, "Is a search page", isSearchUrl(PV_MOVIE), false);
+check(g, PV_MOVIE, "Saves as", tier(PV_MOVIE), "One item");
+check(g, PV_MOVIE, "Type", label(PV_MOVIE), "Movie");
+check(
+  g,
+  PV_MOVIE,
+  "Link saved without tracking",
+  canonicalUrl(PV_MOVIE),
+  "https://www.amazon.com/gp/video/detail/B09PQDYN2R",
+);
+check(
+  g,
+  'Title "Watch The Chosen | Prime Video"',
+  "Series name",
+  streamingTitleParts("Watch The Chosen | Prime Video").name,
+  "The Chosen",
+);
+check(
+  g,
+  "Sample page: series, no season named",
+  "Reads page as",
+  pageOf(seasonPage("Watch The Chosen | Prime Video")),
+  "season: The Chosen",
+);
+const s1 = seasonPage("Watch The Chosen - Season 1 | Prime Video");
+check(g, "Sample page: season 1", "Reads page as", pageOf(s1), "season: The Chosen, season 1");
+check(
+  g,
+  "Sample page: season 1",
+  "Episodes, in order, no repeats",
+  parsePrimeVideoPage(s1)?.episodes.map((e) => e.number),
+  [1, 2],
+);
+check(g, "Sample page: movie", "Reads page as", pageOf(moviePage), "movie: Elf");
+check(
+  g,
+  "Sample page: Amazon's blank page",
+  "Reads page as",
+  pageOf("<title>Amazon.com</title>"),
+  "not a title page",
+);
+check(
+  g,
+  "Season 1, episode 2",
+  "Saved title",
+  episodeTitle(1, { number: 2, title: "Shabbat" }),
+  "S1 E2: Shabbat",
+);
 
-// 1. Where a series resides: a Prime Video search → nothing to save, paste a result.
-expect(isSearchUrl(PV_SEARCH), "PV search → search page");
-expect(detectPlatform(PV_SEARCH) === "primevideo", "PV search → Prime Video");
-expect(!isSearchUrl(PV_SEASON) && !isSearchUrl(PV_MOVIE), "title pages aren't searches");
-expect(isSearchUrl("https://www.youtube.com/results?search_query=rosary"), "YouTube search");
-// 2. A series with no season in its title.
-const s2 = streamingTitleParts("Watch The Chosen | Prime Video");
-expect(s2.name === "The Chosen" && s2.season === undefined, "series w/o season → name only");
-const p2 = parsePrimeVideoPage(seasonPage("Watch The Chosen | Prime Video"));
-expect(
-  p2?.type === "season" && p2.name === "The Chosen" && p2.season === undefined,
-  "page w/o season → series",
+/* ---- Everything else ---- */
+g = "Other";
+const book = "https://www.amazon.com/dp/0062316095";
+check(g, book, "Type", label(book), "Book");
+check(
+  g,
+  "https://example.com/hallow",
+  "Known organization",
+  orgBrandName("https://example.com/hallow"),
+  null,
 );
-// 3. A series from a specified season → Series "The Chosen", Season 1, episodes in order.
-const p3 = parsePrimeVideoPage(seasonPage("Watch The Chosen - Season 1 | Prime Video"));
-expect(
-  p3?.type === "season" && p3.name === "The Chosen" && p3.season === 1,
-  "season page → The Chosen S1",
+check(
+  g,
+  "An item in a Podcast",
+  "Type",
+  pieceLabel("post", { collectionKind: "podcast" }),
+  "Episode",
 );
-expect(p3?.episodes.map((e) => e.number).join() === "1,2", "episodes de-duped + ordered");
-expect(detectPlatform(PV_SEASON) === "primevideo", "season → Prime Video platform");
-expect(collectionKindFromUrl(PV_SEASON) === "tv", "season → Movie or TV Series kind");
-expect(detectCategory(PV_SEASON) !== "book", "PV title is never a Book");
-expect(detectMedia(PV_SEASON) === "video", "PV → video");
-// 4. An episode: same link as its season; picked from the season's list.
-expect(episodeTitle(1, { number: 2, title: "Shabbat" }) === "S1 E2: Shabbat", "episode title");
-expect(
-  pieceLabel("post", { url: PV_SEASON, collectionKind: "tv" }) === "Episode",
-  "PV episode → Episode",
+check(
+  g,
+  "An item in a Series",
+  "Type",
+  pieceLabel("post", { collectionKind: "series" }),
+  "Episode",
 );
-// 5. A movie → One item, "Movie", from General.
-const p5 = parsePrimeVideoPage(moviePage);
-expect(p5?.type === "movie" && p5.name === "Elf" && p5.episodes.length === 0, "movie page → Elf");
-expect(detectSourceType(PV_MOVIE) === "content", "movie → one item");
-expect(pieceLabel("post", { url: PV_MOVIE }) === "Movie", "PV alone → Movie");
-// Not Prime Video: an Amazon book stays a Book; a non-title page parses to null.
-expect(detectCategory("https://www.amazon.com/dp/0062316095") === "book", "amazon book still Book");
-expect(parsePrimeVideoPage("<title>Amazon.com</title>") === null, "episode ASIN page → null");
+check(
+  g,
+  "An item in a YouTube Channel",
+  "Type",
+  pieceLabel("post", { collectionKind: "youtube" }),
+  "Video",
+);
+check(
+  g,
+  "An item in a Program",
+  "Type",
+  pieceLabel("post", { collectionKind: "program" }),
+  "Lesson",
+);
 
-console.log(fail ? `\n${fail} FAILED` : "\nall checks pass");
-process.exit(fail ? 1 : 0);
+const failed = checks.filter((c) => !c.pass);
+for (const c of failed)
+  console.log(`✗ ${c.input}\n    ${c.what}: expected ${c.expected}, got ${c.actual}`);
+console.log(`rule checks: ${checks.length - failed.length} of ${checks.length} pass`);
+
+if (process.argv.includes("--report")) {
+  const dir = new URL("../docs/test-results/", import.meta.url);
+  const live = JSON.parse(readFileSync(new URL("paste-live.json", dir), "utf8")) as LiveFile;
+  writeFileSync(new URL("paste-link-tests.html", dir), renderReport(checks, live, new Date()));
+  const n = (s: string) => live.rows.filter((r) => r.status === s).length;
+  console.log(
+    `live (${live.ran}): ${n("pass")} pass, ${n("fail")} fail, ${n("decide")} to decide, ${n("untested")} not tested`,
+  );
+  console.log("wrote docs/test-results/paste-link-tests.html");
+}
+process.exit(failed.length ? 1 : 0);

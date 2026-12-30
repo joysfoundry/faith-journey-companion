@@ -1,0 +1,115 @@
+// Renders the ACTS-204 paste-link results page (see verify-paste-resolver.ts --report).
+export type RuleCheck = {
+  group: string;
+  input: string;
+  what: string;
+  actual: string;
+  expected: string;
+  pass: boolean;
+};
+export type LiveRow = {
+  test: string;
+  link: string;
+  expected: string;
+  actual: string;
+  status: "pass" | "fail" | "decide" | "untested";
+  note?: string;
+};
+export type LiveFile = { ran: string; code: string; rows: LiveRow[] };
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const link = (s: string) => (/^https?:\/\//.test(s) ? `<a href="${esc(s)}">${esc(s)}</a>` : esc(s));
+const WORD = { pass: "Pass", fail: "Fail", decide: "Your call", untested: "Not tested" };
+const RANK = { fail: 0, decide: 1, untested: 2, pass: 3 };
+const mark = (s: keyof typeof WORD) => `<span class="s ${s}">${WORD[s]}</span>`;
+
+export function renderReport(checks: RuleCheck[], live: LiveFile, now: Date): string {
+  const n = (s: LiveRow["status"]) => live.rows.filter((r) => r.status === s).length;
+  const ok = checks.filter((c) => c.pass).length;
+  const rows = live.rows
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => RANK[a.r.status] - RANK[b.r.status] || a.i - b.i)
+    .map(
+      ({ r }) => `<tr data-s="${r.status}"><td>${mark(r.status)}</td><td><b>${esc(r.test)}</b></td>
+<td class="u">${link(r.link)}</td><td>${esc(r.expected)}</td>
+<td>${esc(r.actual)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</td></tr>`,
+    )
+    .join("\n");
+  const groups = [...new Set(checks.map((c) => c.group))]
+    .map((g) => {
+      const list = checks.filter((c) => c.group === g);
+      return `<h3>${esc(g)} <span>${list.filter((c) => c.pass).length} of ${list.length} pass</span></h3>
+<table class="stack rules"><thead><tr><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
+${list
+  .map(
+    (c) =>
+      `<tr data-s="${c.pass ? "pass" : "fail"}"><td>${mark(c.pass ? "pass" : "fail")}</td><td class="u">${link(c.input)}</td><td>${esc(c.what)}</td><td class="u">${esc(c.expected)}</td><td class="u">${esc(c.actual)}</td></tr>`,
+  )
+  .join("\n")}
+</tbody></table>`;
+    })
+    .join("\n");
+  const date = now.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Paste-link test results</title>
+<meta name="claude:search" content="Test results for the Oravia paste-a-link card (ACTS-204). A table of every link tested, the expected result, the latest output and pass or fail, with a filter by result. Also known as the paste resolver test suite or link import test report.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Karla:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(oklch(.995 .005 250),oklch(.2 .03 258));--ink:light-dark(oklch(.27 .045 264),oklch(.945 .012 250));--soft:light-dark(oklch(.47 .035 262),oklch(.76 .03 250));--line:light-dark(oklch(.87 .02 250),oklch(.38 .03 258));--blue:light-dark(oklch(.455 .135 264),oklch(.77 .08 264));--good:light-dark(oklch(.43 .1 155),oklch(.8 .11 155));--bad:light-dark(oklch(.48 .18 27),oklch(.76 .14 27));--ask:light-dark(oklch(.46 .09 75),oklch(.83 .09 84))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+header{background:oklch(.36 .12 264);color:oklch(.985 .008 250)}
+header>div,main{max-width:1240px;margin:auto;padding:32px max(4vw,16px)}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:32px;margin-top:12px}
+header p{max-width:66ch;margin:12px 0 0}
+dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0}dl div{display:flex;flex-direction:column-reverse}
+dd{margin:0;font:600 40px/1 "Cormorant Garamond",Georgia,serif}
+main p{max-width:68ch;color:var(--soft);margin:8px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+th{text-align:start;color:var(--soft);font-weight:600}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.live th:nth-child(1){width:92px}.live th:nth-child(2){width:19%}.live th:nth-child(3){width:25%}
+.rules th:nth-child(1){width:80px}.rules th:nth-child(2){width:36%}
+.u,a{overflow-wrap:anywhere}a{color:var(--blue)}
+small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.s{font-weight:600;white-space:nowrap}.pass{color:var(--good)}.fail{color:var(--bad)}.decide{color:var(--ask)}.untested{color:var(--soft)}
+h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft)}}
+</style></head><body>
+<header><div><h1>Paste-link test results</h1>
+<p>What happens when a link is pasted into Vessels › Add. Rule checks rerun ${esc(date)}. Live links last pasted into the app ${esc(live.ran)}, on code version ${esc(live.code)}.</p>
+<dl><div><dt>live tests pass</dt><dd>${n("pass")}</dd></div><div><dt>live tests fail</dt><dd>${n("fail")}</dd></div><div><dt>needs your call</dt><dd>${n("decide")}</dd></div><div><dt>not tested yet</dt><dd>${n("untested")}</dd></div><div><dt>rule checks pass</dt><dd>${ok} of ${checks.length}</dd></div></dl></div></header>
+<main>
+<nav aria-label="Filter by result">${(["all", "fail", "decide", "untested", "pass"] as const)
+    .map(
+      (s) =>
+        `<button id="f-${s}" data-f="${s}" aria-pressed="${s === "all"}">${s === "all" ? "All" : WORD[s]}</button>`,
+    )
+    .join("")}</nav>
+<section><h2>Live tests</h2><p>Real links pasted into the running app, reading what the card showed. Failures come first.</p>
+<table class="stack live"><thead><tr><th>Result</th><th>Test</th><th>Link</th><th>Expected</th><th>Latest output</th></tr></thead><tbody>
+${rows}
+</tbody></table></section>
+<section><h2 style="margin-top:48px">Rule checks</h2><p>Automatic checks of the link rules alone. They never open the page, so they can pass while a live test fails. Some use stand-in links or sample pages. Outputs are the app's internal values: “other” is Website, “tv” is Movie or TV Series.</p>
+${groups}</section>
+</main>
+<script>{
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const bs=[...document.querySelectorAll('nav button')];
+for(const b of bs)b.onclick=()=>{const f=b.dataset.f;for(const x of bs)x.setAttribute('aria-pressed',x===b);
+for(const r of document.querySelectorAll('tbody tr'))r.hidden=f!=='all'&&r.dataset.s!==f;
+for(const t of document.querySelectorAll('table')){const e=![...t.tBodies[0].rows].some(r=>!r.hidden);t.hidden=e;if(t.previousElementSibling.tagName==='H3')t.previousElementSibling.hidden=e}
+for(const s of document.querySelectorAll('section'))s.hidden=![...s.querySelectorAll('table')].some(t=>!t.hidden)}
+}</script>
+</body></html>
+`;
+}
