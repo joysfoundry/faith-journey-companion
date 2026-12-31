@@ -8,7 +8,7 @@ approved_by: JC
 depends_on: []
 relates_to: [ACTS-186, ACTS-202]
 started_at: 2026-09-15T00:00:00-0700
-updated:    2026-11-08T15:40:00-0800
+updated:    2026-12-30T18:38:12-0800
 latest_handoff: stories/ACTS-204/session-02.md
 sessions: 2
 ---
@@ -166,3 +166,16 @@ Part of new Series "The Chosen"; (5) movie → One item "Elf" · Movie · Video 
 Tracking params `ref_`/`jic`/`crid`/`sprefix` stripped. (2) series without a season: no URL yet —
 covered by unit checks on a season-less title. A later season files under the saved series **by
 name**. Script: 46 checks pass. Not tested live: Season 2 matching a saved "The Chosen".
+
+## Update 2026-12-30: PL-12 settled, three Hallow tests added
+- **PL-12 (JC):** the link is both. *Daily Fr. Mike* is the series and *Minute Homilies* is its subtitle:
+  short excerpts of Fr. Mike's longer homilies. The app already files it under Daily Fr. Mike, so only
+  the test's expected answer changed. Supersedes the PL-12 questions above.
+- **PL-29** `collections/50` (Homilies, the full-length ones) and **PL-30** `collections/2728` (Daily
+  Homily, several priests): pass.
+- **PL-31** `pages/12` (Daily Prayers) is a menu of many series and was saving as one audio Episode.
+  **JC: save it as a Series.** Fixed for every `hallow.com/pages/…` link: Series, kind Website, never
+  labeled audio (`isHallowMenuPage` in `knowledge.ts`; unit checks PR-73 to PR-76).
+- Run 5 covered PL-12 and the three new tests; run 6 covered all ten Hallow tests after the fix. Latest
+  of each: 29 pass, 0 fail, 2 not tested (PL-04, PL-19). Unit checks 76 of 76.
+- PL-30 is a case for the open "host Voice separate from the Vessel" item: one series, five priests.
