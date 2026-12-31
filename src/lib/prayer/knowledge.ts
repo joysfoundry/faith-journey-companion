@@ -459,11 +459,23 @@ export function detectMedia(url?: string): MediaFormat {
 
 /**
  * Audio-first prayer apps (ACTS-204): an item page on Hallow is a guided audio
- * session (`hallow.com/prayers/1019175`), not an article. The bare site stays a
- * collection.
+ * session (`hallow.com/prayers/1019175`), not an article. The bare site and its
+ * menu pages stay collections.
  */
 function isAudioAppItem(host: string, path: string): boolean {
-  return host.includes("hallow.com") && path.replace(/\/+$/, "").length > 0;
+  return (
+    host.includes("hallow.com") &&
+    path.replace(/\/+$/, "").length > 0 &&
+    !isHallowMenuPage(host, path)
+  );
+}
+
+/**
+ * A Hallow menu page (`hallow.com/pages/12`, "Daily Prayers") lists many series, so
+ * it's a Website collection, not something you listen to (ACTS-204, JC 2026-12-30).
+ */
+function isHallowMenuPage(host: string, path: string): boolean {
+  return host.includes("hallow.com") && /^\/([a-z]{2}\/)?pages(\/|$)/.test(path);
 }
 
 /**
@@ -763,6 +775,7 @@ export function detectSourceType(url?: string): "collection" | "content" {
   // Generic site / org app.
   if ([...params.keys()].some((k) => ITEM_PARAM.test(k))) return "content";
   if (segs.length === 0) return "collection";
+  if (isHallowMenuPage(host, `/${segs.join("/")}`)) return "collection";
   if (SERIES_SECTION.test(first) && segs.length <= 2) return "collection";
   if (LIST_SECTION.test(first) && segs.length === 1) return "collection";
   return "content";

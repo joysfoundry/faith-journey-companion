@@ -37,17 +37,12 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft)}}
 </style></head><body>
 <header><div><h1>Add to Vessels tests</h1>
-<p>Oravia ACTS-204. What happens when a link is pasted into Vessels › Add. Run 4, December 30, 2026, on code version 338a88c, covered one functional test (PL-10). Each test shows the run its result came from. 4 tests failed in an earlier run; 4 of them pass now.</p>
-<dl><div><dt>functional tests pass</dt><dd>25</dd></div><div><dt>functional tests fail</dt><dd>0</dd></div><div><dt>needs your call</dt><dd>1</dd></div><div><dt>not tested yet</dt><dd>2</dd></div><div><dt>unit checks pass</dt><dd>72 of 72</dd></div></dl></div></header>
+<p>Oravia ACTS-204. What happens when a link is pasted into Vessels › Add. Run 6, December 30, 2026, on code version 8c8805d + unsaved edits, covered 10 functional tests. Each test shows the run its result came from. 4 tests failed in an earlier run; 4 of them pass now.</p>
+<dl><div><dt>functional tests pass</dt><dd>29</dd></div><div><dt>functional tests fail</dt><dd>0</dd></div><div><dt>needs your call</dt><dd>0</dd></div><div><dt>not tested yet</dt><dd>2</dd></div><div><dt>unit checks pass</dt><dd>76 of 76</dd></div></dl></div></header>
 <main>
 <nav aria-label="Filter by result"><button id="f-all" data-f="all" aria-pressed="true">All</button><button id="f-fail" data-f="fail" aria-pressed="false">Fail</button><button id="f-decide" data-f="decide" aria-pressed="false">Your call</button><button id="f-untested" data-f="untested" aria-pressed="false">Not tested</button><button id="f-pass" data-f="pass" aria-pressed="false">Pass</button><button id="f-was" data-f="was" aria-pressed="false">Failed before</button></nav>
 <section><h2>Functional tests</h2><p>One feature, used the way a person uses it: a real link pasted into the running app. Failures come first. Click a picture to enlarge the card.</p>
 <table class="stack live"><thead><tr><th>ID</th><th>Result</th><th>Test</th><th>Link</th><th>Expected</th><th>Latest output</th></tr></thead><tbody>
-<tr id="PL-12" data-s="decide" data-was=""><td class="id"><a href="#PL-12">PL-12</a></td>
-<td><span class="s decide">Your call</span><small>Run 3, December 30</small></td>
-<td><b>Hallow prayer</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
-<td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Minute Homilies · Tag Prayer</td>
-<td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer<small>Hallow’s own page puts this prayer in Daily Fr. Mike, not Minute Homilies as planned. Is that right?</small><button class="shot" data-id="PL-12" aria-label="Enlarge the PL-12 card"><img src="shots/PL-12.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-04" data-s="untested" data-was=""><td class="id"><a href="#PL-04">PL-04</a></td>
 <td><span class="s untested">Not tested</span></td>
 <td><b>Ascension study plan</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/study-plans/0dc5…">https://app.ascensionpress.com/study-plans/0dc5…</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
@@ -104,32 +99,37 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 <td class="u"><a href="https://www.instagram.com/reel/De3KSoENIKI/?cnvx=MWhxZGNyYWNpZnpteg==">https://www.instagram.com/reel/De3KSoENIKI/?cnvx=MWhxZGNyYWNpZnpteg==</a></td><td class="u">One item · Reel · Video · Saves https://www.instagram.com/reel/De3KSoENIKI</td>
 <td class="u">One item “Theresa-Marie on Instagram: &#34;From St. Faustina: “This morning after completing my spiritual exercises, I began at once to crochet. I sensed a stillness in my heart; I sensed that Jesus was resting in it. That deep and sweet consciousness of God’s presence prompted me to say to the Lord, “O Most Holy” · Reel · Video · From @theresa_marie_catholic_np · Part of @theresa_marie_catholic_np (new) · Saves https://www.instagram.com/reel/De3KSoENIKI<button class="shot" data-id="PL-10" aria-label="Enlarge the PL-10 card"><img src="shots/PL-10.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-11" data-s="pass" data-was=""><td class="id"><a href="#PL-11">PL-11</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow website (comes already saved)</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com">https://hallow.com</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td class="u">Series · Website · From Hallow · Nothing to add (button off or absent)</td>
 <td class="u">Series “#1 App for Christian &#38; Catholic Prayer, Meditation, Bible + Sleep” · Website · From Hallow · Nothing to add (button off or absent)<button class="shot" data-id="PL-11" aria-label="Enlarge the PL-11 card"><img src="shots/PL-11.webp" alt="" loading="lazy"></button></td></tr>
+<tr id="PL-12" data-s="pass" data-was=""><td class="id"><a href="#PL-12">PL-12</a></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
+<td><b>Hallow prayer</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/prayers/1019175">https://hallow.com/prayers/1019175</a></td><td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike · Tag Prayer</td>
+<td class="u">One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer<button class="shot" data-id="PL-12" aria-label="Enlarge the PL-12 card"><img src="shots/PL-12.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-13" data-s="pass" data-was=""><td class="id"><a href="#PL-13">PL-13</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow series</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow</td>
 <td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow<button class="shot" data-id="PL-13" aria-label="Enlarge the PL-13 card"><img src="shots/PL-13.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-14" data-s="pass" data-was=""><td class="id"><a href="#PL-14">PL-14</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow episode</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer</td>
 <td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/prayers/11117077<button class="shot" data-id="PL-14" aria-label="Enlarge the PL-14 card"><img src="shots/PL-14.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-15" data-s="pass" data-was=""><td class="id"><a href="#PL-15">PL-15</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow episode, Spanish link</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td class="u">One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day · Tag Prayer</td>
 <td class="u">One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/es/prayers/11128715<button class="shot" data-id="PL-15" aria-label="Enlarge the PL-15 card"><img src="shots/PL-15.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-16" data-s="pass" data-was=""><td class="id"><a href="#PL-16">PL-16</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow episode, series already saved</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com/prayers/11117077/">https://hallow.com/prayers/11117077/</a></td><td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved)</td>
 <td class="u">One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved) · Tag Prayer · Saves https://hallow.com/prayers/11117077<button class="shot" data-id="PL-16" aria-label="Enlarge the PL-16 card"><img src="shots/PL-16.webp" alt="" loading="lazy"></button></td></tr>
 <tr id="PL-17" data-s="pass" data-was=""><td class="id"><a href="#PL-17">PL-17</a></td>
-<td><span class="s pass">Pass</span><small>Run 3, December 30</small></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
 <td><b>Hallow series pasted twice</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Save it (skip this if it says already saved).</li><li>Paste <a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)</td>
 <td class="u">Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)<button class="shot" data-id="PL-17" aria-label="Enlarge the PL-17 card"><img src="shots/PL-17.webp" alt="" loading="lazy"></button></td></tr>
@@ -183,6 +183,21 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 <td><b>Ascension homily, one episode</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875">https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
 <td class="u"><a href="https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875">https://app.ascensionpress.com/podcasts/homily?episodeId=750b26c1-a6fc-4b20-97cb-95ca320c0875</a></td><td class="u">One item · Episode · Video · From Ascension Press · Part of Sunday Homilies</td>
 <td class="u">One item “Sunday Homilies | The Ascension Web App” · Episode · Video · From Ascension Press · Part of Sunday Homilies (new)<small>The title comes from the show’s page. The episode’s own name isn’t picked up yet.</small><button class="shot" data-id="PL-28" aria-label="Enlarge the PL-28 card"><img src="shots/PL-28.webp" alt="" loading="lazy"></button></td></tr>
+<tr id="PL-29" data-s="pass" data-was=""><td class="id"><a href="#PL-29">PL-29</a></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
+<td><b>Hallow homilies series</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/50/">https://hallow.com/collections/50/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/collections/50/">https://hallow.com/collections/50/</a></td><td class="u">Series “Homilies” · Series · From Hallow</td>
+<td class="u">Series “Homilies” · Series · From Hallow<button class="shot" data-id="PL-29" aria-label="Enlarge the PL-29 card"><img src="shots/PL-29.webp" alt="" loading="lazy"></button></td></tr>
+<tr id="PL-30" data-s="pass" data-was=""><td class="id"><a href="#PL-30">PL-30</a></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
+<td><b>Hallow daily series with several priests</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/collections/2728/">https://hallow.com/collections/2728/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/collections/2728/">https://hallow.com/collections/2728/</a></td><td class="u">Series “Daily Homily” · Series · From Hallow</td>
+<td class="u">Series “Daily Homily” · Series · From Hallow<button class="shot" data-id="PL-30" aria-label="Enlarge the PL-30 card"><img src="shots/PL-30.webp" alt="" loading="lazy"></button></td></tr>
+<tr id="PL-31" data-s="pass" data-was=""><td class="id"><a href="#PL-31">PL-31</a></td>
+<td><span class="s pass">Pass</span><small>Run 6, December 30</small></td>
+<td><b>Hallow page that lists many series</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li><li>Paste <a href="https://hallow.com/pages/12/">https://hallow.com/pages/12/</a> and press Look up.</li><li>Compare the card with Expected.</li></ol></details></td>
+<td class="u"><a href="https://hallow.com/pages/12/">https://hallow.com/pages/12/</a></td><td class="u">Series “Daily Prayers” · Website · From Hallow</td>
+<td class="u">Series “Daily Prayers” · Website · From Hallow<button class="shot" data-id="PL-31" aria-label="Enlarge the PL-31 card"><img src="shots/PL-31.webp" alt="" loading="lazy"></button></td></tr>
 </tbody></table></section>
 <section><h2 style="margin-top:48px">Unit checks</h2><p>Fast checks of the link rules alone. They never open the page, so they can pass while a functional test fails. Some use stand-in links or sample pages. Outputs are the app&#39;s internal values: “other” is Website, “tv” is Movie or TV Series.</p>
 <h3>Ascension <span>12 of 12 pass</span></h3>
@@ -226,7 +241,7 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 <tr id="PR-29" data-s="pass" data-was=""><td class="id"><a href="#PR-29">PR-29</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/tv/abc/">https://www.instagram.com/tv/abc/</a></td><td>Saves as (/tv/ isn&#39;t a language)</td><td class="u">One item</td><td class="u">One item</td></tr>
 <tr id="PR-72" data-s="pass" data-was=""><td class="id"><a href="#PR-72">PR-72</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://www.instagram.com/reel/De3KSoENIKI/?cnvx=abc">https://www.instagram.com/reel/De3KSoENIKI/?cnvx=abc</a></td><td>Saves link without the share code</td><td class="u">https://www.instagram.com/reel/De3KSoENIKI</td><td class="u">https://www.instagram.com/reel/De3KSoENIKI</td></tr>
 </tbody></table>
-<h3>Hallow <span>12 of 12 pass</span></h3>
+<h3>Hallow <span>16 of 16 pass</span></h3>
 <table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>
 <tr id="PR-30" data-s="pass" data-was=""><td class="id"><a href="#PR-30">PR-30</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
 <tr id="PR-31" data-s="pass" data-was=""><td class="id"><a href="#PR-31">PR-31</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com">https://hallow.com</a></td><td>From</td><td class="u">Hallow</td><td class="u">Hallow</td></tr>
@@ -240,6 +255,10 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 <tr id="PR-39" data-s="pass" data-was=""><td class="id"><a href="#PR-39">PR-39</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/collections/2230/">https://hallow.com/collections/2230/</a></td><td>Series type</td><td class="u">series</td><td class="u">series</td></tr>
 <tr id="PR-40" data-s="pass" data-was=""><td class="id"><a href="#PR-40">PR-40</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Saves as</td><td class="u">One item</td><td class="u">One item</td></tr>
 <tr id="PR-41" data-s="pass" data-was=""><td class="id"><a href="#PR-41">PR-41</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/prayers/11128715/">https://hallow.com/es/prayers/11128715/</a></td><td>Tags</td><td class="u">[&#34;Prayer&#34;]</td><td class="u">[&#34;Prayer&#34;]</td></tr>
+<tr id="PR-73" data-s="pass" data-was=""><td class="id"><a href="#PR-73">PR-73</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/pages/12/">https://hallow.com/pages/12/</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
+<tr id="PR-74" data-s="pass" data-was=""><td class="id"><a href="#PR-74">PR-74</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/pages/12/">https://hallow.com/pages/12/</a></td><td>Series type</td><td class="u">other</td><td class="u">other</td></tr>
+<tr id="PR-75" data-s="pass" data-was=""><td class="id"><a href="#PR-75">PR-75</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/pages/12/">https://hallow.com/pages/12/</a></td><td>Format</td><td class="u">text</td><td class="u">text</td></tr>
+<tr id="PR-76" data-s="pass" data-was=""><td class="id"><a href="#PR-76">PR-76</a></td><td><span class="s pass">Pass</span></td><td class="u"><a href="https://hallow.com/es/pages/12">https://hallow.com/es/pages/12</a></td><td>Saves as</td><td class="u">Series</td><td class="u">Series</td></tr>
 </tbody></table>
 <h3>Prime Video <span>22 of 22 pass</span></h3>
 <table class="stack rules"><thead><tr><th>ID</th><th>Result</th><th>Link or input</th><th>Checks</th><th>Expected</th><th>Output</th></tr></thead><tbody>

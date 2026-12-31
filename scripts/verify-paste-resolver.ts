@@ -229,6 +229,11 @@ check(
 const esPrayer = `${HA}/es/prayers/11128715/`;
 check("PR-40", g, esPrayer, "Saves as", tier(esPrayer), "One item");
 check("PR-41", g, esPrayer, "Tags", tagsFromUrl(esPrayer), ["Prayer"]);
+const menu = `${HA}/pages/12/`;
+check("PR-73", g, menu, "Saves as", tier(menu), "Series");
+check("PR-74", g, menu, "Series type", collectionKindFromUrl(menu), "other");
+check("PR-75", g, menu, "Format", detectMedia(menu), "text");
+check("PR-76", g, `${HA}/es/pages/12`, "Saves as", tier(`${HA}/es/pages/12`), "Series");
 
 /* ---- Prime Video: page samples copy the SHAPE of real pages, trimmed ---- */
 g = "Prime Video";

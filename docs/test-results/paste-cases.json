@@ -182,10 +182,9 @@
       "type": "Episode",
       "format": "Audio",
       "from": "Hallow",
-      "partOf": "Minute Homilies",
+      "partOf": "Daily Fr. Mike",
       "tags": ["Prayer"]
-    },
-    "decide": "Hallow’s own page puts this prayer in Daily Fr. Mike, not Minute Homilies as planned. Is that right?"
+    }
   },
   {
     "id": "PL-13",
@@ -489,5 +488,53 @@
       "partOf": "Sunday Homilies"
     },
     "note": "The title comes from the show’s page. The episode’s own name isn’t picked up yet."
+  },
+  {
+    "id": "PL-29",
+    "test": "Hallow homilies series",
+    "steps": [
+      {
+        "paste": "https://hallow.com/collections/50/"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Homilies",
+      "kind": "Series",
+      "from": "Hallow",
+      "canSave": true
+    }
+  },
+  {
+    "id": "PL-30",
+    "test": "Hallow daily series with several priests",
+    "steps": [
+      {
+        "paste": "https://hallow.com/collections/2728/"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Daily Homily",
+      "kind": "Series",
+      "from": "Hallow",
+      "canSave": true
+    }
+  },
+  {
+    "id": "PL-31",
+    "test": "Hallow page that lists many series",
+    "steps": [
+      {
+        "paste": "https://hallow.com/pages/12/"
+      }
+    ],
+    "expect": {
+      "card": "Series",
+      "name": "Daily Prayers",
+      "kind": "Website",
+      "from": "Hallow",
+      "canSave": true
+    }
   }
 ]

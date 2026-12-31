@@ -650,5 +650,227 @@
       "PR-71": "pass",
       "PR-72": "pass"
     }
+  },
+  {
+    "run": 5,
+    "date": "December 30, 2026",
+    "code": "8c8805d",
+    "live": {
+      "PL-12": {
+        "status": "pass",
+        "actual": "One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer"
+      },
+      "PL-29": {
+        "status": "pass",
+        "actual": "Series “Homilies” · Series · From Hallow"
+      },
+      "PL-30": {
+        "status": "pass",
+        "actual": "Series “Daily Homily” · Series · From Hallow"
+      },
+      "PL-31": {
+        "status": "decide",
+        "actual": "One item “Daily Prayers” · Episode · Audio · From Hallow · Saves https://hallow.com/pages/12"
+      }
+    },
+    "rules": {
+      "PR-01": "pass",
+      "PR-02": "pass",
+      "PR-03": "pass",
+      "PR-04": "pass",
+      "PR-05": "pass",
+      "PR-06": "pass",
+      "PR-07": "pass",
+      "PR-08": "pass",
+      "PR-09": "pass",
+      "PR-10": "pass",
+      "PR-11": "pass",
+      "PR-12": "pass",
+      "PR-13": "pass",
+      "PR-14": "pass",
+      "PR-15": "pass",
+      "PR-16": "pass",
+      "PR-17": "pass",
+      "PR-18": "pass",
+      "PR-19": "pass",
+      "PR-20": "pass",
+      "PR-21": "pass",
+      "PR-22": "pass",
+      "PR-23": "pass",
+      "PR-24": "pass",
+      "PR-25": "pass",
+      "PR-26": "pass",
+      "PR-27": "pass",
+      "PR-28": "pass",
+      "PR-29": "pass",
+      "PR-30": "pass",
+      "PR-31": "pass",
+      "PR-32": "pass",
+      "PR-33": "pass",
+      "PR-34": "pass",
+      "PR-35": "pass",
+      "PR-36": "pass",
+      "PR-37": "pass",
+      "PR-38": "pass",
+      "PR-39": "pass",
+      "PR-40": "pass",
+      "PR-41": "pass",
+      "PR-42": "pass",
+      "PR-43": "pass",
+      "PR-44": "pass",
+      "PR-45": "pass",
+      "PR-46": "pass",
+      "PR-47": "pass",
+      "PR-48": "pass",
+      "PR-49": "pass",
+      "PR-50": "pass",
+      "PR-51": "pass",
+      "PR-52": "pass",
+      "PR-53": "pass",
+      "PR-54": "pass",
+      "PR-55": "pass",
+      "PR-56": "pass",
+      "PR-57": "pass",
+      "PR-58": "pass",
+      "PR-59": "pass",
+      "PR-60": "pass",
+      "PR-61": "pass",
+      "PR-62": "pass",
+      "PR-63": "pass",
+      "PR-64": "pass",
+      "PR-65": "pass",
+      "PR-66": "pass",
+      "PR-67": "pass",
+      "PR-68": "pass",
+      "PR-69": "pass",
+      "PR-70": "pass",
+      "PR-71": "pass",
+      "PR-72": "pass"
+    }
+  },
+  {
+    "run": 6,
+    "date": "December 30, 2026",
+    "code": "8c8805d + unsaved edits",
+    "live": {
+      "PL-11": {
+        "status": "pass",
+        "actual": "Series “#1 App for Christian & Catholic Prayer, Meditation, Bible + Sleep” · Website · From Hallow · Nothing to add (button off or absent)"
+      },
+      "PL-12": {
+        "status": "pass",
+        "actual": "One item “Ask, Offer, Accept” · Episode · Audio · From Hallow · Part of Daily Fr. Mike (new) · Tag Prayer"
+      },
+      "PL-13": {
+        "status": "pass",
+        "actual": "Series “Hallowed Be Thy Day” · Series · From Hallow"
+      },
+      "PL-14": {
+        "status": "pass",
+        "actual": "One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/prayers/11117077"
+      },
+      "PL-15": {
+        "status": "pass",
+        "actual": "One item “Dec 11: In a Single Moment” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (new) · Tag Prayer · Saves https://hallow.com/es/prayers/11128715"
+      },
+      "PL-16": {
+        "status": "pass",
+        "actual": "One item “Sept 24: God Love You” · Episode · Audio · From Hallow · Part of Hallowed Be Thy Day (already saved) · Tag Prayer · Saves https://hallow.com/prayers/11117077"
+      },
+      "PL-17": {
+        "status": "pass",
+        "actual": "Series “Hallowed Be Thy Day” · Series · From Hallow · Nothing to add (button off or absent)"
+      },
+      "PL-29": {
+        "status": "pass",
+        "actual": "Series “Homilies” · Series · From Hallow"
+      },
+      "PL-30": {
+        "status": "pass",
+        "actual": "Series “Daily Homily” · Series · From Hallow"
+      },
+      "PL-31": {
+        "status": "pass",
+        "actual": "Series “Daily Prayers” · Website · From Hallow"
+      }
+    },
+    "rules": {
+      "PR-01": "pass",
+      "PR-02": "pass",
+      "PR-03": "pass",
+      "PR-04": "pass",
+      "PR-05": "pass",
+      "PR-06": "pass",
+      "PR-07": "pass",
+      "PR-08": "pass",
+      "PR-09": "pass",
+      "PR-10": "pass",
+      "PR-11": "pass",
+      "PR-12": "pass",
+      "PR-13": "pass",
+      "PR-14": "pass",
+      "PR-15": "pass",
+      "PR-16": "pass",
+      "PR-17": "pass",
+      "PR-18": "pass",
+      "PR-19": "pass",
+      "PR-20": "pass",
+      "PR-21": "pass",
+      "PR-22": "pass",
+      "PR-23": "pass",
+      "PR-24": "pass",
+      "PR-25": "pass",
+      "PR-26": "pass",
+      "PR-27": "pass",
+      "PR-28": "pass",
+      "PR-29": "pass",
+      "PR-30": "pass",
+      "PR-31": "pass",
+      "PR-32": "pass",
+      "PR-33": "pass",
+      "PR-34": "pass",
+      "PR-35": "pass",
+      "PR-36": "pass",
+      "PR-37": "pass",
+      "PR-38": "pass",
+      "PR-39": "pass",
+      "PR-40": "pass",
+      "PR-41": "pass",
+      "PR-73": "pass",
+      "PR-74": "pass",
+      "PR-75": "pass",
+      "PR-76": "pass",
+      "PR-42": "pass",
+      "PR-43": "pass",
+      "PR-44": "pass",
+      "PR-45": "pass",
+      "PR-46": "pass",
+      "PR-47": "pass",
+      "PR-48": "pass",
+      "PR-49": "pass",
+      "PR-50": "pass",
+      "PR-51": "pass",
+      "PR-52": "pass",
+      "PR-53": "pass",
+      "PR-54": "pass",
+      "PR-55": "pass",
+      "PR-56": "pass",
+      "PR-57": "pass",
+      "PR-58": "pass",
+      "PR-59": "pass",
+      "PR-60": "pass",
+      "PR-61": "pass",
+      "PR-62": "pass",
+      "PR-63": "pass",
+      "PR-64": "pass",
+      "PR-65": "pass",
+      "PR-66": "pass",
+      "PR-67": "pass",
+      "PR-68": "pass",
+      "PR-69": "pass",
+      "PR-70": "pass",
+      "PR-71": "pass",
+      "PR-72": "pass"
+    }
   }
 ]
