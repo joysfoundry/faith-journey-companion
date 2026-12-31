@@ -50,6 +50,16 @@ never as a pass. There is always an option to run them anyway.
       changed file that no test covers is reported as a gap.
 - [ ] Commands: one ID, several IDs, category, priority, affected, everything.
 
+**Global commands** (JC, 2026-12-30: usable from any project, alongside `/start`, `/wrap`, etc.)
+- [ ] One global `/test` command in `~/.claude/commands/`, proposed forms: `/test PL-10` (one or several
+      IDs), `/test affected`, `/test <category>`, `/test priority`, `/test all` (full regression),
+      `/test status` (latest results, runs nothing).
+- [ ] It reads each project's own suite settings, so nothing about Oravia is written into it. In a project
+      with no suite, it says so and offers to set one up from the template.
+- [ ] Every run updates that project's results page and dashboard, and reports pass, fail and skipped.
+- [ ] `/wrap` offers the high-priority tests for the areas touched; JC can skip it.
+- [ ] Listed in the global `WORKFLOW.md`.
+
 **Dashboard**
 - [ ] Every suite on one page: pass, fail, needs a decision, skipped, not tested, by app area.
 - [ ] What changed since the last run: newly failing, newly fixed.
