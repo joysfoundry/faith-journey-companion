@@ -116,7 +116,7 @@ function shareConfiguration(
 }
 
 /** Keep only the fields the guest view renders — nothing session-local or identifying. */
-export function toShareItem(item: SessionItem): ShareItem {
+export function toShareItem(item: ShareItem): ShareItem {
   return compact<ShareItem>({
     kind: item.kind,
     title: item.title,
@@ -177,7 +177,31 @@ export function decodeShare(fragment: string | null | undefined): SharePayload |
   } catch {
     return null;
   }
-  return isValidPayload(parsed) ? parsed : null;
+  return isValidPayload(parsed) ? keepShareable(parsed) : null;
+}
+
+/**
+ * Rebuild a decoded payload from shareable fields only (ACTS-169). Links made before
+ * the allowlist, or by an out-of-date browser, can still carry the sharer's private
+ * words, so decoding never trusts that whoever encoded it left them out.
+ */
+function keepShareable(payload: SharePayload): SharePayload {
+  const { title, date, purpose, info } = payload.cover;
+  return {
+    v: SHARE_VERSION,
+    cover: compact<ShareCover>({ title, date, purpose, info }),
+    items: payload.items.map(toShareItem),
+  };
+}
+
+/**
+ * Re-encode a stored or submitted share with private fields removed. `null` when it
+ * can't be decoded. The server runs this on every save and load, so private words
+ * neither reach the database nor leave it.
+ */
+export function cleanEncodedShare(encoded: string): string | null {
+  const payload = decodeShare(encoded);
+  return payload ? encodeShare(payload) : null;
 }
 
 /** Structural + version check. Deliberately strict — a bad link should read as bad. */
