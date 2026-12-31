@@ -37,28 +37,48 @@ it needs and I can see at a glance what is healthy, what broke, and what hasn't 
 Tests whose code wasn't touched are skipped by default and shown as "Skipped, last passed <date>",
 never as a pass. There is always an option to run them anyway.
 
+## How tests are named (proposed 2026-12-30, from JC's question; JC to confirm)
+Three labels per test, so "category" is never one vague word:
+
+| Label | Answers | Examples |
+|---|---|---|
+| **Area** (the suite) | Which part of the app? | Vessels, Prayer, Reflections, Home |
+| **Feature** (group in the suite) | Doing what? | Add by link, Add by hand, Edit, Remove |
+| **Level** | What kind of test? | Unit, Functional, End to end |
+
+- Today's suite "Add to Vessels" becomes the **Vessels** suite, and all its current tests become
+  **Vessels › Add by link**. Editing tests later join as **Vessels › Edit**, with no renaming.
+- IDs stay as they are (PL-10 stays PL-10). A new feature gets its own letters.
+- A journey across areas (add to a Vessel, then use it in a reflection) goes in a separate **Journeys**
+  suite and lists every area it touches, so a change in any of them can pick it.
+- The dashboard shows a feature with no tests, such as Vessels › Edit today, as a gap.
+
 ## Acceptance criteria
 **Template**
 - [ ] A project supplies its suite, cases, run history and a small adapter for its app's actions;
       the page and runner logic are shared. Proven on a second suite or project before we call it done.
-- [ ] Each case has: permanent ID, category, priority, level (unit / functional / end to end), the
+- [ ] Each case has: permanent ID, area, feature, level (unit / functional / end to end), priority, the
       code it covers, and related test IDs.
 - [ ] Each case is **fixed** (one run, exact match) or **varies** (several runs, firm rules first, a
       rubric score only where rules can't measure, a pass mark such as 9 of 10). Every answer is saved.
 - [ ] Each result shows the date run, code version, and what triggered it, with the test's past runs.
 - [ ] From a change, list the tests that cover it and the ones it might affect, with the reason. A
       changed file that no test covers is reported as a gap.
-- [ ] Commands: one ID, several IDs, category, priority, affected, everything.
+- [ ] Commands: one ID, several IDs, area, feature, level, priority, affected, everything.
 
 **Global commands** (JC, 2026-12-30: usable from any project, alongside `/start`, `/wrap`, etc.)
 - [ ] One global `/test` command in `~/.claude/commands/`, proposed forms: `/test PL-10` (one or several
-      IDs), `/test affected`, `/test <category>`, `/test priority`, `/test all` (full regression),
+      IDs), `/test affected`, `/test vessels` (area),
+      `/test vessels edit` (feature), `/test functional` (level), `/test priority`, `/test all` (full regression),
       `/test status` (latest results, runs nothing).
 - [ ] It reads each project's own suite settings, so nothing about Oravia is written into it. In a project
       with no suite, it says so and offers to set one up from the template.
 - [ ] Every run updates that project's results page and dashboard, and reports pass, fail and skipped.
 - [ ] `/wrap` offers the high-priority tests for the areas touched; JC can skip it.
 - [ ] Listed in the global `WORKFLOW.md`.
+
+- [ ] Rename the current suite and page to the names above (same page address, same IDs), including
+      `docs/test-results/suite.json` and its README.
 
 **Dashboard**
 - [ ] Every suite on one page: pass, fail, needs a decision, skipped, not tested, by app area.
@@ -81,7 +101,7 @@ never as a pass. There is always an option to run them anyway.
   dashboard can start on today's runner.
 
 ## Suggested order
-1. Add category, priority, covered code and related tests to the existing cases; "run affected".
+1. Add area, feature, level, priority, covered code and related tests to the existing cases; "run affected".
 2. Pull the shared parts into the template; prove it on a second suite, ideally the first end-to-end
    one: add to a Vessel, then use it in a reflection or daily prayer.
 3. Dashboard. 4. Nightly run.
