@@ -668,7 +668,7 @@ export function matchVoice(
  * *is*. Stripped for the canonical URL; the pasted original is kept alongside.
  */
 const TRACKING_PARAM =
-  /^(utm_[a-z_]+|stkn|entrypoint|si|igsh|igshid|fbclid|gclid|dclid|mc_cid|mc_eid|ref_src|feature|ref_|jic|crid|sprefix)$/i;
+  /^(utm_[a-z_]+|stkn|entrypoint|si|igsh|igshid|cnvx|fbclid|gclid|dclid|mc_cid|mc_eid|ref_src|feature|ref_|jic|crid|sprefix)$/i;
 
 /**
  * The canonical form of a pasted link (ACTS-204): tracking params stripped
