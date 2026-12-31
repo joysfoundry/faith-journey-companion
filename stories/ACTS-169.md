@@ -2,15 +2,15 @@
 id: ACTS-169
 title: Purge journaled reflections from follow-along links shared before the allowlist fix
 spine:
-status: In Progress
+status: Done
 origin: human-directed
 approved_by: JC
 depends_on: []
 relates_to: [ACTS-94, ACTS-108, ACTS-156, ACTS-138]
 started_at: 2026-09-07T16:02:26-0700
-updated:    2026-12-30T17:53:19-0800
-latest_handoff: null
-sessions: 0
+updated:    2026-12-30T19:29:42-0800
+latest_handoff: ACTS-169/session-01.md
+sessions: 1
 ---
 
 ## Goal
@@ -81,4 +81,4 @@ short route: filter every link instead of exporting and counting stored rows.
   out-of-date browser is stored clean; a broken payload is refused.
 - **Not changed:** rows already in the real database still hold what they held. They are cleaned as
   they are opened, not rewritten. A long link still carries its contents in the address itself.
-- **Left:** commit, push and Publish (JC), then close.
+- **Closed 2026-12-30:** `8c8805d` pushed and Published by JC; checked on the live app.
