@@ -30,14 +30,14 @@ it needs and I can see at a glance what is healthy, what broke, and what hasn't 
 | One new or changed test | That test only; the page updates only that row |
 | Any code change | All unit checks (seconds), plus the tests linked to the changed code |
 | `/wrap`, or before Publish | High-priority tests in the areas touched |
-| On demand | One test, a picked list, a category, a priority, or everything |
+| On demand | One test, a picked list, an area, a feature, a level, a priority, or everything |
 | Nightly | Tests affected that day + JC's chosen list + all end-to-end tests |
 | Weekly (proposed) | Everything. Live tests can break when a site changes, with no change in our code |
 
 Tests whose code wasn't touched are skipped by default and shown as "Skipped, last passed <date>",
 never as a pass. There is always an option to run them anyway.
 
-## How tests are named (proposed 2026-12-30, from JC's question; JC to confirm)
+## How tests are named (decided by JC, 2026-12-30)
 Three labels per test, so "category" is never one vague word:
 
 | Label | Answers | Examples |
