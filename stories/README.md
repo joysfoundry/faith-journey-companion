@@ -20,6 +20,7 @@ active work — keep it in sync when a pointer changes. The **full numbered ledg
 
 | ID | EPIC | Title | Status | Depends on | Next step | Updated |
 |----|------|-------|--------|-----------|-----------|---------|
+| [ACTS-209](ACTS-209.md) |  | Reusable test-suite template + app quality dashboard | To Do | — | Spun off from ACTS-204 (JC, 2026-12-30): run one / affected / by category / everything; related tests; dashboard; nightly run. Uses ACTS-92's runner. | 2026-12-30 |
 | [ACTS-208](ACTS-208.md) |  | Update the seeded Caro Family Rosary (second revision) | Done | — | Done 2026-12-26 (`250fa56`, `b42a8d2`; Published by 2026-12-30): St. Michael Prayer, repeated hymn chorus, longer Hail, Holy Queen for every rosary; repeatable song parts; one-time update for existing installs. | 2026-12-26 |
 | [ACTS-207](ACTS-207.md) |  | Update the seeded Caro Family Rosary from JC's in-app edit | Done | ACTS-206 | Shipped 2026-10-02: seed = JC's edit (Memorare + Intentions added, consecrations reordered, chorus-then-verse); one-time `applySeedUpdates` updates existing installs (`settings.seed_updates_applied`), no reset. | 2026-10-02 |
 | [ACTS-206](ACTS-206.md) |  | Devotion editor — "Review & save" doesn't persist devotion edits | Done | — | Closed 2026-10-02: not reproducible — JC confirmed save works; earlier skip a one-off. No code change. | 2026-10-02 |

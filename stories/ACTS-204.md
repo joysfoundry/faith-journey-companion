@@ -100,6 +100,10 @@ in `paste-runs.json`. Refresh the page (SAME slug) whenever the paste flow chang
 **Suite name: Add to Vessels** (2026-12-30). PL = functional tests, PR = unit checks; end-to-end journeys
 (Vessel → reflection / daily prayer) come later as their own suite. `scripts/paste-live.mjs` runs the PL
 tests in a clean hidden Chrome and photographs each card; the page enlarges a photo on click.
+**Run 4, 2026-12-30 (`338a88c`), PL-10 only:** pass with JC's Instagram reel link. Found and fixed: the
+share code `cnvx` was left on the saved link (PR-72 added; unit checks 72/72). Latest of each: 25 pass,
+0 fail, PL-12 for JC to decide, PL-04 and PL-19 not tested (JC: separate story). A run can now cover one
+test; every other test keeps its own latest result. Template + dashboard spun off to ACTS-209.
 **Run 3, 2026-12-30 (`67d8bef`):** same results as run 2, now with photos.
 **Run 2, 2026-12-30 (`67d8bef`):** rules 71/71; live 24 pass, 0 fail, 1 for JC to decide, 3 not tested.
 Fixed: PL-03 homilies are a Series (the page's own data shows video episodes), PL-06 Ascension video is
@@ -107,7 +111,7 @@ From Ascension Press, PL-23 an episode's own link saves that episode, PL-25 Seas
 plus two found this run: PL-26 Amazon's blank page is retried, then says so instead of saving a junk
 movie, and PL-28 a homily episode files under Sunday Homilies (its own title isn't picked up yet).
 An episode picked from its season now saves its own link. Waiting on JC: PL-12 (Daily Fr. Mike or
-Minute Homilies?), and links for PL-04, PL-10, PL-19.
+Minute Homilies?), and links for PL-04 and PL-19.
 **Run 1, 2026-12-30:** rule checks 66/66; live 18 pass, 4 fail, 1 for JC to decide, 4 not tested. Fails:
 `/podcasts/homily` guessed Podcast (planned: video series); an Ascension YouTube video is From "YouTube"
 instead of Ascension Press; a Prime Video episode's own link opens as the whole series; pasting Season 2
