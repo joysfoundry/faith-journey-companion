@@ -143,15 +143,15 @@
     "test": "Instagram reel",
     "steps": [
       {
-        "paste": "https://www.instagram.com/reel/DdCu…"
+        "paste": "https://www.instagram.com/reel/De3KSoENIKI/?cnvx=MWhxZGNyYWNpZnpteg=="
       }
     ],
     "expect": {
       "card": "One item",
       "type": "Reel",
-      "format": "Video"
-    },
-    "needs": "the full link (only a shortened one is on file)"
+      "format": "Video",
+      "link": "https://www.instagram.com/reel/De3KSoENIKI"
+    }
   },
   {
     "id": "PL-11",

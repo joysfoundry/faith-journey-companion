@@ -26,6 +26,7 @@ import {
 } from "../src/lib/prayer/streaming";
 import {
   judge,
+  latest,
   renderReport,
   type Card,
   type LiveCase,
@@ -425,6 +426,16 @@ check(
   isAscensionVideoShow(showPage, `${ASC}/podcasts/bible`),
   false,
 );
+g = "Instagram";
+const reel = "https://www.instagram.com/reel/De3KSoENIKI/?cnvx=abc";
+check(
+  "PR-72",
+  g,
+  reel,
+  "Saves link without the share code",
+  canonicalUrl(reel),
+  "https://www.instagram.com/reel/De3KSoENIKI",
+);
 
 const failed = checks.filter((c) => !c.pass);
 for (const c of failed)
@@ -444,7 +455,10 @@ if (process.argv.includes("--live")) {
     run: (runs.at(-1)?.run ?? 0) + 1,
     date: new Date().toLocaleDateString("en-US", { dateStyle: "long" }),
     code: raw.code,
-    live: Object.fromEntries(cases.map((c) => [c.id, judge(c, raw.cards[c.id])] as const)),
+    // Only the tests that ran: the page keeps each other test's own latest result.
+    live: Object.fromEntries(
+      cases.filter((c) => raw.cards[c.id]).map((c) => [c.id, judge(c, raw.cards[c.id])] as const),
+    ),
     rules: {},
   });
 }
@@ -463,12 +477,12 @@ if (now && process.argv.includes("--report")) {
     ),
   );
   for (const c of cases) {
-    const r = now.live[c.id];
-    if (r && r.status !== "pass") console.log(`${r.status} ${c.id} ${c.test}: ${r.actual}`);
+    const r = latest(runs, c.id);
+    if (r.status !== "pass") console.log(`${r.status} ${c.id} ${c.test}: ${r.actual}`);
   }
-  const n = (s: string) => Object.values(now.live).filter((r) => r.status === s).length;
+  const n = (s: string) => cases.filter((c) => latest(runs, c.id).status === s).length;
   console.log(
-    `live run ${now.run}: ${n("pass")} pass, ${n("fail")} fail, ${n("decide")} to decide, ${n("untested")} not tested`,
+    `run ${now.run} (${Object.keys(now.live).length} live); latest of each: ${n("pass")} pass, ${n("fail")} fail, ${n("decide")} to decide, ${n("untested")} not tested`,
   );
 }
 process.exit(failed.length ? 1 : 0);

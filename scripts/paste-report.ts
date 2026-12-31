@@ -43,6 +43,7 @@ export type Run = {
   run: number;
   date: string;
   code: string;
+  /** The tests this run covered: all of them, or just the one that was needed. */
   live: Record<string, Result>;
   rules: Record<string, string>;
 };
@@ -82,6 +83,15 @@ export function judge(c: LiveCase, card: Card | undefined): Result {
   return { status: same ? "pass" : c.decide ? "decide" : "fail", actual: describe(card) };
 }
 
+/** A test's own latest result, and the run it came from. */
+export function latest(runs: Run[], id: string): Result & { from?: Run } {
+  for (const from of [...runs].reverse()) {
+    const r = from.live[id];
+    if (r && r.status !== "untested") return { ...r, from };
+  }
+  return { status: "untested", actual: "Not run on a real page" };
+}
+
 function stepText(s: Step): string {
   if ("paste" in s) return `Paste ${link(s.paste)} and press Look up.`;
   if ("lookup" in s) return "Press Look up again.";
@@ -114,11 +124,15 @@ export function renderReport(
 ): string {
   const now = runs[runs.length - 1];
   if (!now) throw new Error("no runs recorded");
-  const res = (c: LiveCase): Result => now.live[c.id] ?? { status: "untested", actual: "Not run" };
+  const res = (c: LiveCase) => latest(runs, c.id);
+  const ran = Object.values(now.live).filter((r) => r.status !== "untested").length;
   const n = (s: Status) => cases.filter((c) => res(c).status === s).length;
   const ok = checks.filter((c) => c.pass).length;
   const earlier = runs.slice(0, -1).reverse();
-  const failedIn = (id: string) => earlier.find((r) => r.live[id]?.status === "fail")?.run;
+  const failedIn = (id: string) => {
+    const from = latest(runs, id).from?.run ?? 0;
+    return earlier.find((r) => r.run < from && r.live[id]?.status === "fail")?.run;
+  };
   const ruleFailedIn = (id: string) => earlier.find((r) => r.rules[id] === "fail")?.run;
   const failedBefore = cases.filter((c) => failedIn(c.id));
   const fixed = failedBefore.filter((c) => res(c).status === "pass").length;
@@ -134,7 +148,7 @@ export function renderReport(
           : "";
       const why = r.status === "decide" ? c.decide : c.needs ? `Needs ${c.needs}.` : c.note;
       return `<tr id="${c.id}" data-s="${r.status}" data-was="${was ? "fail" : ""}"><td class="id"><a href="#${c.id}">${c.id}</a></td>
-<td>${mark(r.status)}${before(r.status, was)}</td>
+<td>${mark(r.status)}${r.from ? `<small>Run ${r.from.run}, ${esc(r.from.date.replace(/, \d+$/, ""))}</small>` : ""}${before(r.status, was)}</td>
 <td><b>${esc(c.test)}</b><details><summary>Steps</summary><ol><li>Open Vessels › Add.</li>${c.steps.map((s) => `<li>${stepText(s)}</li>`).join("")}<li>Compare the card with Expected.</li></ol></details></td>
 <td class="u">${link(last)}</td><td class="u">${esc(describe(c.expect))}</td>
 <td class="u">${esc(r.actual)}${why ? `<small>${esc(why)}</small>` : ""}${photo}</td></tr>`;
@@ -195,7 +209,7 @@ h3{font-size:18px;margin:28px 0 4px}h3 span{font-weight:400;color:var(--soft)}
 @media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft)}}
 </style></head><body>
 <header><div><h1>${esc(suite.name)} tests</h1>
-<p>${esc(suite.project)} ${esc(suite.story)}. ${esc(suite.covers)} Run ${now.run}, ${esc(now.date)}, on code version ${esc(now.code)}.${failedBefore.length ? ` ${failedBefore.length} tests failed in an earlier run; ${fixed} of them pass now.` : ""}</p>
+<p>${esc(suite.project)} ${esc(suite.story)}. ${esc(suite.covers)} Run ${now.run}, ${esc(now.date)}, on code version ${esc(now.code)}, covered ${ran === 1 ? `one functional test (${Object.keys(now.live).find((id) => now.live[id]?.status !== "untested")})` : `${ran} functional tests`}. Each test shows the run its result came from.${failedBefore.length ? ` ${failedBefore.length} tests failed in an earlier run; ${fixed} of them pass now.` : ""}</p>
 <dl><div><dt>functional tests pass</dt><dd>${n("pass")}</dd></div><div><dt>functional tests fail</dt><dd>${n("fail")}</dd></div><div><dt>needs your call</dt><dd>${n("decide")}</dd></div><div><dt>not tested yet</dt><dd>${n("untested")}</dd></div><div><dt>unit checks pass</dt><dd>${ok} of ${checks.length}</dd></div></dl></div></header>
 <main>
 <nav aria-label="Filter by result">${(["all", "fail", "decide", "untested", "pass", "was"] as const)

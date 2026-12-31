@@ -24,6 +24,12 @@ Edit `paste-cases.json`. Each test has:
 - `needs`: why it can't run yet (delete this once it can).
 - `decide`: a question for JC if the result differs, shown as "Your call" instead of a fail.
 
+## Run just one test
+Same steps as below, but name the IDs in step 2: `node scripts/paste-live.mjs http://localhost:8080 PL-10`.
+Only those results change. Every other test keeps its own latest result, and each row on the page says
+which run its result came from. Use this for a new link or a one-test fix; run everything when shared
+paste code changes.
+
 ## Rerun everything (under a minute)
 1. `npm run dev`
 2. `node scripts/paste-live.mjs http://localhost:8080` (use the address step 1 printed)
@@ -31,10 +37,9 @@ Edit `paste-cases.json`. Each test has:
 4. Republish `paste-link-tests.html` and `shots/` to the same results page.
 
 Step 2 opens a hidden, temporary Chrome, so your own tabs and journal aren't touched. It runs three
-sessions side by side and photographs every card. Add IDs to run just those: `… PL-23 PL-25`.
+sessions side by side and photographs every card.
 
-Step 3 adds a run to `paste-runs.json`. The page compares the last two runs, which is how it marks
-what failed last time. To rebuild the page without a new live run, leave out `--live`.
+Step 3 adds a run to `paste-runs.json`. Every run is kept, which is how the page marks what failed before. To rebuild the page without a new live run, leave out `--live`.
 
 The live tests use real sites, so a failure can be the site's doing (Amazon sometimes answers with a
 blank page). Rerun that one ID before calling it a bug.
